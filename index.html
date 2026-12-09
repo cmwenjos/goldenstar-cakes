@@ -1,0 +1,3574 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoldenStar Cakes | Luxury Confectionery & Custom Cakes Kenya</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Chart.js for Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              ivory: '#FDFBF7',
+              cream: '#F8F4EC',
+              gold: '#D4AF37',
+              goldDark: '#B89225',
+              goldLight: '#F3E5AB',
+              charcoal: '#1F1F1F',
+              muted: '#6E6A63',
+              softgray: '#E5E0D8'
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FDFBF7;
+      color: #1F1F1F;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Playfair Display', serif;
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #DFBF53 0%, #C59B27 100%);
+    }
+    .gold-text-gradient {
+      background: linear-gradient(135deg, #D4AF37 0%, #AA8219 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-slide {
+      animation: fadeSlide 0.35s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-brand-goldLight selection:text-brand-charcoal">
+
+  <!-- ========================================================= -->
+  <!-- TOP BRAND UTILITY BAR                                     -->
+  <!-- ========================================================= -->
+  <div class="bg-brand-charcoal text-brand-ivory text-xs py-2 px-4 sm:px-8 border-b border-brand-gold/30">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center space-x-3">
+        <span class="inline-flex items-center text-brand-gold font-medium">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 mr-1"></i>
+          Same-day delivery in Nairobi &amp; Buruburu Phase 5
+        </span>
+        <span class="hidden md:inline text-brand-ivory/40">|</span>
+        <a href="tel:0723784185" class="hidden md:inline-flex items-center text-brand-ivory/80 hover:text-brand-gold transition">
+          <i data-lucide="phone" class="w-3 h-3 mr-1 text-brand-gold"></i> 0723784185
+        </a>
+        <span class="hidden lg:inline text-brand-ivory/40">|</span>
+        <span class="hidden lg:inline text-brand-ivory/70">Buruburu Phase 5</span>
+      </div>
+
+      <!-- Account & Hidden Admin Bar -->
+      <div class="flex items-center space-x-3 ml-auto">
+        <!-- Visible only when Owner is Authenticated -->
+        <div id="ownerPortalSwitcher" class="hidden items-center bg-white/10 rounded-full p-0.5 border border-white/15">
+          <button id="btnViewVisitor" onclick="switchPortal('visitor')" class="px-3 py-1 rounded-full text-[11px] font-semibold transition-all bg-brand-gold text-brand-charcoal shadow-sm">
+            Storefront View
+          </button>
+          <button id="btnViewOwner" onclick="switchPortal('owner')" class="px-3 py-1 rounded-full text-[11px] font-semibold transition-all text-white/80 hover:text-white flex items-center gap-1">
+            <i data-lucide="crown" class="w-3 h-3"></i> Master Admin
+          </button>
+        </div>
+
+        <!-- Logged-Out Client Controls -->
+        <div id="loggedOutAuthControls" class="flex items-center gap-2">
+          <button onclick="openAuthModal('login')" class="text-[11px] font-semibold text-white/90 hover:text-brand-gold transition px-2.5 py-1 rounded-full border border-white/20 hover:border-brand-gold">
+            Sign In
+          </button>
+          <button onclick="openAuthModal('register')" class="text-[11px] font-semibold bg-brand-gold text-brand-charcoal hover:bg-brand-goldDark transition px-3 py-1 rounded-full">
+            Register
+          </button>
+        </div>
+
+        <!-- Logged-In User Badge & Logout -->
+        <div id="loggedInAuthControls" class="hidden items-center gap-2.5">
+          <div class="flex items-center gap-1.5 text-[11px] text-brand-goldLight">
+            <i data-lucide="user-check" class="w-3.5 h-3.5 text-brand-gold"></i>
+            <span id="currentUserBadgeName" class="font-semibold max-w-[130px] truncate">Client</span>
+          </div>
+          <button onclick="logoutUser()" class="text-[11px] text-white/60 hover:text-rose-400 transition underline" title="Sign Out">
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MAIN NAVIGATION HEADER                                    -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 bg-brand-ivory/95 backdrop-blur-md border-b border-brand-softgray shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Brand Logo -->
+      <a href="#" onclick="resetFilters()" class="flex items-center gap-3 group shrink-0">
+        <div class="w-11 h-11 rounded-full gold-gradient flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+          <i data-lucide="crown" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <span class="font-display text-2xl font-bold tracking-tight text-brand-charcoal block leading-none">
+            Golden<span class="gold-text-gradient">Star</span>
+          </span>
+          <span class="text-[10px] uppercase tracking-[0.25em] text-brand-muted font-semibold">Cakes &amp; Pastries</span>
+        </div>
+      </a>
+
+      <!-- Search Input (Storefront Mode) -->
+      <div id="storefrontSearchWrapper" class="hidden md:flex flex-1 max-w-md mx-4">
+        <div class="relative w-full">
+          <i data-lucide="search" class="w-4 h-4 text-brand-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input
+            type="text"
+            id="searchInput"
+            oninput="handleSearch(this.value)"
+            placeholder="Search Passion, Amarula, Red Velvet, Cupboards..."
+            class="w-full bg-white border border-brand-softgray rounded-full pl-10 pr-4 py-2 text-sm focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 transition"
+          />
+        </div>
+      </div>
+
+      <!-- Right Action Buttons -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button onclick="switchCategory('Gallery')" class="flex items-center gap-1.5 text-sm font-medium text-brand-charcoal hover:text-brand-goldDark transition px-3 py-2 rounded-full hover:bg-brand-cream">
+          <i data-lucide="images" class="w-4 h-4 text-brand-goldDark"></i>
+          <span class="hidden sm:inline">Inspiration Gallery</span>
+        </button>
+
+        <button onclick="openCustomerOrdersModal()" class="flex items-center gap-1.5 text-sm font-medium text-brand-charcoal hover:text-brand-goldDark transition px-3 py-2 rounded-full hover:bg-brand-cream relative">
+          <i data-lucide="receipt" class="w-4 h-4 text-brand-goldDark"></i>
+          <span class="hidden sm:inline">My Orders</span>
+          <span id="customerOrdersBadge" class="hidden w-2 h-2 rounded-full bg-brand-gold"></span>
+        </button>
+
+        <button onclick="toggleCartDrawer()" id="cartBtn" class="relative flex items-center gap-2 bg-brand-charcoal hover:bg-brand-goldDark text-white px-4 py-2.5 rounded-full text-sm font-semibold shadow-sm transition-all">
+          <i data-lucide="shopping-bag" class="w-4 h-4 text-brand-gold"></i>
+          <span>Cart</span>
+          <span id="cartCountBadge" class="bg-brand-gold text-brand-charcoal text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 1: VISITOR STOREFRONT                                -->
+  <!-- ========================================================= -->
+  <main id="visitorView" class="flex-grow">
+
+    <!-- PROMOTIONAL AD CAROUSEL (ONLY APPEARS ON HOMEPAGE) -->
+    <section id="heroBannerSection" class="max-w-7xl mx-auto px-4 sm:px-8 pt-6 pb-4">
+      <div class="relative rounded-3xl overflow-hidden shadow-lg border border-brand-gold/30 bg-brand-charcoal min-h-[260px] sm:min-h-[340px] flex items-center">
+        <div id="bannerSlidesContainer" class="w-full h-full"></div>
+
+        <button onclick="prevBanner()" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/85 hover:bg-white text-brand-charcoal flex items-center justify-center shadow-md transition z-10" aria-label="Previous Banner">
+          <i data-lucide="chevron-left" class="w-5 h-5"></i>
+        </button>
+        <button onclick="nextBanner()" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-white/85 hover:bg-white text-brand-charcoal flex items-center justify-center shadow-md transition z-10" aria-label="Next Banner">
+          <i data-lucide="chevron-right" class="w-5 h-5"></i>
+        </button>
+
+        <div id="bannerDots" class="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10"></div>
+      </div>
+    </section>
+
+    <!-- CATEGORY NAVIGATION BAR -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-8 py-4">
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2">
+        <button onclick="switchCategory('All')" data-cat="All" class="cat-pill active shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-brand-gold text-brand-charcoal shadow-xs">
+          All Menu
+        </button>
+        <button onclick="switchCategory('Forest Cakes')" data-cat="Forest Cakes" class="cat-pill shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white border border-brand-softgray text-brand-charcoal hover:border-brand-gold">
+          🌲 Forest Cakes
+        </button>
+        <button onclick="switchCategory('Classic & Fruit')" data-cat="Classic & Fruit" class="cat-pill shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white border border-brand-softgray text-brand-charcoal hover:border-brand-gold">
+          🍓 Classic &amp; Fruit
+        </button>
+        <button onclick="switchCategory('Velvet & Chocolate')" data-cat="Velvet & Chocolate" class="cat-pill shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white border border-brand-softgray text-brand-charcoal hover:border-brand-gold">
+          🍫 Velvet &amp; Chocolate
+        </button>
+        <button onclick="switchCategory('Cake Cupboards')" data-cat="Cake Cupboards" class="cat-pill shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white border border-brand-softgray text-brand-charcoal hover:border-brand-gold">
+          📦 Cake Cupboards
+        </button>
+        <button onclick="switchCategory('Offers')" data-cat="Offers" class="cat-pill shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 flex items-center gap-1.5">
+          <i data-lucide="tag" class="w-3.5 h-3.5"></i> Special Offers
+        </button>
+        <button onclick="switchCategory('Gallery')" data-cat="Gallery" class="cat-pill shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-brand-charcoal text-brand-gold hover:bg-brand-goldDark hover:text-white flex items-center gap-1.5">
+          <i data-lucide="camera" class="w-3.5 h-3.5"></i> Occasions Gallery
+        </button>
+      </div>
+    </section>
+
+    <!-- STOREFRONT CATALOG SECTION -->
+    <section id="catalogSection" class="max-w-7xl mx-auto px-4 sm:px-8 pt-2 pb-16">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+        <div>
+          <span class="text-xs uppercase tracking-widest text-brand-goldDark font-bold">Official GoldenStar Menu (0.5KG – 5KG)</span>
+          <h2 id="catalogHeading" class="font-display text-3xl font-bold text-brand-charcoal">All Flavors &amp; Cake Cupboards</h2>
+        </div>
+        <p id="productCountLabel" class="text-sm text-brand-muted">Showing 0 items</p>
+      </div>
+
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
+    </section>
+
+    <!-- OCCASIONS INSPIRATION GALLERY SECTION -->
+    <section id="gallerySection" class="hidden max-w-7xl mx-auto px-4 sm:px-8 pt-4 pb-16 animate-fade-slide">
+      <div class="bg-brand-charcoal rounded-3xl p-8 sm:p-10 text-center text-white mb-8 border border-brand-gold/30 relative overflow-hidden">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-gold/20 border border-brand-gold/40 text-brand-gold text-xs font-bold uppercase tracking-widest mb-3">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> GoldenStar Portfolio
+        </div>
+        <h2 class="font-display text-3xl sm:text-5xl font-bold text-white mb-3">
+          Get an Idea of <span class="text-brand-gold italic">What We Have Done</span> &amp; <span class="text-brand-gold italic">What We Can Do</span>
+        </h2>
+        <p class="text-sm sm:text-base text-white/80 max-w-2xl mx-auto">
+          Browse our real custom creations across weddings, birthdays, ruracio ceremonies, corporate milestones, and intimate celebrations. Click any cake to inspect in full screen!
+        </p>
+      </div>
+
+      <div class="mb-6">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-brand-muted">Filter By Occasion:</span>
+          <span id="galleryCountLabel" class="text-xs font-semibold text-brand-goldDark">0 Designs</span>
+        </div>
+        <div id="galleryOccasionFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2"></div>
+      </div>
+
+      <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- VIEW 2: MASTER ADMIN PORTAL                               -->
+  <!-- ========================================================= -->
+  <main id="ownerView" class="hidden flex-grow max-w-7xl w-full mx-auto px-4 sm:px-8 py-8 animate-fade-slide">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-brand-softgray pb-6 mb-8">
+      <div>
+        <div class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-goldDark bg-brand-goldLight/50 px-3 py-1 rounded-full mb-2">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> GoldenStar Master Admin
+        </div>
+        <h1 class="font-display text-3xl font-bold text-brand-charcoal">Bakery Operations &amp; Control</h1>
+      </div>
+
+      <div class="flex flex-wrap gap-2 bg-brand-cream p-1.5 rounded-2xl border border-brand-softgray">
+        <button onclick="switchOwnerTab('orders')" data-otab="orders" class="owner-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition bg-brand-charcoal text-white shadow-xs flex items-center gap-1.5">
+          <i data-lucide="clipboard-list" class="w-3.5 h-3.5 text-brand-gold"></i> Orders
+          <span id="ownerPendingBadge" class="bg-brand-gold text-brand-charcoal px-1.5 py-0.5 rounded-full text-[10px]">0</span>
+        </button>
+        <button onclick="switchOwnerTab('products')" data-otab="products" class="owner-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition text-brand-muted hover:text-brand-charcoal flex items-center gap-1.5">
+          <i data-lucide="cake" class="w-3.5 h-3.5"></i> Menu &amp; Prices
+        </button>
+        <button onclick="switchOwnerTab('gallery')" data-otab="gallery" class="owner-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition text-brand-muted hover:text-brand-charcoal flex items-center gap-1.5">
+          <i data-lucide="images" class="w-3.5 h-3.5"></i> Gallery Manager
+        </button>
+        <button onclick="switchOwnerTab('ads')" data-otab="ads" class="owner-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition text-brand-muted hover:text-brand-charcoal flex items-center gap-1.5">
+          <i data-lucide="megaphone" class="w-3.5 h-3.5"></i> Banners
+        </button>
+        <button onclick="switchOwnerTab('analytics')" data-otab="analytics" class="owner-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition text-brand-muted hover:text-brand-charcoal flex items-center gap-1.5">
+          <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i> Analytics &amp; Clients
+        </button>
+        <button onclick="switchOwnerTab('security')" data-otab="security" class="owner-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition text-brand-muted hover:text-brand-charcoal flex items-center gap-1.5">
+          <i data-lucide="key-round" class="w-3.5 h-3.5"></i> Account
+        </button>
+      </div>
+    </div>
+
+    <!-- OWNER TAB 1: ORDERS & MANUAL ORDER ENTRY -->
+    <div id="ownerTab-orders" class="owner-tab-panel space-y-6">
+      <div class="bg-white rounded-3xl p-6 border border-brand-softgray shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <h2 class="font-display text-2xl font-bold">Client Orders &amp; Tracking</h2>
+            <p class="text-xs text-brand-muted">Update statuses from Pending → Paid → Bakery → Ready for Dispatch → Dispatched → Delivered → Completed.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openManualOrderModal()" class="px-4 py-2 rounded-xl gold-gradient text-brand-charcoal text-xs font-bold shadow-xs hover:opacity-95 transition flex items-center gap-1.5">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i> Create Off-Website Order
+            </button>
+            <select id="ownerOrderFilter" onchange="renderOwnerOrders()" class="text-xs bg-brand-ivory border border-brand-softgray rounded-xl px-3 py-2 font-semibold">
+              <option value="All">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Paid">Paid</option>
+              <option value="Bakery">Bakery</option>
+              <option value="Ready for Dispatch">Ready for Dispatch</option>
+              <option value="Dispatched">Dispatched</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Completed">Completed</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-brand-softgray text-[11px] uppercase tracking-wider text-brand-muted">
+                <th class="py-3 px-4">Order ID &amp; Source</th>
+                <th class="py-3 px-4">Client &amp; Numbers</th>
+                <th class="py-3 px-4">Cake Order &amp; Design Specs</th>
+                <th class="py-3 px-4">Total (KES)</th>
+                <th class="py-3 px-4">Status</th>
+                <th class="py-3 px-4 text-right">Follow-Up</th>
+              </tr>
+            </thead>
+            <tbody id="ownerOrdersTableBody" class="divide-y divide-brand-softgray/60 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- OWNER TAB 2: MENU & PRICES -->
+    <div id="ownerTab-products" class="owner-tab-panel hidden space-y-8">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-brand-softgray shadow-xs">
+        <h2 class="font-display text-2xl font-bold mb-1">Add New Cake Flavor or Cake Cupboard</h2>
+        <p class="text-xs text-brand-muted mb-6">Add custom weight sizes &amp; KES pricing. Offer prices must be lower than regular prices.</p>
+
+        <form id="addProductForm" onsubmit="handleCreateProduct(event)" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">Flavor / Item Name *</label>
+              <input type="text" id="prodTitle" required placeholder="e.g. Pistachio Forest Cake" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-4 py-2.5 text-sm focus:border-brand-gold focus:outline-none">
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">Menu Category *</label>
+              <select id="prodCategory" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-4 py-2.5 text-sm focus:border-brand-gold focus:outline-none">
+                <option value="Forest Cakes">Forest Cakes</option>
+                <option value="Classic & Fruit">Classic &amp; Fruit</option>
+                <option value="Velvet & Chocolate">Velvet &amp; Chocolate</option>
+                <option value="Cake Cupboards">Cake Cupboards</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">Item Photo (Upload or Link) *</label>
+              <div class="flex gap-2 mb-2">
+                <button type="button" onclick="toggleProdAddMediaMode('url')" id="prodAddModeUrlBtn" class="px-3 py-1 rounded-lg text-[11px] font-bold bg-brand-charcoal text-white">URL / Path</button>
+                <button type="button" onclick="toggleProdAddMediaMode('file')" id="prodAddModeFileBtn" class="px-3 py-1 rounded-lg text-[11px] font-bold bg-brand-ivory border border-brand-softgray text-brand-charcoal">Upload</button>
+              </div>
+              <div id="prodAddUrlBox">
+                <input type="text" id="prodMediaUrl" oninput="previewProdAddMedia()" placeholder="assetsglow/... or https://..." class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-4 py-2 text-sm focus:border-brand-gold focus:outline-none">
+              </div>
+              <div id="prodAddFileBox" class="hidden">
+                <input type="file" id="prodMediaFile" accept="image/*" onchange="handleProdAddFileUpload(event)" class="w-full text-xs bg-brand-ivory border border-brand-softgray rounded-xl p-2 file:mr-2 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-brand-gold file:text-brand-charcoal">
+              </div>
+              <div id="prodAddPreviewBox" class="hidden mt-2 relative rounded-xl overflow-hidden border border-brand-softgray bg-brand-ivory h-24">
+                <img id="prodAddPreviewImg" src="" alt="Preview" class="w-full h-full object-cover">
+                <button type="button" onclick="clearProdAddMedia()" class="absolute top-1.5 right-1.5 bg-rose-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow">Remove</button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">Short Description</label>
+              <textarea id="prodDesc" rows="2" placeholder="Describe sponge texture, cream finish, or cupboard dimensions..." class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-4 py-2.5 text-sm focus:border-brand-gold focus:outline-none"></textarea>
+            </div>
+          </div>
+
+          <div class="bg-brand-ivory rounded-2xl p-5 border border-brand-softgray flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <label class="text-xs font-bold uppercase tracking-wider text-brand-charcoal">Size &amp; Price Matrix (KES)</label>
+                <button type="button" onclick="addVariantRow()" class="text-xs font-bold text-brand-goldDark hover:underline flex items-center gap-1">
+                  <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Add Size Row
+                </button>
+              </div>
+
+              <div id="variantsContainer" class="space-y-3 max-h-64 overflow-y-auto pr-1">
+                <div class="variant-row grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                  <div>
+                    <label class="block text-[10px] text-gray-600 mb-1">Size / Weight *</label>
+                    <input type="text" value="0.5KG" required class="variant-size w-full text-xs bg-white border border-brand-softgray rounded-xl px-3 py-2 font-medium">
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-gray-600 mb-1">Regular Price (KES) *</label>
+                    <input type="number" min="1" step="any" value="1600" oninput="validatePricingRules()" class="variant-regular w-full text-xs bg-white border border-brand-softgray rounded-xl px-3 py-2 font-bold">
+                  </div>
+                  <div>
+                    <label class="block text-[10px] text-gray-600 mb-1">Offer Price (Optional)</label>
+                    <input type="number" min="0" step="any" oninput="validatePricingRules()" class="variant-sale w-full text-xs bg-white border border-brand-softgray rounded-xl px-3 py-2 text-rose-600 font-bold" placeholder="Lower than regular">
+                  </div>
+                </div>
+                <div class="variant-row grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                  <div>
+                    <input type="text" value="1KG" class="variant-size w-full text-xs bg-white border border-brand-softgray rounded-xl px-3 py-2 font-medium">
+                  </div>
+                  <div>
+                    <input type="number" min="1" step="any" value="2400" oninput="validatePricingRules()" class="variant-regular w-full text-xs bg-white border border-brand-softgray rounded-xl px-3 py-2 font-bold">
+                  </div>
+                  <div>
+                    <input type="number" min="0" step="any" oninput="validatePricingRules()" class="variant-sale w-full text-xs bg-white border border-brand-softgray rounded-xl px-3 py-2 text-rose-600 font-bold" placeholder="Offer price">
+                  </div>
+                </div>
+              </div>
+
+              <div id="priceValidationWarning" class="hidden mt-3 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2">
+                <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0"></i>
+                <span><strong>Invalid Price:</strong> Offer price must be strictly lower than regular price.</span>
+              </div>
+            </div>
+
+            <button type="submit" id="saveProductBtn" class="mt-6 w-full py-3 rounded-xl gold-gradient text-brand-charcoal font-bold text-sm shadow-sm hover:opacity-95 transition">
+              Add to Live Menu
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 border border-brand-softgray shadow-xs">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-display text-xl font-bold">Live Menu &amp; Price Matrix</h3>
+          <span class="text-xs text-brand-muted">Click <strong>Edit Prices</strong> on any flavor or cupboard to update rates</span>
+        </div>
+        <div id="ownerProductList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </div>
+
+    <!-- OWNER TAB 3: GALLERY MANAGER -->
+    <div id="ownerTab-gallery" class="owner-tab-panel hidden space-y-8">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-brand-softgray shadow-xs">
+        <h2 class="font-display text-2xl font-bold mb-1">Upload to Occasions Inspiration Gallery</h2>
+        <p class="text-xs text-brand-muted mb-6">Add photos of completed cakes tagged by occasion so clients can filter and view in full screen.</p>
+
+        <form onsubmit="handleAddGalleryPhoto(event)" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">Occasion Category *</label>
+            <select id="galOccasionInput" required class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-4 py-2.5 text-sm font-semibold focus:border-brand-gold focus:outline-none"></select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">Design Description / Caption *</label>
+            <input type="text" id="galDescInput" required placeholder="e.g. 3-Tier Gold & White Ruracio Cake" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-4 py-2.5 text-sm focus:border-brand-gold focus:outline-none">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">Cake Photo (Upload or Link) *</label>
+            <div class="flex gap-2 mb-2">
+              <button type="button" onclick="toggleGalMediaMode('file')" id="galModeFileBtn" class="px-3 py-1 rounded-lg text-[11px] font-bold bg-brand-charcoal text-white">Upload Photo</button>
+              <button type="button" onclick="toggleGalMediaMode('url')" id="galModeUrlBtn" class="px-3 py-1 rounded-lg text-[11px] font-bold bg-brand-ivory border border-brand-softgray text-brand-charcoal">Image URL / Path</button>
+            </div>
+            <div id="galFileBox">
+              <input type="file" id="galImageFile" accept="image/*" onchange="handleGalFileUpload(event)" class="w-full text-xs bg-brand-ivory border border-brand-softgray rounded-xl p-2 file:mr-2 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-brand-gold file:text-brand-charcoal">
+            </div>
+            <div id="galUrlBox" class="hidden">
+              <input type="text" id="galImageUrl" placeholder="assetsglow/wedding-photos/photo.jpeg" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-4 py-2 text-sm focus:border-brand-gold focus:outline-none">
+            </div>
+          </div>
+
+          <div class="md:col-span-3 flex justify-end">
+            <button type="submit" class="px-8 py-3 rounded-xl gold-gradient text-brand-charcoal font-bold text-sm shadow-sm hover:opacity-95 transition">
+              Publish to Inspiration Gallery
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 border border-brand-softgray shadow-xs">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-display text-xl font-bold">Published Gallery Portfolio</h3>
+          <span id="ownerGalleryTotal" class="text-xs text-brand-muted">0 Photos</span>
+        </div>
+        <div id="ownerGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4"></div>
+      </div>
+    </div>
+
+    <!-- OWNER TAB 4: PROMOTIONAL BANNERS -->
+    <div id="ownerTab-ads" class="owner-tab-panel hidden space-y-8">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-brand-softgray shadow-xs">
+        <h2 class="font-display text-2xl font-bold mb-1">Create Homepage Promotional Banner</h2>
+        <p class="text-xs text-brand-muted mb-6">Banners appear exclusively on the main Homepage to keep category browsing clean.</p>
+
+        <form onsubmit="handleCreateAd(event)" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1.5">Banner Title *</label>
+            <input type="text" id="adTitle" required placeholder="e.g. Ruracio & Wedding Custom Cakes" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-4 py-2.5 text-sm">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1.5">Subtitle / Offer Tagline *</label>
+            <input type="text" id="adSubtitle" required placeholder="e.g. Custom designs available from 0.5KG to 5KG" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-4 py-2.5 text-sm">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1.5">Banner Image (URL or File Upload) *</label>
+            <div class="flex gap-2 mb-2">
+              <button type="button" onclick="toggleAdMediaMode('url')" id="adModeUrlBtn" class="px-3 py-1 rounded-lg text-xs font-bold bg-brand-charcoal text-white">Direct URL / Path</button>
+              <button type="button" onclick="toggleAdMediaMode('file')" id="adModeFileBtn" class="px-3 py-1 rounded-lg text-xs font-bold bg-brand-ivory border border-brand-softgray text-brand-charcoal">Upload Photo</button>
+            </div>
+            <div id="adUrlInputWrapper">
+              <input type="text" id="adImage" oninput="previewCreateAdImage()" placeholder="assetsglow/... or https://..." class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-4 py-2.5 text-sm">
+            </div>
+            <div id="adFileInputWrapper" class="hidden">
+              <input type="file" id="adImageFile" accept="image/*" onchange="handleAdFileUpload(event)" class="w-full text-xs bg-brand-ivory border border-brand-softgray rounded-xl p-2 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-brand-gold file:text-brand-charcoal">
+            </div>
+            <div id="adCreatePreviewWrapper" class="hidden mt-2 relative rounded-xl overflow-hidden border border-brand-softgray h-24 bg-brand-ivory">
+              <img id="adCreatePreviewImg" src="" alt="Banner preview" class="w-full h-full object-cover">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1.5">Target Destination *</label>
+            <select id="adTarget" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-4 py-2.5 text-sm">
+              <option value="Gallery">Occasions Inspiration Gallery</option>
+              <option value="Forest Cakes">Forest Cakes Menu</option>
+              <option value="Classic & Fruit">Classic &amp; Fruit Menu</option>
+              <option value="Velvet & Chocolate">Velvet &amp; Chocolate Menu</option>
+              <option value="Offers">Special Offers</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1.5">Campaign End Date *</label>
+            <input type="date" id="adEndDate" required class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-4 py-2.5 text-sm">
+          </div>
+
+          <div class="flex items-end">
+            <button type="submit" class="w-full py-2.5 rounded-xl gold-gradient text-brand-charcoal font-bold text-sm shadow-sm">
+              Publish Banner Campaign
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="bg-white rounded-3xl p-6 border border-brand-softgray shadow-xs">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-display text-xl font-bold">Active &amp; Running Banners</h3>
+          <span class="text-xs text-brand-muted">Click <strong>Edit</strong> to extend dates or update photos</span>
+        </div>
+        <div id="ownerBannersList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </div>
+
+    <!-- OWNER TAB 5: ANALYTICS & REGISTERED CLIENTS -->
+    <div id="ownerTab-analytics" class="owner-tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-6 rounded-3xl border border-brand-softgray shadow-xs">
+          <span class="text-xs font-bold uppercase text-brand-muted">Gross Order Value</span>
+          <p id="kpiRevenue" class="font-display text-3xl font-bold text-brand-charcoal mt-2">KES 0</p>
+        </div>
+        <div class="bg-white p-6 rounded-3xl border border-brand-softgray shadow-xs">
+          <span class="text-xs font-bold uppercase text-brand-muted">Total Orders</span>
+          <p id="kpiOrders" class="font-display text-3xl font-bold text-brand-charcoal mt-2">0</p>
+        </div>
+        <div class="bg-white p-6 rounded-3xl border border-brand-softgray shadow-xs">
+          <span class="text-xs font-bold uppercase text-brand-muted">Active / Pending</span>
+          <p id="kpiPending" class="font-display text-3xl font-bold text-amber-600 mt-2">0</p>
+        </div>
+        <div class="bg-white p-6 rounded-3xl border border-brand-softgray shadow-xs">
+          <span class="text-xs font-bold uppercase text-brand-muted">Registered Clients</span>
+          <p id="kpiCustomers" class="font-display text-3xl font-bold text-brand-charcoal mt-2">0</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white p-6 rounded-3xl border border-brand-softgray shadow-xs">
+          <h3 class="font-display text-lg font-bold mb-4">Orders by Category</h3>
+          <canvas id="categorySalesChart" height="200"></canvas>
+        </div>
+        <div class="bg-white p-6 rounded-3xl border border-brand-softgray shadow-xs">
+          <h3 class="font-display text-lg font-bold mb-4">Order Status Breakdown</h3>
+          <canvas id="statusDoughnutChart" height="200"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-3xl border border-brand-softgray shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+          <div>
+            <h3 class="font-display text-xl font-bold text-brand-charcoal">Registered Customer Accounts</h3>
+            <p class="text-xs text-brand-muted">Directory of clients with verified Phone Call &amp; WhatsApp contacts.</p>
+          </div>
+          <span id="registryTotalBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-brand-ivory border border-brand-softgray text-brand-charcoal">0 Clients</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-brand-softgray text-[11px] uppercase tracking-wider text-brand-muted">
+                <th class="py-3 px-4">Client Name</th>
+                <th class="py-3 px-4">Email</th>
+                <th class="py-3 px-4">Call Number</th>
+                <th class="py-3 px-4">WhatsApp Number</th>
+                <th class="py-3 px-4 text-center">Orders</th>
+                <th class="py-3 px-4 text-right">Total Spend (KES)</th>
+              </tr>
+            </thead>
+            <tbody id="registeredCustomersTableBody" class="divide-y divide-brand-softgray/60 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- OWNER TAB 6: ACCOUNT & CREDENTIALS -->
+    <div id="ownerTab-security" class="owner-tab-panel hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-brand-softgray shadow-xs max-w-2xl">
+        <div class="flex items-center gap-3 mb-6">
+          <div class="w-11 h-11 rounded-2xl gold-gradient text-brand-charcoal flex items-center justify-center shadow-xs">
+            <i data-lucide="shield-alert" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="font-display text-2xl font-bold text-brand-charcoal">Owner Login &amp; WhatsApp Routing</h2>
+            <p class="text-xs text-brand-muted">View or update your Master Admin credentials and WhatsApp order alert number.</p>
+          </div>
+        </div>
+
+        <form onsubmit="handleUpdateOwnerSecurity(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider mb-1">Owner Display Name</label>
+              <input type="text" id="secOwnerName" required class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-4 py-2.5 text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider mb-1">WhatsApp Order Alerts Number</label>
+              <input type="text" id="secOwnerPhone" required class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-4 py-2.5 text-sm">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Owner Login Email *</label>
+            <input type="email" id="secOwnerEmail" required class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-4 py-2.5 text-sm font-medium">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Admin Password *</label>
+            <div class="relative">
+              <input type="password" id="secOwnerPassword" required class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-4 py-2.5 pr-12 text-sm font-mono">
+              <button type="button" onclick="toggleSecPasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-brand-muted hover:text-brand-charcoal">
+                Show
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-3 flex items-center justify-between border-t border-brand-softgray">
+            <span class="text-[11px] text-brand-muted">Shortcut: <kbd class="px-1.5 py-0.5 bg-brand-ivory border rounded text-[10px] font-mono">Ctrl + Shift + K</kbd></span>
+            <button type="submit" class="px-6 py-2.5 rounded-xl gold-gradient text-brand-charcoal font-bold text-sm shadow-sm hover:opacity-95 transition">
+              Save Credentials
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- DIRECT CONTACT BAR (PHONE CALL, WHATSAPP, GMAIL)          -->
+  <!-- ========================================================= -->
+  <div class="fixed bottom-5 right-5 z-40 flex flex-col gap-2.5 items-end">
+    <a href="tel:0723784185" title="Call GoldenStar Cakes" class="flex items-center gap-2 bg-brand-charcoal hover:bg-brand-goldDark text-white px-4 py-2.5 rounded-full shadow-lg border border-brand-gold/40 text-xs font-bold transition hover:scale-105">
+      <i data-lucide="phone-call" class="w-4 h-4 text-brand-gold"></i>
+      <span>Call 0723784185</span>
+    </a>
+
+    <a href="mailto:orders@goldenstarcakes.co.ke?subject=GoldenStar%20Cakes%20Inquiry" title="Email Us via Gmail" class="flex items-center gap-2 bg-white hover:bg-brand-cream text-brand-charcoal px-4 py-2.5 rounded-full shadow-lg border border-brand-softgray text-xs font-bold transition hover:scale-105">
+      <i data-lucide="mail" class="w-4 h-4 text-rose-600"></i>
+      <span>Gmail Us</span>
+    </a>
+
+    <a href="https://wa.me/254723784185?text=Hello%20GoldenStar%20Cakes!%20I%20would%20like%20to%20inquire%20about%20a%20cake." target="_blank" rel="noopener" title="Chat on WhatsApp" class="flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white px-5 py-3 rounded-full shadow-xl text-xs font-bold transition hover:scale-105">
+      <i data-lucide="message-circle" class="w-4 h-4"></i>
+      <span>WhatsApp Us</span>
+    </a>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- LIGHTBOX FULL-SCREEN MODAL (GALLERY & CAKES BACK/NEXT)    -->
+  <!-- ========================================================= -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex items-center justify-center p-4">
+    <button onclick="closeLightbox()" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition z-20" aria-label="Close">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+
+    <button onclick="navigateLightbox(-1)" class="absolute left-3 sm:left-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/15 hover:bg-brand-gold hover:text-brand-charcoal text-white flex items-center justify-center transition z-20" aria-label="Previous">
+      <i data-lucide="chevron-left" class="w-6 h-6"></i>
+    </button>
+
+    <div id="lightboxContent" class="max-w-4xl w-full flex flex-col items-center justify-center"></div>
+
+    <button onclick="navigateLightbox(1)" class="absolute right-3 sm:right-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/15 hover:bg-brand-gold hover:text-brand-charcoal text-white flex items-center justify-center transition z-20" aria-label="Next">
+      <i data-lucide="chevron-right" class="w-6 h-6"></i>
+    </button>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SLIDE-OVER CART DRAWER                                    -->
+  <!-- ========================================================= -->
+  <div id="cartDrawerBackdrop" onclick="toggleCartDrawer()" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs transition-opacity"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-brand-ivory shadow-2xl border-l border-brand-softgray transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-6 border-b border-brand-softgray bg-white flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <i data-lucide="shopping-bag" class="w-5 h-5 text-brand-goldDark"></i>
+        <h3 class="font-display text-xl font-bold">Your Cake Basket</h3>
+      </div>
+      <button onclick="toggleCartDrawer()" class="p-2 rounded-full hover:bg-brand-ivory text-brand-muted">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div id="cartItemsContainer" class="flex-grow overflow-y-auto p-6 space-y-4"></div>
+
+    <div id="cartFooter" class="hidden p-6 bg-white border-t border-brand-softgray space-y-4">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-brand-muted">Subtotal</span>
+        <span id="cartSubtotal" class="font-bold text-lg text-brand-charcoal">KES 0</span>
+      </div>
+      <p class="text-[11px] text-brand-muted">No online payment required right now—place your order to log it in your tracker and confirm directly via WhatsApp.</p>
+      <button onclick="openCheckoutModal()" class="w-full py-3.5 rounded-full gold-gradient text-brand-charcoal font-bold text-sm shadow-md hover:opacity-95 transition flex items-center justify-center gap-2">
+        <span>Place Order &amp; Send to WhatsApp</span>
+        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ========================================================= -->
+  <!-- CHECKOUT MODAL                                            -->
+  <!-- ========================================================= -->
+  <div id="checkoutModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-brand-gold/30 animate-fade-slide">
+      <div class="bg-brand-charcoal text-white px-6 py-5 flex items-center justify-between shrink-0">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-brand-gold font-bold">GoldenStar Direct Order</span>
+          <h3 class="font-display text-xl font-bold">Confirm Delivery &amp; WhatsApp</h3>
+        </div>
+        <button onclick="closeCheckoutModal()" class="text-white/70 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="checkoutForm" onsubmit="submitOrder(event)" class="p-6 space-y-4 overflow-y-auto flex-grow">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Full Name *</label>
+            <input type="text" id="custName" required placeholder="e.g. Grace Wanjiku" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2.5 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Email Address *</label>
+            <input type="email" id="custEmail" required placeholder="grace@gmail.com" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2.5 text-sm">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Phone Call Number *</label>
+            <input type="tel" id="custPhone" required placeholder="07XX XXX XXX" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2.5 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">WhatsApp Number *</label>
+            <input type="tel" id="custWhatsapp" required placeholder="07XX XXX XXX" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2.5 text-sm">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Delivery / Pickup Date *</label>
+            <input type="date" id="custDate" required class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2.5 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Fulfillment Method</label>
+            <select id="custFulfillment" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2.5 text-sm">
+              <option value="Delivery">Rider Delivery (Nairobi)</option>
+              <option value="Pickup">Pickup (Buruburu Phase 5)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider mb-1">Delivery Location / Estate *</label>
+          <input type="text" id="custAddress" required placeholder="e.g. Buruburu Phase 4, Kilimani, Westlands..." class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2.5 text-sm">
+        </div>
+
+        <div class="bg-brand-ivory p-4 rounded-2xl border border-brand-softgray flex items-center justify-between">
+          <span class="text-xs font-semibold text-brand-muted">Total Order Amount:</span>
+          <span id="checkoutModalTotal" class="font-display text-xl font-bold text-brand-charcoal">KES 0</span>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Submit Order &amp; Launch WhatsApp</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MANUAL OFF-WEBSITE ORDER MODAL (MASTER ADMIN)             -->
+  <!-- ========================================================= -->
+  <div id="manualOrderModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-brand-gold/30 animate-fade-slide">
+      <div class="bg-brand-charcoal text-white px-6 py-4 flex items-center justify-between shrink-0">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-brand-gold font-bold">Off-Website Order Entry</span>
+          <h3 class="font-display text-lg font-bold">Record Walk-In / Phone Order</h3>
+        </div>
+        <button onclick="closeManualOrderModal()" class="text-white/70 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleSaveManualOrder(event)" class="p-6 space-y-4 overflow-y-auto flex-grow">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1">Client Full Name *</label>
+            <input type="text" id="manCustName" required placeholder="e.g. Peter Kamau" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1">Client Email (Optional)</label>
+            <input type="email" id="manCustEmail" placeholder="client@gmail.com" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1">Phone Call Number *</label>
+            <input type="tel" id="manCustPhone" required placeholder="07XX XXX XXX" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1">WhatsApp Number *</label>
+            <input type="tel" id="manCustWhatsapp" required placeholder="07XX XXX XXX" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1">Cake Flavor / Item *</label>
+            <input type="text" id="manItemTitle" required placeholder="e.g. Black Forest 2KG" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1">Occasion *</label>
+            <select id="manOccasion" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm"></select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1">Custom Cake Design?</label>
+            <select id="manDesigned" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm">
+              <option value="Yes">Yes (Custom Design)</option>
+              <option value="No">No (Standard Finish)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1">Total Amount (KES) *</label>
+            <input type="number" id="manTotal" required min="1" placeholder="4500" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm font-bold">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1">Cake Inscription</label>
+            <input type="text" id="manInscription" placeholder="e.g. Happy Birthday Faith" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1">Due Date *</label>
+            <input type="date" id="manDate" required class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm">
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl gold-gradient text-brand-charcoal font-bold text-sm shadow-sm hover:opacity-95 transition">
+          Save Order to Tracker
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- CUSTOMER ORDER HISTORY PAGE / MODAL                       -->
+  <!-- ========================================================= -->
+  <div id="customerOrdersModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl border border-brand-softgray animate-fade-slide">
+      <div class="p-6 border-b border-brand-softgray flex items-center justify-between bg-brand-ivory shrink-0">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-brand-goldDark font-bold">Client Order Tracker</span>
+          <h3 class="font-display text-2xl font-bold">My Orders &amp; Live Status</h3>
+        </div>
+        <button onclick="closeCustomerOrdersModal()" class="p-2 rounded-full hover:bg-white text-brand-muted">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="customerOrdersBody" class="p-6 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- CLIENT SIGN-IN & REGISTRATION MODAL                       -->
+  <!-- ========================================================= -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-brand-gold/30 animate-fade-slide">
+      <div class="bg-brand-charcoal text-white px-6 py-5 flex items-center justify-between">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-brand-gold font-bold">GoldenStar Cakes</span>
+          <h3 id="authModalTitle" class="font-display text-xl font-bold">Client Account</h3>
+        </div>
+        <button onclick="closeAuthModal()" class="text-white/70 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 bg-brand-ivory border-b border-brand-softgray p-1.5 gap-1">
+        <button type="button" onclick="switchAuthTab('login')" id="authTab-login" class="auth-tab-btn py-2 rounded-xl text-xs font-bold bg-brand-charcoal text-white transition">
+          Sign In
+        </button>
+        <button type="button" onclick="switchAuthTab('register')" id="authTab-register" class="auth-tab-btn py-2 rounded-xl text-xs font-bold text-brand-muted hover:text-brand-charcoal transition">
+          Create Account
+        </button>
+      </div>
+
+      <form id="authForm-login" onsubmit="handleUserLogin(event)" class="p-6 space-y-4">
+        <p id="checkoutAuthNotice" class="hidden text-xs bg-amber-50 border border-amber-200 text-amber-800 p-3 rounded-xl">
+          Please sign in or create an account to place your order and track its bakery progress.
+        </p>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider mb-1">Email Address *</label>
+          <input type="email" id="loginEmail" required placeholder="grace@gmail.com" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2.5 text-sm">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider mb-1">Password *</label>
+          <input type="password" id="loginPassword" required placeholder="••••••••" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2.5 text-sm">
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-full gold-gradient text-brand-charcoal font-bold text-sm shadow-sm hover:opacity-95 transition">
+          Sign In
+        </button>
+      </form>
+
+      <form id="authForm-register" onsubmit="handleCustomerRegister(event)" class="hidden p-6 space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider mb-1">Full Name *</label>
+          <input type="text" id="regName" required placeholder="e.g. Grace Wanjiku" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider mb-1">Email Address *</label>
+          <input type="email" id="regEmail" required placeholder="grace@gmail.com" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Phone Call Number *</label>
+            <input type="tel" id="regPhone" required placeholder="0712 345 678" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">WhatsApp Number *</label>
+            <input type="tel" id="regWhatsapp" required placeholder="0712 345 678" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider mb-1">Create Password *</label>
+          <input type="password" id="regPassword" required minlength="4" placeholder="Minimum 4 characters" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm">
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-full gold-gradient text-brand-charcoal font-bold text-sm shadow-sm hover:opacity-95 transition">
+          Register &amp; Continue
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- EDIT BANNER MODAL (MASTER ADMIN)                          -->
+  <!-- ========================================================= -->
+  <div id="editBannerModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-brand-gold/30 animate-fade-slide">
+      <div class="bg-brand-charcoal text-white px-6 py-4 flex items-center justify-between shrink-0">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-brand-gold font-bold">Banner Campaign Manager</span>
+          <h3 class="font-display text-lg font-bold">Edit Banner</h3>
+        </div>
+        <button type="button" onclick="closeEditBannerModal()" class="text-white/70 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="editBannerForm" onsubmit="handleSaveEditedBanner(event)" class="p-6 space-y-4 overflow-y-auto flex-grow">
+        <input type="hidden" id="editBannerId">
+
+        <div>
+          <label class="block text-xs font-bold uppercase mb-1">Banner Title *</label>
+          <input type="text" id="editBannerTitle" required class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm">
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase mb-1">Subtitle / Tagline *</label>
+          <input type="text" id="editBannerSubtitle" required class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm">
+        </div>
+
+        <div class="bg-brand-ivory p-3.5 rounded-2xl border border-brand-softgray space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold uppercase text-brand-charcoal">Banner Photo *</label>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="toggleEditBannerMediaMode('url')" id="editBannerModeUrlBtn" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-brand-charcoal text-white">Link / Path</button>
+              <button type="button" onclick="toggleEditBannerMediaMode('file')" id="editBannerModeFileBtn" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-white border border-brand-softgray text-brand-charcoal">Upload New</button>
+            </div>
+          </div>
+
+          <div id="editBannerPreviewWrapper" class="relative rounded-xl overflow-hidden border border-brand-softgray bg-white h-28 flex items-center justify-center">
+            <img id="editBannerPreviewImg" src="" alt="Banner preview" class="w-full h-full object-cover">
+            <button type="button" onclick="removeEditBannerPhoto()" class="absolute top-2 right-2 bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-md flex items-center gap-1">
+              <i data-lucide="trash-2" class="w-3 h-3"></i> Remove
+            </button>
+          </div>
+
+          <div id="editBannerUrlWrapper">
+            <input type="text" id="editBannerImage" oninput="syncEditBannerPreview()" placeholder="assetsglow/... or https://..." class="w-full bg-white border border-brand-softgray rounded-xl px-3 py-2 text-xs">
+          </div>
+
+          <div id="editBannerFileWrapper" class="hidden">
+            <input type="file" id="editBannerImageFile" accept="image/*" onchange="handleEditBannerFileUpload(event)" class="w-full text-xs bg-white border border-brand-softgray rounded-xl p-1.5 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-brand-gold file:text-brand-charcoal">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1">Target Destination</label>
+            <select id="editBannerTarget" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm">
+              <option value="Gallery">Occasions Inspiration Gallery</option>
+              <option value="Forest Cakes">Forest Cakes Menu</option>
+              <option value="Classic & Fruit">Classic &amp; Fruit Menu</option>
+              <option value="Velvet & Chocolate">Velvet &amp; Chocolate Menu</option>
+              <option value="Offers">Special Offers</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1">Campaign End Date *</label>
+            <input type="date" id="editBannerEndDate" required class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 pt-1">
+          <input type="checkbox" id="editBannerActive" class="w-4 h-4 accent-brand-gold">
+          <label for="editBannerActive" class="text-xs font-semibold text-brand-charcoal">Campaign Active (Visible on Homepage)</label>
+        </div>
+      </form>
+
+      <div class="px-6 py-4 bg-brand-ivory border-t border-brand-softgray flex justify-end gap-2 shrink-0">
+        <button type="button" onclick="closeEditBannerModal()" class="px-4 py-2 rounded-xl border border-brand-softgray bg-white text-xs font-bold text-brand-muted hover:text-brand-charcoal">Cancel</button>
+        <button type="submit" form="editBannerForm" class="px-6 py-2 rounded-xl gold-gradient text-brand-charcoal text-xs font-bold shadow-sm hover:opacity-95">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- EDIT MENU ITEM & PRICES MODAL (MASTER ADMIN)              -->
+  <!-- ========================================================= -->
+  <div id="editProductModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-brand-gold/30 animate-fade-slide">
+      <div class="bg-brand-charcoal text-white px-6 py-4 flex items-center justify-between shrink-0">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-brand-gold font-bold">Menu &amp; Price Matrix Editor</span>
+          <h3 class="font-display text-lg font-bold">Edit Flavor / Cupboard Prices</h3>
+        </div>
+        <button type="button" onclick="closeEditProductModal()" class="text-white/70 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="editProductForm" onsubmit="handleSaveEditedProduct(event)" class="p-6 space-y-4 overflow-y-auto flex-grow">
+        <input type="hidden" id="editProdId">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1">Item / Flavor Title *</label>
+            <input type="text" id="editProdTitle" required class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1">Category *</label>
+            <select id="editProdCategory" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm">
+              <option value="Forest Cakes">Forest Cakes</option>
+              <option value="Classic & Fruit">Classic &amp; Fruit</option>
+              <option value="Velvet & Chocolate">Velvet &amp; Chocolate</option>
+              <option value="Cake Cupboards">Cake Cupboards</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="bg-brand-ivory p-4 rounded-2xl border border-brand-softgray space-y-3">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold uppercase text-brand-charcoal">Item Photo *</label>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="toggleEditProdMediaMode('url')" id="editProdModeUrlBtn" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-brand-charcoal text-white">Link / Path</button>
+              <button type="button" onclick="toggleEditProdMediaMode('file')" id="editProdModeFileBtn" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-white border border-brand-softgray text-brand-charcoal">Upload New</button>
+            </div>
+          </div>
+
+          <div id="editProdPreviewWrapper" class="relative rounded-xl overflow-hidden border border-brand-softgray bg-white h-28 flex items-center justify-center">
+            <img id="editProdPreviewImg" src="" alt="Product preview" class="w-full h-full object-cover">
+            <button type="button" onclick="removeEditProductPhoto()" class="absolute top-2 right-2 bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-md flex items-center gap-1">
+              <i data-lucide="trash-2" class="w-3 h-3"></i> Remove
+            </button>
+          </div>
+
+          <div id="editProdUrlWrapper">
+            <input type="text" id="editProdMediaUrl" oninput="syncEditProdPreview()" placeholder="assetsglow/... or https://..." class="w-full bg-white border border-brand-softgray rounded-xl px-3.5 py-2 text-xs">
+          </div>
+
+          <div id="editProdFileWrapper" class="hidden">
+            <input type="file" id="editProdMediaFile" accept="image/*" onchange="handleEditProdFileUpload(event)" class="w-full text-xs bg-white border border-brand-softgray rounded-xl p-1.5 file:mr-2 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-brand-gold file:text-brand-charcoal">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase mb-1">Description</label>
+          <textarea id="editProdDesc" rows="2" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm"></textarea>
+        </div>
+
+        <div class="bg-brand-ivory p-4 rounded-2xl border border-brand-softgray">
+          <div class="flex items-center justify-between mb-2">
+            <label class="text-xs font-bold uppercase text-brand-charcoal">Weight &amp; Price List (KES)</label>
+            <button type="button" onclick="addEditVariantRow()" class="text-xs font-bold text-brand-goldDark hover:underline flex items-center gap-1">
+              <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> Add Size Row
+            </button>
+          </div>
+          <div id="editVariantsContainer" class="space-y-2.5 max-h-56 overflow-y-auto pr-1"></div>
+          <div id="editPriceValidationWarning" class="hidden mt-2 p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs">
+            <strong>Invalid Offer Price:</strong> Offer price must be strictly lower than regular price.
+          </div>
+        </div>
+      </form>
+
+      <div class="px-6 py-4 bg-brand-ivory border-t border-brand-softgray flex justify-end gap-2 shrink-0">
+        <button type="button" onclick="closeEditProductModal()" class="px-4 py-2 rounded-xl border border-brand-softgray bg-white text-xs font-bold text-brand-muted hover:text-brand-charcoal">Cancel</button>
+        <button type="submit" id="saveEditProdBtn" form="editProductForm" class="px-6 py-2 rounded-xl gold-gradient text-brand-charcoal text-xs font-bold shadow-sm hover:opacity-95">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- FOOTER (VISIBLE WHITE FACEBOOK & TIKTOK TAGS)             -->
+  <!-- ========================================================= -->
+  <footer class="bg-brand-charcoal text-brand-ivory/80 border-t border-brand-gold/25 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <div class="flex items-center gap-2.5 mb-3">
+          <div class="w-8 h-8 rounded-full gold-gradient flex items-center justify-center text-white">
+            <i data-lucide="crown" class="w-4 h-4"></i>
+          </div>
+          <span class="font-display text-xl font-bold text-white">Golden<span class="text-brand-gold">Star</span> Cakes</span>
+        </div>
+        <p class="text-xs leading-relaxed text-brand-ivory/65 mb-4">
+          Handcrafted cakes baked fresh to order from 0.5KG to 5KG. Bespoke designs for weddings, ruracio, birthdays, corporate events, and everyday celebrations.
+        </p>
+        <div class="flex flex-wrap items-center gap-2.5">
+          <a href="https://www.facebook.com/share/g/1HcdhNrSne/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-brand-gold hover:text-brand-charcoal text-white text-xs font-semibold transition">
+            <svg class="w-3.5 h-3.5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
+            </svg>
+            <span>Golden Star Cake</span>
+          </a>
+          <a href="https://www.tiktok.com/@goldenstar.cakes.b?_r=1&_t=ZS-9BaXjUbJM8I" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-brand-gold hover:text-brand-charcoal text-white text-xs font-semibold transition">
+            <i data-lucide="music-2" class="w-3.5 h-3.5"></i>
+            <span>Goldenstar cakes (Buruburu)</span>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="font-display text-white font-bold mb-3">Menu &amp; Portfolio</h4>
+        <ul class="space-y-2 text-xs">
+          <li><button onclick="switchCategory('Forest Cakes')" class="hover:text-brand-gold transition">Forest Cakes (0.5KG – 5KG)</button></li>
+          <li><button onclick="switchCategory('Classic & Fruit')" class="hover:text-brand-gold transition">Classic &amp; Fruit Cakes</button></li>
+          <li><button onclick="switchCategory('Velvet & Chocolate')" class="hover:text-brand-gold transition">Velvet &amp; Chocolate Cakes</button></li>
+          <li><button onclick="switchCategory('Cake Cupboards')" class="hover:text-brand-gold transition">Cake Cupboards (Sold Separately)</button></li>
+          <li><button onclick="switchCategory('Gallery')" class="hover:text-brand-gold transition">Occasions Inspiration Gallery</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-display text-white font-bold mb-3">Bakery Location &amp; Contact</h4>
+        <ul class="space-y-2.5 text-xs">
+          <li class="flex items-start gap-2">
+            <i data-lucide="map-pin" class="w-4 h-4 text-brand-gold shrink-0 mt-0.5"></i>
+            <span>Buruburu Phase 5</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <i data-lucide="phone" class="w-4 h-4 text-brand-gold shrink-0"></i>
+            <a href="tel:0723784185" class="hover:text-brand-gold transition font-semibold">0723784185</a>
+          </li>
+          <li class="flex items-center gap-2">
+            <i data-lucide="mail" class="w-4 h-4 text-brand-gold shrink-0"></i>
+            <a href="mailto:orders@goldenstarcakes.co.ke" class="hover:text-brand-gold transition">orders@goldenstarcakes.co.ke</a>
+            <button onclick="triggerDiscreetOwnerAccess()" title="Staff Portal" class="text-white/25 hover:text-brand-gold transition ml-1">
+              <i data-lucide="shield" class="w-3 h-3"></i>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10 py-4 text-center text-[11px] text-brand-ivory/50">
+      &copy; 2026 GoldenStar Cakes Nairobi. All Rights Reserved.
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION JAVASCRIPT & OFFICIAL PRICE SHEET DATA        -->
+  <!-- ========================================================= -->
+  <script>
+    // SINGLE "Birthday" CATEGORY REPLACING KIDS/ADULT BIRTHDAY
+    const OCCASIONS_LIST = [
+      "Birthday",
+      "Corporate",
+      "Wedding",
+      "Congratulatory",
+      "Baby Shower",
+      "Ruracio",
+      "Quick recovery",
+      "Farewell",
+      "Valentines",
+      "Mother's day",
+      "Father's day",
+      "Women's day",
+      "Men's day"
+    ];
+
+    const ORDER_STATUSES = [
+      "Pending",
+      "Paid",
+      "Bakery",
+      "Ready for Dispatch",
+      "Dispatched",
+      "Delivered",
+      "Completed"
+    ];
+
+    // HELPER: READS BOTH media[0].src AND media[0].url SEAMLESSLY
+    function getProductImage(prod) {
+      if (!prod || !prod.media || !prod.media.length) {
+        return "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=75";
+      }
+      return prod.media[0].src || prod.media[0].url || "";
+    }
+
+    // OFFICIAL GOLDENSTAR CAKE PRICE LIST (UNIFORM PLATED CAKE SLICE PHOTOS)
+    const defaultProducts = [
+      {
+        id: "gs-passion",
+        title: "Passion Cake",
+        category: "Forest Cakes",
+        description: "Zesty Kenyan passion fruit cream layered with moist vanilla forest sponge and white chocolate curls.",
+        media: [{ src: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=75" }],
+        variants: [
+          { size: "0.5KG", regularPrice: 1600, salePrice: null },
+          { size: "1KG", regularPrice: 2400, salePrice: null },
+          { size: "1.5KG", regularPrice: 3200, salePrice: null },
+          { size: "2KG", regularPrice: 4200, salePrice: null },
+          { size: "2.5KG", regularPrice: 5500, salePrice: null },
+          { size: "3KG", regularPrice: 6500, salePrice: null },
+          { size: "3.5KG", regularPrice: 7500, salePrice: null },
+          { size: "4KG", regularPrice: 8600, salePrice: null },
+          { size: "4.5KG", regularPrice: 9800, salePrice: null },
+          { size: "5KG", regularPrice: 10600, salePrice: null }
+        ]
+      },
+      {
+        id: "gs-white-forest",
+        title: "White Forest",
+        category: "Forest Cakes",
+        description: "Delicate vanilla sponge soaked in cherry syrup, whipped dairy cream, and shaved Belgian white chocolate.",
+        media: [{ src: "https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=800&q=75" }],
+        variants: [
+          { size: "0.5KG", regularPrice: 1600, salePrice: null },
+          { size: "1KG", regularPrice: 2400, salePrice: null },
+          { size: "1.5KG", regularPrice: 3200, salePrice: null },
+          { size: "2KG", regularPrice: 4500, salePrice: null },
+          { size: "2.5KG", regularPrice: 5500, salePrice: null },
+          { size: "3KG", regularPrice: 6500, salePrice: null },
+          { size: "3.5KG", regularPrice: 7500, salePrice: null },
+          { size: "4KG", regularPrice: 8500, salePrice: null },
+          { size: "4.5KG", regularPrice: 9600, salePrice: null },
+          { size: "5KG", regularPrice: 10500, salePrice: null }
+        ]
+      },
+      {
+        id: "gs-black-forest",
+        title: "Black Forest",
+        category: "Forest Cakes",
+        description: "Classic dark chocolate sponge layered with dark cherries, fresh whipped cream, and dark chocolate shavings.",
+        media: [{ src: "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=800&q=75" }],
+        variants: [
+          { size: "0.5KG", regularPrice: 1600, salePrice: null },
+          { size: "1KG", regularPrice: 2400, salePrice: null },
+          { size: "1.5KG", regularPrice: 3200, salePrice: null },
+          { size: "2KG", regularPrice: 4500, salePrice: null },
+          { size: "2.5KG", regularPrice: 5500, salePrice: null },
+          { size: "3KG", regularPrice: 6500, salePrice: null },
+          { size: "3.5KG", regularPrice: 7500, salePrice: null },
+          { size: "4KG", regularPrice: 8500, salePrice: null },
+          { size: "4.5KG", regularPrice: 9600, salePrice: null },
+          { size: "5KG", regularPrice: 10500, salePrice: null }
+        ]
+      },
+      {
+        id: "gs-amarula-bf",
+        title: "Amarula Black Forest",
+        category: "Forest Cakes",
+        description: "Rich chocolate forest sponge infused with creamy Amarula liqueur, dark cherries, and chocolate ganache.",
+        media: [{ src: "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=800&q=75" }],
+        variants: [
+          { size: "0.5KG", regularPrice: 1900, salePrice: null },
+          { size: "1KG", regularPrice: 2700, salePrice: null },
+          { size: "1.5KG", regularPrice: 4000, salePrice: null },
+          { size: "2KG", regularPrice: 5500, salePrice: null },
+          { size: "2.5KG", regularPrice: 6500, salePrice: null },
+          { size: "3KG", regularPrice: 7500, salePrice: null },
+          { size: "3.5KG", regularPrice: 8500, salePrice: null },
+          { size: "4KG", regularPrice: 9500, salePrice: null },
+          { size: "4.5KG", regularPrice: 10500, salePrice: null },
+          { size: "5KG", regularPrice: 10500, salePrice: null }
+        ]
+      },
+      {
+        id: "gs-amarula-wf",
+        title: "Amarula White Forest",
+        category: "Forest Cakes",
+        description: "Velvety vanilla sponge drizzled with Amarula cream, white chocolate shards, and fresh cream.",
+        media: [{ src: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=800&q=75" }],
+        variants: [
+          { size: "0.5KG", regularPrice: 1900, salePrice: null },
+          { size: "1KG", regularPrice: 2900, salePrice: null },
+          { size: "1.5KG", regularPrice: 4000, salePrice: null },
+          { size: "2KG", regularPrice: 5500, salePrice: null },
+          { size: "2.5KG", regularPrice: 6500, salePrice: null },
+          { size: "3KG", regularPrice: 7500, salePrice: null },
+          { size: "3.5KG", regularPrice: 8500, salePrice: null },
+          { size: "4KG", regularPrice: 9500, salePrice: null },
+          { size: "4.5KG", regularPrice: 9500, salePrice: null },
+          { size: "5KG", regularPrice: 13000, salePrice: null }
+        ]
+      },
+      {
+        id: "gs-blueberry",
+        title: "Blueberry Forest",
+        category: "Forest Cakes",
+        description: "Soft vanilla forest sponge filled with sweet-tart blueberry compote and whipped cream frosting.",
+        media: [{ src: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=75" }],
+        variants: [
+          { size: "0.5KG", regularPrice: 1700, salePrice: null },
+          { size: "1KG", regularPrice: 2900, salePrice: null },
+          { size: "1.5KG", regularPrice: 4000, salePrice: null },
+          { size: "2KG", regularPrice: 5500, salePrice: null },
+          { size: "2.5KG", regularPrice: 6500, salePrice: null },
+          { size: "3KG", regularPrice: 7500, salePrice: null },
+          { size: "3.5KG", regularPrice: 8500, salePrice: null },
+          { size: "4KG", regularPrice: 8500, salePrice: null },
+          { size: "4.5KG", regularPrice: 9500, salePrice: null },
+          { size: "5KG", regularPrice: 13000, salePrice: null }
+        ]
+      },
+      {
+        id: "gs-raspberry",
+        title: "Raspberry Forest",
+        category: "Forest Cakes",
+        description: "Fragrant raspberry preserve folded into airy cream and white chocolate forest layers.",
+        media: [{ src: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=800&q=75" }],
+        variants: [
+          { size: "0.5KG", regularPrice: 1700, salePrice: null },
+          { size: "1KG", regularPrice: 2900, salePrice: null },
+          { size: "1.5KG", regularPrice: 4000, salePrice: null },
+          { size: "2KG", regularPrice: 5500, salePrice: null },
+          { size: "2.5KG", regularPrice: 6500, salePrice: null },
+          { size: "3KG", regularPrice: 7500, salePrice: null },
+          { size: "3.5KG", regularPrice: 8500, salePrice: null },
+          { size: "4KG", regularPrice: 8500, salePrice: null },
+          { size: "4.5KG", regularPrice: 9500, salePrice: null },
+          { size: "5KG", regularPrice: 13000, salePrice: null }
+        ]
+      },
+      {
+        id: "gs-pinacolada",
+        title: "Pinacolada Forest",
+        category: "Forest Cakes",
+        description: "Tropical pineapple chunks and toasted coconut cream layered inside moist vanilla forest sponge.",
+        media: [{ src: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=800&q=75" }],
+        variants: [
+          { size: "0.5KG", regularPrice: 1700, salePrice: null },
+          { size: "1KG", regularPrice: 2900, salePrice: null },
+          { size: "1.5KG", regularPrice: 4000, salePrice: null },
+          { size: "2KG", regularPrice: 5500, salePrice: null },
+          { size: "2.5KG", regularPrice: 6500, salePrice: null },
+          { size: "3KG", regularPrice: 7500, salePrice: null },
+          { size: "3.5KG", regularPrice: 8500, salePrice: null },
+          { size: "4KG", regularPrice: 9000, salePrice: null },
+          { size: "4.5KG", regularPrice: 10500, salePrice: null },
+          { size: "5KG", regularPrice: 12000, salePrice: null }
+        ]
+      },
+      {
+        id: "gs-forest-fudge",
+        title: "Forest Fudge",
+        category: "Forest Cakes",
+        description: "Decadent chocolate fudge ribbons swirled with forest cream and rich cocoa sponge.",
+        media: [{ src: "https://images.unsplash.com/photo-1605807646983-377bc5a76493?auto=format&fit=crop&w=800&q=75" }],
+        variants: [
+          { size: "0.5KG", regularPrice: 1700, salePrice: null },
+          { size: "1KG", regularPrice: 2900, salePrice: null },
+          { size: "1.5KG", regularPrice: 4000, salePrice: null },
+          { size: "2KG", regularPrice: 5500, salePrice: null },
+          { size: "2.5KG", regularPrice: 6500, salePrice: null },
+          { size: "3KG", regularPrice: 7500, salePrice: null },
+          { size: "3.5KG", regularPrice: 8500, salePrice: null },
+          { size: "4KG", regularPrice: 9000, salePrice: null },
+          { size: "4.5KG", regularPrice: 10600, salePrice: null },
+          { size: "5KG", regularPrice: 12000, salePrice: null }
+        ]
+      },
+      {
+        id: "gs-mocha",
+        title: "Mocha Forest",
+        category: "Forest Cakes",
+        description: "Kenyan AA espresso-infused chocolate sponge with silky coffee cream and dark cocoa dusting.",
+        media: [{ src: "https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&w=800&q=75" }],
+        variants: [
+          { size: "0.5KG", regularPrice: 1800, salePrice: null },
+          { size: "1KG", regularPrice: 2600, salePrice: null },
+          { size: "1.5KG", regularPrice: 4500, salePrice: null },
+          { size: "2KG", regularPrice: 5600, salePrice: null },
+          { size: "2.5KG", regularPrice: 6500, salePrice: null },
+          { size: "3KG", regularPrice: 7500, salePrice: null },
+          { size: "3.5KG", regularPrice: 8500, salePrice: null },
+          { size: "4KG", regularPrice: 9000, salePrice: null },
+          { size: "4.5KG", regularPrice: 9600, salePrice: null },
+          { size: "5KG", regularPrice: 12000, salePrice: null }
+        ]
+      },
+      {
+        id: "gs-butterscotch",
+        title: "Butter Scotch",
+        category: "Forest Cakes",
+        description: "Caramelized brown-butter crunch praline layered with golden butterscotch cream.",
+        media: [{ src: "https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&fit=crop&w=800&q=75" }],
+        variants: [
+          { size: "0.5KG", regularPrice: 1700, salePrice: null },
+          { size: "1KG", regularPrice: 2800, salePrice: null },
+          { size: "1.5KG", regularPrice: 4000, salePrice: null },
+          { size: "2KG", regularPrice: 5500, salePrice: null },
+          { size: "2.5KG", regularPrice: 6500, salePrice: null },
+          { size: "3KG", regularPrice: 7500, salePrice: null },
+          { size: "3.5KG", regularPrice: 8500, salePrice: null },
+          { size: "4KG", regularPrice: 9700, salePrice: null },
+          { size: "4.5KG", regularPrice: 10100, salePrice: null },
+          { size: "5KG", regularPrice: 12000, salePrice: null }
+        ]
+      },
+      {
+        id: "gs-tiramisu",
+        title: "Tiramisu",
+        category: "Forest Cakes",
+        description: "Italian-inspired espresso sponge layered with mascarpone cream and Dutch-processed cocoa.",
+        media: [{ src: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=75" }],
+        variants: [
+          { size: "0.5KG", regularPrice: 1700, salePrice: null },
+          { size: "1KG", regularPrice: 2800, salePrice: null },
+          { size: "1.5KG", regularPrice: 4000, salePrice: null },
+          { size: "2KG", regularPrice: 5500, salePrice: null },
+          { size: "2.5KG", regularPrice: 6500, salePrice: null },
+          { size: "3KG", regularPrice: 7500, salePrice: null },
+          { size: "3.5KG", regularPrice: 8500, salePrice: null },
+          { size: "4KG", regularPrice: 9700, salePrice: null },
+          { size: "4.5KG", regularPrice: 10200, salePrice: null },
+          { size: "5KG", regularPrice: 12000, salePrice: null }
+        ]
+      },
+      {
+        id: "gs-vanilla",
+        title: "Vanilla Cake",
+        category: "Classic & Fruit",
+        description: "Madagascar vanilla bean butter sponge with silky whipped vanilla buttercream finish.",
+        media: [{ src: "https://images.unsplash.com/photo-1557925923-cd4648e211a0?auto=format&fit=crop&w=800&q=75" }],
+        variants: [
+          { size: "0.5KG", regularPrice: 1500, salePrice: null },
+          { size: "1KG", regularPrice: 2200, salePrice: null },
+          { size: "1.5KG", regularPrice: 3500, salePrice: null },
+          { size: "2KG", regularPrice: 4500, salePrice: null },
+          { size: "2.5KG", regularPrice: 5000, salePrice: null },
+          { size: "3KG", regularPrice: 6000, salePrice: null },
+          { size: "3.5KG", regularPrice: 7100, salePrice: null },
+          { size: "4KG", regularPrice: 8200, salePrice: null },
+          { size: "4.5KG", regularPrice: 9100, salePrice: null },
+          { size: "5KG", regularPrice: 10600, salePrice: null }
+        ]
+      },
+      {
+        id: "gs-marble",
+        title: "Marble Cake",
+        category: "Classic & Fruit",
+        description: "Artisanal swirl of golden vanilla and rich cocoa sponge finished with dual chocolate cream.",
+        media: [{ src: "https://images.unsplash.com/photo-1602351447937-745cb720612f?auto=format&fit=crop&w=800&q=75" }],
+        variants: [
+          { size: "0.5KG", regularPrice: 1600, salePrice: null },
+          { size: "1KG", regularPrice: 2400, salePrice: null },
+          { size: "1.5KG", regularPrice: 3500, salePrice: null },
+          { size: "2KG", regularPrice: 5600, salePrice: null },
+          { size: "2.5KG", regularPrice: 6200, salePrice: null },
+          { size: "3KG", regularPrice: 7800, salePrice: null },
+          { size: "3.5KG", regularPrice: 8500, salePrice: null },
+          { size: "4KG", regularPrice: 9000, salePrice: null },
+          { size: "4.5KG", regularPrice: 10500, salePrice: null },
+          { size: "5KG", regularPrice: 10700, salePrice: null }
+        ]
+      },
+      {
+        id: "gs-orange",
+        title: "Orange Cake",
+        category: "Classic & Fruit",
+        description: "Sun-ripened orange zest and fresh citrus juice baked into a tender, aromatic sponge.",
+        media: [{ src: "https://images.unsplash.com/photo-1519340333755-56e9c1d04579?auto=format&fit=crop&w=800&q=75" }],
+        variants: [
+          { size: "0.5KG", regularPrice: 1600, salePrice: null },
+          { size: "1KG", regularPrice: 2400, salePrice: null },
+          { size: "1.5KG", regularPrice: 3500, salePrice: null },
+          { size: "2KG", regularPrice: 5600, salePrice: null },
+          { size: "2.5KG", regularPrice: 6200, salePrice: null },
+          { size: "3KG", regularPrice: 7800, salePrice: null },
+          { size: "3.5KG", regularPrice: 8500, salePrice: null },
+          { size: "4KG", regularPrice: 9000, salePrice: null },
+          { size: "4.5KG", regularPrice: 10500, salePrice: null },
+          { size: "5KG", regularPrice: 10500, salePrice: null }
+        ]
+      },
+      {
+        id: "gs-lemon",
+        title: "Lemon Cake",
+        category: "Classic & Fruit",
+        description: "Refreshing lemon sponge layered with tangy homemade lemon curd and light citrus cream.",
+        media: [{ src: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=800&q=75" }],
+        variants: [
+          { size: "0.5KG", regularPrice: 1600, salePrice: null },
+          { size: "1KG", regularPrice: 2400, salePrice: null },
+          { size: "1.5KG", regularPrice: 3600, salePrice: null },
+          { size: "2KG", regularPrice: 6000, salePrice: null },
+          { size: "2.5KG", regularPrice: 7200, salePrice: null },
+          { size: "3KG", regularPrice: 8800, salePrice: null },
+          { size: "3.5KG", regularPrice: 9500, salePrice: null },
+          { size: "4KG", regularPrice: 10000, salePrice: null },
+          { size: "4.5KG", regularPrice: 11500, salePrice: null },
+          { size: "5KG", regularPrice: 12000, salePrice: null }
+        ]
+      },
+      {
+        id: "gs-strawberry",
+        title: "Strawberry Cake",
+        category: "Classic & Fruit",
+        description: "Fresh strawberry purée sponge layered with ripe strawberry compote and pink velvet cream.",
+        media: [{ src: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=75" }],
+        variants: [
+          { size: "0.5KG", regularPrice: 1600, salePrice: null },
+          { size: "1KG", regularPrice: 2400, salePrice: null },
+          { size: "1.5KG", regularPrice: 3600, salePrice: null },
+          { size: "2KG", regularPrice: 6000, salePrice: null },
+          { size: "2.5KG", regularPrice: 7200, salePrice: null },
+          { size: "3KG", regularPrice: 8800, salePrice: null },
+          { size: "3.5KG", regularPrice: 9500, salePrice: null },
+          { size: "4KG", regularPrice: 10000, salePrice: null },
+          { size: "4.5KG", regularPrice: 11500, salePrice: null },
+          { size: "5KG", regularPrice: 12000, salePrice: null }
+        ]
+      },
+      {
+        id: "gs-caramel",
+        title: "Caramel Cake",
+        category: "Classic & Fruit",
+        description: "Rich salted caramel sponge glazed with slow-cooked golden caramel drip (starts from 1KG).",
+        media: [{ src: "https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&fit=crop&w=800&q=75" }],
+        variants: [
+          { size: "1KG", regularPrice: 3000, salePrice: null },
+          { size: "1.5KG", regularPrice: 4500, salePrice: null },
+          { size: "2KG", regularPrice: 6000, salePrice: null },
+          { size: "2.5KG", regularPrice: 7500, salePrice: null },
+          { size: "3KG", regularPrice: 8500, salePrice: null },
+          { size: "3.5KG", regularPrice: 9500, salePrice: null },
+          { size: "4KG", regularPrice: 10500, salePrice: null },
+          { size: "4.5KG", regularPrice: 11500, salePrice: null },
+          { size: "5KG", regularPrice: 12500, salePrice: null }
+        ]
+      },
+      {
+        id: "gs-fruit-cake",
+        title: "Rich Fruit Cake",
+        category: "Classic & Fruit",
+        description: "Traditional spiced fruit cake loaded with macerated raisins, cherries, nuts, and marzipan finish.",
+        media: [{ src: "https://images.unsplash.com/photo-1607920591413-4ec007e70023?auto=format&fit=crop&w=800&q=75" }],
+        variants: [
+          { size: "0.5KG", regularPrice: 1800, salePrice: null },
+          { size: "1KG", regularPrice: 2900, salePrice: null },
+          { size: "1.5KG", regularPrice: 4500, salePrice: null },
+          { size: "2KG", regularPrice: 6500, salePrice: null },
+          { size: "2.5KG", regularPrice: 7500, salePrice: null },
+          { size: "3KG", regularPrice: 8500, salePrice: null },
+          { size: "3.5KG", regularPrice: 9500, salePrice: null },
+          { size: "4KG", regularPrice: 10500, salePrice: null },
+          { size: "4.5KG", regularPrice: 11500, salePrice: null },
+          { size: "5KG", regularPrice: 12500, salePrice: null }
+        ]
+      },
+      {
+        id: "gs-red-velvet",
+        title: "Red Velvet",
+        category: "Velvet & Chocolate",
+        description: "Crimson buttermilk cocoa sponge paired with signature tangy cream cheese frosting.",
+        media: [{ src: "https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?auto=format&fit=crop&w=800&q=75" }],
+        variants: [
+          { size: "0.5KG", regularPrice: 1800, salePrice: null },
+          { size: "1KG", regularPrice: 3000, salePrice: null },
+          { size: "1.5KG", regularPrice: 4500, salePrice: null },
+          { size: "2KG", regularPrice: 5000, salePrice: null },
+          { size: "2.5KG", regularPrice: 6500, salePrice: null },
+          { size: "3KG", regularPrice: 7500, salePrice: null },
+          { size: "3.5KG", regularPrice: 8500, salePrice: null },
+          { size: "4KG", regularPrice: 9500, salePrice: null },
+          { size: "4.5KG", regularPrice: 10500, salePrice: null },
+          { size: "5KG", regularPrice: 12000, salePrice: null }
+        ]
+      },
+      {
+        id: "gs-royal-velvet",
+        title: "Royal Velvet",
+        category: "Velvet & Chocolate",
+        description: "Plush royal-grade velvet sponge layered with whipped mascarpone cream cheese and gold accents.",
+        media: [{ src: "https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=800&q=75" }],
+        variants: [
+          { size: "0.5KG", regularPrice: 1800, salePrice: null },
+          { size: "1KG", regularPrice: 3000, salePrice: null },
+          { size: "1.5KG", regularPrice: 4500, salePrice: null },
+          { size: "2KG", regularPrice: 5000, salePrice: null },
+          { size: "2.5KG", regularPrice: 6500, salePrice: null },
+          { size: "3KG", regularPrice: 7500, salePrice: null },
+          { size: "3.5KG", regularPrice: 8500, salePrice: null },
+          { size: "4KG", regularPrice: 9500, salePrice: null },
+          { size: "4.5KG", regularPrice: 10500, salePrice: null },
+          { size: "5KG", regularPrice: 12000, salePrice: null }
+        ]
+      },
+      {
+        id: "gs-chocolate",
+        title: "Chocolate Cake",
+        category: "Velvet & Chocolate",
+        description: "Deep Dutch-cocoa fudge sponge coated in glossy dark chocolate ganache.",
+        media: [{ src: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=75" }],
+        variants: [
+          { size: "0.5KG", regularPrice: 1600, salePrice: null },
+          { size: "1KG", regularPrice: 2500, salePrice: null },
+          { size: "1.5KG", regularPrice: 3500, salePrice: null },
+          { size: "2KG", regularPrice: 5500, salePrice: null },
+          { size: "2.5KG", regularPrice: 6500, salePrice: null },
+          { size: "3KG", regularPrice: 7500, salePrice: null },
+          { size: "3.5KG", regularPrice: 8500, salePrice: null },
+          { size: "4KG", regularPrice: 9500, salePrice: null },
+          { size: "4.5KG", regularPrice: 10500, salePrice: null },
+          { size: "5KG", regularPrice: 11500, salePrice: null }
+        ]
+      },
+      {
+        id: "gs-cake-cupboards",
+        title: "Cake Cupboards (Boards & Boxes)",
+        category: "Cake Cupboards",
+        description: "Sturdy white & gold-laminated cake drums, square boards & tall window transport boxes sold separately to match your cake size.",
+        media: [{ src: "assetsglow/cake-cupboards.jpeg" }],
+        variants: [
+          { size: "Small (Fits 0.5KG - 1KG)", regularPrice: 250, salePrice: null },
+          { size: "Medium (Fits 1.5KG - 2KG)", regularPrice: 350, salePrice: null },
+          { size: "Large (Fits 2.5KG - 3.5KG)", regularPrice: 500, salePrice: null },
+          { size: "Extra Large Drum (Fits 4KG - 5KG)", regularPrice: 750, salePrice: null }
+        ]
+      }
+    ];
+
+    // LOCAL OCCASIONS GALLERY PORTFOLIO (MAPPED TO YOUR 5 assetsglow/ FOLDERS)
+    const LOCAL_GALLERY_FOLDERS = [
+      {
+        folder: "wedding-photos",
+        occasion: "Wedding",
+        label: "GoldenStar Luxury Wedding Cake Design",
+        files: ["1000519357.jpeg", "1000519358.jpeg", "1000519359.jpeg", "1000519362.jpeg"]
+      },
+      {
+        folder: "ruracio-photos",
+        occasion: "Ruracio",
+        label: "GoldenStar Custom Ruracio Celebration Cake",
+        files: ["1000519367.jpeg"]
+      },
+      {
+        folder: "instituition-company-photos",
+        occasion: "Corporate",
+        label: "GoldenStar Corporate & Institution Milestone Cake",
+        files: [
+          "1000519331.jpeg", "1000519332.jpeg", "1000519333.jpeg", "1000519334.jpeg",
+          "1000519336.jpeg", "1000519338.jpeg", "1000519339.jpeg"
+        ]
+      },
+      {
+        folder: "congrats-photos",
+        occasion: "Congratulatory",
+        label: "GoldenStar Congratulatory & Graduation Cake",
+        files: [
+          "1000519340.jpeg", "1000519341.jpeg", "1000519342.jpeg", "1000519343.jpeg",
+          "1000519344.jpeg", "1000519345.jpeg", "1000519346.jpeg", "1000519347.jpeg",
+          "1000519348.jpeg", "1000519349.jpeg", "1000519350.jpeg", "1000519355.jpeg",
+          "1000519356.jpeg"
+        ]
+      },
+      {
+        folder: "birthday-photos",
+        occasion: "Birthday",
+        label: "GoldenStar Bespoke Birthday Cake Creation",
+        files: [
+          "1000519207.jpeg", "1000519208.jpeg", "1000519209.jpeg", "1000519213.jpeg",
+          "1000519214.jpeg", "1000519215.jpeg", "1000519216.jpeg", "1000519217.jpeg",
+          "1000519218.jpeg", "1000519219.jpeg", "1000519220.jpeg", "1000519221.jpeg",
+          "1000519222.jpeg", "1000519223.jpeg", "1000519224.jpeg", "1000519225.jpeg",
+          "1000519226.jpeg", "1000519227.jpeg", "1000519228.jpeg", "1000519229.jpeg",
+          "1000519230.jpeg", "1000519231.jpeg", "1000519232.jpeg", "1000519233.jpeg",
+          "1000519234.jpeg", "1000519235.jpeg", "1000519238.jpeg", "1000519239.jpeg",
+          "1000519240.jpeg", "1000519241.jpeg", "1000519242.jpeg", "1000519243.jpeg",
+          "1000519244.jpeg", "1000519245.jpeg", "1000519246.jpeg", "1000519247.jpeg",
+          "1000519248.jpeg", "1000519249.jpeg", "1000519250.jpeg", "1000519251.jpeg",
+          "1000519252.jpeg", "1000519253.jpeg", "1000519254.jpeg", "1000519262.jpeg",
+          "1000519263.jpeg", "1000519264.jpeg", "1000519268.jpeg", "1000519269.jpeg",
+          "1000519270.jpeg", "1000519274.jpeg", "1000519275.jpeg", "1000519276.jpeg",
+          "1000519277.jpeg", "1000519278.jpeg", "1000519279.jpeg", "1000519280.jpeg",
+          "1000519281.jpeg", "1000519282.jpeg", "1000519283.jpeg", "1000519285.jpeg",
+          "1000519286.jpeg", "1000519287.jpeg", "1000519288.jpeg", "1000519289.jpeg",
+          "1000519290.jpeg", "1000519291.jpeg", "1000519292.jpeg", "1000519293.jpeg",
+          "1000519294.jpeg", "1000519295.jpeg", "1000519296.jpeg", "1000519297.jpeg",
+          "1000519298.jpeg", "1000519299.jpeg"
+        ]
+      }
+    ];
+
+    const defaultGallery = LOCAL_GALLERY_FOLDERS.flatMap(group =>
+      group.files.map((file, idx) => ({
+        id: `gal-${group.folder}-${idx + 1}`,
+        occasion: group.occasion,
+        description: `${group.label} #${idx + 1}`,
+        url: `assetsglow/${group.folder}/${file}`
+      }))
+    );
+
+    const defaultBanners = [
+      {
+        id: "ban-1",
+        title: "GoldenStar Bespoke Cakes",
+        subtitle: "Freshly baked from 0.5KG to 5KG. Custom designs for Weddings, Ruracio, Birthdays & Corporate milestones.",
+        imageUrl: "assetsglow/wedding-photos/1000519357.jpeg",
+        targetCategory: "Gallery",
+        endDate: "2026-12-31",
+        isActive: true
+      },
+      {
+        id: "ban-2",
+        title: "Signature Amarula & Forest Range",
+        subtitle: "Order online and confirm directly on WhatsApp (0723784185). Same-day Nairobi delivery available.",
+        imageUrl: "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=1400&q=80",
+        targetCategory: "Forest Cakes",
+        endDate: "2026-12-31",
+        isActive: true
+      }
+    ];
+
+    const defaultOrders = [
+      {
+        orderNumber: "GS-9042",
+        source: "Website",
+        customer: {
+          name: "Grace Wanjiku",
+          email: "grace.wanjiku@gmail.com",
+          phone: "0712345678",
+          whatsapp: "0712345678",
+          address: "Buruburu Phase 5",
+          date: "2026-11-23",
+          fulfillment: "Pickup"
+        },
+        items: [
+          {
+            title: "Amarula Black Forest",
+            size: "2KG",
+            occasion: "Birthday",
+            designed: "Yes",
+            inscription: "Happy 30th Birthday Brian",
+            price: 5500,
+            qty: 1
+          }
+        ],
+        totalAmount: 5500,
+        status: "Bakery",
+        createdAt: "2026-11-21 10:15"
+      }
+    ];
+
+    // State Management with LocalStorage Persistence (v5 keys)
+    let products = JSON.parse(localStorage.getItem('gs_products_v5')) || defaultProducts;
+    let galleryItems = JSON.parse(localStorage.getItem('gs_gallery_v5')) || defaultGallery;
+    let banners = JSON.parse(localStorage.getItem('gs_banners_v5')) || defaultBanners;
+    let orders = JSON.parse(localStorage.getItem('gs_orders_v5')) || defaultOrders;
+    let cart = JSON.parse(localStorage.getItem('gs_cart_v5')) || [];
+
+    const defaultOwnerAccount = {
+      name: "GoldenStar Master Admin",
+      email: "owner@goldenstar.co.ke",
+      password: "admin123",
+      phone: "0723784185"
+    };
+    let ownerAccount = JSON.parse(localStorage.getItem('gs_owner_account_v5')) || defaultOwnerAccount;
+
+    const defaultUsers = [
+      {
+        id: "usr-1",
+        name: "Grace Wanjiku",
+        email: "grace.wanjiku@gmail.com",
+        phone: "0712345678",
+        whatsapp: "0712345678",
+        password: "password123",
+        joinedAt: "2026-10-12"
+      }
+    ];
+    let users = JSON.parse(localStorage.getItem('gs_users_v5')) || defaultUsers;
+    let currentUser = JSON.parse(localStorage.getItem('gs_current_user_v5')) || null;
+
+    let activeCategory = 'All';
+    let searchQuery = '';
+    let activeGalleryOccasion = 'All';
+    let currentBannerIndex = 0;
+    let lightboxMediaList = [];
+    let lightboxCurrentIndex = 0;
+    let categoryChartInstance = null;
+    let statusChartInstance = null;
+
+    function saveProducts() { localStorage.setItem('gs_products_v5', JSON.stringify(products)); }
+    function saveGallery() { localStorage.setItem('gs_gallery_v5', JSON.stringify(galleryItems)); }
+    function saveBanners() { localStorage.setItem('gs_banners_v5', JSON.stringify(banners)); }
+    function saveOrders() { localStorage.setItem('gs_orders_v5', JSON.stringify(orders)); }
+    function saveCart() { localStorage.setItem('gs_cart_v5', JSON.stringify(cart)); }
+    function saveUsers() { localStorage.setItem('gs_users_v5', JSON.stringify(users)); }
+    function saveOwnerAccount() { localStorage.setItem('gs_owner_account_v5', JSON.stringify(ownerAccount)); }
+    function saveCurrentUser() {
+      if (currentUser) {
+        localStorage.setItem('gs_current_user_v5', JSON.stringify(currentUser));
+      } else {
+        localStorage.removeItem('gs_current_user_v5');
+      }
+    }
+
+    // =========================================================
+    // INITIALIZATION
+    // =========================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      populateOccasionDropdowns();
+      renderBannersSlider();
+      renderProducts();
+      renderGallery();
+      updateCartUI();
+      updatePendingBadges();
+      syncAuthUI();
+      lucide.createIcons();
+
+      const futureDate = new Date();
+      futureDate.setDate(futureDate.getDate() + 30);
+      const endDateEl = document.getElementById('adEndDate');
+      if (endDateEl) endDateEl.valueAsDate = futureDate;
+
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const custDateEl = document.getElementById('custDate');
+      if (custDateEl) custDateEl.valueAsDate = tomorrow;
+      const manDateEl = document.getElementById('manDate');
+      if (manDateEl) manDateEl.valueAsDate = tomorrow;
+    });
+
+    function populateOccasionDropdowns() {
+      const optionsHtml = OCCASIONS_LIST.map(occ => `<option value="${occ}">${occ}</option>`).join('');
+      const galSelect = document.getElementById('galOccasionInput');
+      if (galSelect) galSelect.innerHTML = optionsHtml;
+      const manSelect = document.getElementById('manOccasion');
+      if (manSelect) manSelect.innerHTML = optionsHtml;
+    }
+
+    // =========================================================
+    // HOMEPAGE-ONLY BANNER VISIBILITY & SLIDER
+    // =========================================================
+    function updateBannerVisibility() {
+      const bannerSection = document.getElementById('heroBannerSection');
+      if (!bannerSection) return;
+      const isHomepage = (activeCategory === 'All' && (!searchQuery || searchQuery.trim() === ''));
+      if (isHomepage) {
+        bannerSection.classList.remove('hidden');
+      } else {
+        bannerSection.classList.add('hidden');
+      }
+    }
+
+    function getActiveBanners() {
+      const today = new Date().toISOString().split('T')[0];
+      return banners.filter(b => b.isActive && b.endDate >= today);
+    }
+
+    function renderBannersSlider() {
+      const container = document.getElementById('bannerSlidesContainer');
+      const dots = document.getElementById('bannerDots');
+      const activeBanners = getActiveBanners();
+
+      if (activeBanners.length === 0) {
+        container.innerHTML = `
+          <div class="p-10 text-white text-center w-full">
+            <h2 class="font-display text-3xl font-bold text-brand-gold">GoldenStar Cakes Nairobi</h2>
+            <p class="text-sm text-white/75 mt-2">Freshly baked cakes from 0.5KG to 5KG. Order online or WhatsApp 0723784185.</p>
+          </div>`;
+        dots.innerHTML = '';
+        return;
+      }
+
+      if (currentBannerIndex >= activeBanners.length) currentBannerIndex = 0;
+      const banner = activeBanners[currentBannerIndex];
+
+      container.innerHTML = `
+        <div class="relative w-full h-[260px] sm:h-[340px] flex items-center">
+          <img src="${banner.imageUrl}" alt="${banner.title}" decoding="async" class="absolute inset-0 w-full h-full object-cover opacity-50">
+          <div class="absolute inset-0 bg-gradient-to-r from-brand-charcoal via-brand-charcoal/80 to-transparent"></div>
+          <div class="relative z-10 px-8 sm:px-16 max-w-2xl space-y-3 animate-fade-slide">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-gold/20 border border-brand-gold/50 text-brand-gold text-xs font-bold uppercase tracking-wider">
+              <i data-lucide="sparkles" class="w-3 h-3"></i> GoldenStar Exclusive
+            </span>
+            <h1 class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">${banner.title}</h1>
+            <p class="text-xs sm:text-sm text-white/85 leading-relaxed">${banner.subtitle}</p>
+            <div class="pt-2">
+              <button onclick="switchCategory('${banner.targetCategory}')" class="px-6 py-2.5 rounded-full gold-gradient text-brand-charcoal font-bold text-xs sm:text-sm shadow-lg hover:scale-105 transition">
+                Explore ${banner.targetCategory} &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      dots.innerHTML = activeBanners.map((_, idx) => `
+        <button onclick="goToBanner(${idx})" class="h-2 rounded-full transition-all ${idx === currentBannerIndex ? 'w-7 bg-brand-gold' : 'w-2 bg-white/50'}"></button>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function prevBanner() {
+      const len = getActiveBanners().length;
+      if (len <= 1) return;
+      currentBannerIndex = (currentBannerIndex - 1 + len) % len;
+      renderBannersSlider();
+    }
+
+    function nextBanner() {
+      const len = getActiveBanners().length;
+      if (len <= 1) return;
+      currentBannerIndex = (currentBannerIndex + 1) % len;
+      renderBannersSlider();
+    }
+
+    function goToBanner(idx) {
+      currentBannerIndex = idx;
+      renderBannersSlider();
+    }
+
+    // =========================================================
+    // CATEGORY & GALLERY NAVIGATION
+    // =========================================================
+    function switchCategory(cat) {
+      activeCategory = cat;
+      updateBannerVisibility();
+
+      document.querySelectorAll('.cat-pill').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.classList.add('bg-brand-gold', 'text-brand-charcoal', 'shadow-xs');
+          btn.classList.remove('bg-white', 'text-brand-charcoal', 'border', 'border-brand-softgray');
+        } else if (btn.dataset.cat !== 'Offers' && btn.dataset.cat !== 'Gallery') {
+          btn.classList.remove('bg-brand-gold', 'shadow-xs');
+          btn.classList.add('bg-white', 'border', 'border-brand-softgray');
+        }
+      });
+
+      const catalogSec = document.getElementById('catalogSection');
+      const gallerySec = document.getElementById('gallerySection');
+
+      if (cat === 'Gallery') {
+        catalogSec.classList.add('hidden');
+        gallerySec.classList.remove('hidden');
+        renderGallery();
+      } else {
+        gallerySec.classList.add('hidden');
+        catalogSec.classList.remove('hidden');
+        renderProducts();
+      }
+      lucide.createIcons();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      if (activeCategory === 'Gallery' && searchQuery !== '') {
+        switchCategory('All');
+      } else {
+        updateBannerVisibility();
+        renderProducts();
+      }
+    }
+
+    function resetFilters() {
+      activeCategory = 'All';
+      searchQuery = '';
+      const searchEl = document.getElementById('searchInput');
+      if (searchEl) searchEl.value = '';
+      switchCategory('All');
+    }
+
+    // =========================================================
+    // STOREFRONT CATALOG RENDERING (LAZY-LOADED UNIFORM CARDS)
+    // =========================================================
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const heading = document.getElementById('catalogHeading');
+      const countLabel = document.getElementById('productCountLabel');
+
+      let filtered = products.filter(p => {
+        const hasOffer = p.variants.some(v => v.salePrice && v.salePrice < v.regularPrice);
+        if (activeCategory === 'Offers' && !hasOffer) return false;
+        if (activeCategory !== 'All' && activeCategory !== 'Offers' && p.category !== activeCategory) return false;
+
+        if (searchQuery) {
+          const matchTitle = p.title.toLowerCase().includes(searchQuery);
+          const matchCat = p.category.toLowerCase().includes(searchQuery);
+          const matchDesc = (p.description || '').toLowerCase().includes(searchQuery);
+          return matchTitle || matchCat || matchDesc;
+        }
+        return true;
+      });
+
+      heading.textContent = activeCategory === 'All' ? 'All Flavors & Cake Cupboards' : activeCategory;
+      countLabel.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'item' : 'items'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-3xl p-12 text-center border border-brand-softgray">
+            <i data-lucide="cake-slice" class="w-10 h-10 text-brand-gold mx-auto mb-3"></i>
+            <h3 class="font-display text-xl font-bold">No matching items found</h3>
+            <p class="text-xs text-brand-muted mt-1">Try another flavor or reset filters.</p>
+            <button onclick="resetFilters()" class="mt-4 px-5 py-2 rounded-full bg-brand-charcoal text-white text-xs font-bold">Reset Filters</button>
+          </div>`;
+        lucide.createIcons();
+        return;
+      }
+
+      const occasionOptions = OCCASIONS_LIST.map(o => `<option value="${o}">${o}</option>`).join('');
+
+      grid.innerHTML = filtered.map(prod => {
+        const firstVariant = prod.variants[0];
+        const hasOffer = prod.variants.some(v => v.salePrice && v.salePrice < v.regularPrice);
+        const activePrice = (firstVariant.salePrice && firstVariant.salePrice < firstVariant.regularPrice)
+          ? firstVariant.salePrice
+          : firstVariant.regularPrice;
+        const isCupboard = prod.category === 'Cake Cupboards';
+        const imgSrc = getProductImage(prod);
+
+        return `
+          <div class="bg-white rounded-3xl border border-brand-softgray overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between group">
+            <div>
+              <div onclick="openProductLightbox('${prod.id}')" class="relative h-52 bg-brand-cream overflow-hidden cursor-pointer">
+                <img src="${imgSrc}" alt="${prod.title}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brand-charcoal/85 text-brand-gold text-[10px] font-bold uppercase tracking-wider">
+                  ${prod.category}
+                </span>
+                ${hasOffer ? `
+                  <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-rose-600 text-white text-[10px] font-bold uppercase shadow">
+                    Offer
+                  </span>` : ''}
+                <span class="absolute bottom-2.5 right-2.5 w-8 h-8 rounded-full bg-white/90 text-brand-charcoal flex items-center justify-center shadow opacity-0 group-hover:opacity-100 transition">
+                  <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+
+              <div class="p-5 space-y-3">
+                <div>
+                  <h3 class="font-display text-lg font-bold text-brand-charcoal leading-snug">${prod.title}</h3>
+                  <p class="text-xs text-brand-muted line-clamp-2 mt-1">${prod.description || ''}</p>
+                </div>
+
+                <div class="flex items-baseline gap-2 pt-1">
+                  <span id="price-display-${prod.id}" class="font-display text-xl font-bold text-brand-charcoal">
+                    KES ${activePrice.toLocaleString()}
+                  </span>
+                  <span id="old-price-${prod.id}" class="${(firstVariant.salePrice && firstVariant.salePrice < firstVariant.regularPrice) ? '' : 'hidden'} text-xs text-brand-muted line-through">
+                    KES ${firstVariant.regularPrice.toLocaleString()}
+                  </span>
+                </div>
+
+                <div>
+                  <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-muted mb-1">
+                    ${isCupboard ? 'Select Cupboard Size' : 'Select Cake Weight (0.5KG – 5KG)'}
+                  </label>
+                  <select id="size-select-${prod.id}" onchange="updateCardVariantPrice('${prod.id}')" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3 py-2 text-xs font-bold text-brand-charcoal focus:border-brand-gold focus:outline-none">
+                    ${prod.variants.map((v, idx) => `
+                      <option value="${idx}">${v.size} — KES ${(v.salePrice && v.salePrice < v.regularPrice ? v.salePrice : v.regularPrice).toLocaleString()}</option>
+                    `).join('')}
+                  </select>
+                </div>
+
+                ${!isCupboard ? `
+                  <div class="grid grid-cols-2 gap-2">
+                    <div>
+                      <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-muted mb-1">Occasion</label>
+                      <select id="occasion-select-${prod.id}" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-2.5 py-1.5 text-xs font-medium text-brand-charcoal focus:border-brand-gold focus:outline-none">
+                        ${occasionOptions}
+                      </select>
+                    </div>
+                    <div>
+                      <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-muted mb-1">Cake Designed?</label>
+                      <select id="designed-select-${prod.id}" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-2.5 py-1.5 text-xs font-bold text-brand-charcoal focus:border-brand-gold focus:outline-none">
+                        <option value="No">No (Standard)</option>
+                        <option value="Yes">Yes (Custom Design)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-[10px] font-bold uppercase tracking-wider text-brand-muted mb-1">Cake Inscription (Message)</label>
+                    <input type="text" id="inscription-${prod.id}" placeholder="e.g. Happy Birthday Joy!" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3 py-1.5 text-xs focus:border-brand-gold focus:outline-none">
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 pt-1">
+              <button onclick="addToCart('${prod.id}')" class="w-full py-2.5 rounded-xl bg-brand-charcoal hover:bg-brand-goldDark text-white font-bold text-xs transition flex items-center justify-center gap-2 shadow-xs">
+                <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-brand-gold"></i>
+                <span>Add to Order</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function updateCardVariantPrice(prodId) {
+      const prod = products.find(p => p.id === prodId);
+      if (!prod) return;
+      const idx = parseInt(document.getElementById(`size-select-${prodId}`).value, 10);
+      const variant = prod.variants[idx];
+      const hasSale = variant.salePrice && variant.salePrice < variant.regularPrice;
+      const effectivePrice = hasSale ? variant.salePrice : variant.regularPrice;
+
+      document.getElementById(`price-display-${prodId}`).textContent = `KES ${effectivePrice.toLocaleString()}`;
+      const oldPriceEl = document.getElementById(`old-price-${prodId}`);
+      if (hasSale) {
+        oldPriceEl.textContent = `KES ${variant.regularPrice.toLocaleString()}`;
+        oldPriceEl.classList.remove('hidden');
+      } else {
+        oldPriceEl.classList.add('hidden');
+      }
+    }
+
+    // =========================================================
+    // OCCASIONS INSPIRATION GALLERY & FULLSCREEN VIEWER
+    // =========================================================
+    function renderGallery() {
+      const filtersEl = document.getElementById('galleryOccasionFilters');
+      const gridEl = document.getElementById('galleryGrid');
+      const countEl = document.getElementById('galleryCountLabel');
+
+      const allFilterButtons = ['All', ...OCCASIONS_LIST];
+      filtersEl.innerHTML = allFilterButtons.map(occ => {
+        const active = activeGalleryOccasion === occ;
+        return `
+          <button onclick="filterGalleryByOccasion('${occ.replace(/'/g, "\\'")}')" class="shrink-0 px-4 py-2 rounded-full text-xs font-bold transition ${
+            active
+              ? 'bg-brand-gold text-brand-charcoal shadow-xs'
+              : 'bg-white border border-brand-softgray text-brand-charcoal hover:border-brand-gold'
+          }">
+            ${occ}
+          </button>`;
+      }).join('');
+
+      const filteredGallery = activeGalleryOccasion === 'All'
+        ? galleryItems
+        : galleryItems.filter(item => item.occasion === activeGalleryOccasion);
+
+      countEl.textContent = `${filteredGallery.length} ${filteredGallery.length === 1 ? 'Design' : 'Designs'}`;
+
+      if (filteredGallery.length === 0) {
+        gridEl.innerHTML = `
+          <div class="col-span-full bg-white rounded-3xl p-12 text-center border border-brand-softgray">
+            <i data-lucide="image" class="w-10 h-10 text-brand-gold mx-auto mb-3"></i>
+            <h3 class="font-display text-xl font-bold">No designs posted for "${activeGalleryOccasion}" yet</h3>
+            <p class="text-xs text-brand-muted mt-1">Contact us on WhatsApp (0723784185) and we will craft a bespoke design for your occasion!</p>
+          </div>`;
+        lucide.createIcons();
+        return;
+      }
+
+      gridEl.innerHTML = filteredGallery.map((item, idx) => `
+        <div onclick="openGalleryLightbox(${idx})" class="group bg-white rounded-3xl border border-brand-softgray overflow-hidden shadow-xs hover:shadow-lg transition cursor-pointer flex flex-col">
+          <div class="relative h-64 bg-brand-cream overflow-hidden">
+            <img src="${item.url}" alt="${item.description}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-brand-charcoal/85 text-brand-gold text-[10px] font-bold uppercase tracking-wider">
+              ${item.occasion}
+            </span>
+            <div class="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+              <span class="px-4 py-2 rounded-full bg-white text-brand-charcoal text-xs font-bold shadow flex items-center gap-1.5">
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i> Full Screen
+              </span>
+            </div>
+          </div>
+          <div class="p-4">
+            <p class="text-xs font-semibold text-brand-charcoal leading-relaxed">${item.description}</p>
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function filterGalleryByOccasion(occ) {
+      activeGalleryOccasion = occ;
+      renderGallery();
+    }
+
+    function openGalleryLightbox(index) {
+      const filteredGallery = activeGalleryOccasion === 'All'
+        ? galleryItems
+        : galleryItems.filter(item => item.occasion === activeGalleryOccasion);
+
+      lightboxMediaList = filteredGallery.map(item => ({
+        url: item.url,
+        caption: `[${item.occasion}] ${item.description}`
+      }));
+      lightboxCurrentIndex = index;
+      renderLightboxSlide();
+      document.getElementById('lightboxModal').classList.remove('hidden');
+    }
+
+    function openProductLightbox(prodId) {
+      const prod = products.find(p => p.id === prodId);
+      if (!prod) return;
+      lightboxMediaList = prod.media.map(m => ({
+        url: m.src || m.url,
+        caption: `${prod.title} (${prod.category}) — ${prod.description || ''}`
+      }));
+      lightboxCurrentIndex = 0;
+      renderLightboxSlide();
+      document.getElementById('lightboxModal').classList.remove('hidden');
+    }
+
+    function renderLightboxSlide() {
+      const item = lightboxMediaList[lightboxCurrentIndex];
+      if (!item) return;
+      document.getElementById('lightboxContent').innerHTML = `
+        <img src="${item.url}" alt="${item.caption}" class="max-h-[76vh] max-w-full rounded-2xl shadow-2xl object-contain border border-white/15">
+        <div class="mt-4 text-center max-w-xl px-4">
+          <p class="text-white text-sm font-semibold">${item.caption}</p>
+          <span class="text-brand-gold text-xs font-bold mt-1 inline-block">
+            Photo ${lightboxCurrentIndex + 1} of ${lightboxMediaList.length} (Use Left / Right arrows)
+          </span>
+        </div>
+      `;
+    }
+
+    function navigateLightbox(step) {
+      if (lightboxMediaList.length <= 1) return;
+      lightboxCurrentIndex = (lightboxCurrentIndex + step + lightboxMediaList.length) % lightboxMediaList.length;
+      renderLightboxSlide();
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightboxModal').classList.add('hidden');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const lb = document.getElementById('lightboxModal');
+      if (lb && !lb.classList.contains('hidden')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowRight') navigateLightbox(1);
+        if (e.key === 'ArrowLeft') navigateLightbox(-1);
+      }
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        triggerDiscreetOwnerAccess();
+      }
+    });
+
+    // =========================================================
+    // CART & DIRECT CHECKOUT -> ORDER PAGE + WHATSAPP
+    // =========================================================
+    function addToCart(prodId) {
+      const prod = products.find(p => p.id === prodId);
+      if (!prod) return;
+      const idx = parseInt(document.getElementById(`size-select-${prodId}`).value, 10);
+      const variant = prod.variants[idx];
+      const price = (variant.salePrice && variant.salePrice < variant.regularPrice) ? variant.salePrice : variant.regularPrice;
+
+      const isCupboard = prod.category === 'Cake Cupboards';
+      const occasionEl = document.getElementById(`occasion-select-${prodId}`);
+      const designedEl = document.getElementById(`designed-select-${prodId}`);
+      const inscEl = document.getElementById(`inscription-${prodId}`);
+
+      const occasion = !isCupboard && occasionEl ? occasionEl.value : 'Accessory / Cupboard';
+      const designed = !isCupboard && designedEl ? designedEl.value : 'N/A';
+      const inscription = !isCupboard && inscEl ? inscEl.value.trim() : '';
+
+      cart.push({
+        cartId: 'c-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        productId: prod.id,
+        title: prod.title,
+        category: prod.category,
+        size: variant.size,
+        occasion,
+        designed,
+        inscription,
+        price,
+        qty: 1,
+        image: getProductImage(prod)
+      });
+
+      saveCart();
+      updateCartUI();
+      toggleCartDrawer(true);
+    }
+
+    function removeFromCart(cartId) {
+      cart = cart.filter(item => item.cartId !== cartId);
+      saveCart();
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cartCountBadge');
+      const container = document.getElementById('cartItemsContainer');
+      const footer = document.getElementById('cartFooter');
+      const subtotalEl = document.getElementById('cartSubtotal');
+
+      badge.textContent = cart.length;
+
+      if (cart.length === 0) {
+        footer.classList.add('hidden');
+        container.innerHTML = `
+          <div class="text-center py-16">
+            <i data-lucide="shopping-bag" class="w-12 h-12 text-brand-softgray mx-auto mb-3"></i>
+            <p class="font-display text-lg font-bold text-brand-charcoal">Your basket is empty</p>
+            <p class="text-xs text-brand-muted mt-1">Select a cake flavor, weight, and occasion from the menu.</p>
+          </div>`;
+        lucide.createIcons();
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      subtotalEl.textContent = `KES ${total.toLocaleString()}`;
+
+      container.innerHTML = cart.map(item => `
+        <div class="bg-white p-4 rounded-2xl border border-brand-softgray flex gap-3.5 items-start">
+          <img src="${item.image}" alt="${item.title}" class="w-16 h-16 rounded-xl object-cover shrink-0">
+          <div class="flex-grow min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <h4 class="font-bold text-sm text-brand-charcoal truncate">${item.title}</h4>
+              <button onclick="removeFromCart('${item.cartId}')" class="text-brand-muted hover:text-rose-600">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <p class="text-xs font-semibold text-brand-goldDark">${item.size}</p>
+            ${item.category !== 'Cake Cupboards' ? `
+              <p class="text-[11px] text-brand-muted mt-0.5">Occasion: <strong>${item.occasion}</strong> • Designed: <strong>${item.designed}</strong></p>
+              ${item.inscription ? `<p class="text-[11px] text-brand-charcoal italic mt-0.5">"${item.inscription}"</p>` : ''}
+            ` : ''}
+            <p class="font-bold text-xs text-brand-charcoal mt-1.5">KES ${item.price.toLocaleString()}</p>
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function toggleCartDrawer(forceOpen = null) {
+      const drawer = document.getElementById('cartDrawer');
+      const backdrop = document.getElementById('cartDrawerBackdrop');
+      const isClosed = drawer.classList.contains('translate-x-full');
+
+      if (forceOpen === true || (forceOpen === null && isClosed)) {
+        drawer.classList.remove('translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function openCheckoutModal() {
+      toggleCartDrawer(false);
+      if (!currentUser) {
+        openAuthModal('login', true);
+        return;
+      }
+
+      document.getElementById('custName').value = currentUser.name || '';
+      document.getElementById('custEmail').value = currentUser.email || '';
+      document.getElementById('custPhone').value = currentUser.phone || '';
+      document.getElementById('custWhatsapp').value = currentUser.whatsapp || currentUser.phone || '';
+
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      document.getElementById('checkoutModalTotal').textContent = `KES ${total.toLocaleString()}`;
+      document.getElementById('checkoutModal').classList.remove('hidden');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkoutModal').classList.add('hidden');
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      if (cart.length === 0) return;
+
+      const name = document.getElementById('custName').value.trim();
+      const email = document.getElementById('custEmail').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const whatsapp = document.getElementById('custWhatsapp').value.trim();
+      const date = document.getElementById('custDate').value;
+      const fulfillment = document.getElementById('custFulfillment').value;
+      const address = document.getElementById('custAddress').value.trim();
+      const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      const orderNumber = 'GS-' + Math.floor(1000 + Math.random() * 9000);
+      const newOrder = {
+        orderNumber,
+        source: "Website",
+        customer: { name, email, phone, whatsapp, date, fulfillment, address },
+        items: [...cart],
+        totalAmount,
+        status: "Pending",
+        createdAt: new Date().toLocaleString()
+      };
+
+      orders.unshift(newOrder);
+      saveOrders();
+
+      cart = [];
+      saveCart();
+      updateCartUI();
+      updatePendingBadges();
+      closeCheckoutModal();
+
+      const itemsText = newOrder.items.map((it, i) =>
+        `${i + 1}. ${it.title} (${it.size}) - KES ${it.price.toLocaleString()}` +
+        (it.occasion !== 'Accessory / Cupboard' ? ` | Occasion: ${it.occasion} | Designed: ${it.designed}` : '') +
+        (it.inscription ? ` | Inscription: "${it.inscription}"` : '')
+      ).join('%0A');
+
+      const waMessage =
+        `*NEW ORDER - GOLDENSTAR CAKES*%0A` +
+        `Order ID: *${orderNumber}*%0A` +
+        `Client: ${name}%0A` +
+        `Call No: ${phone} | WhatsApp: ${whatsapp}%0A` +
+        `Fulfillment: ${fulfillment} (${address})%0A` +
+        `Date Needed: ${date}%0A%0A` +
+        `*Order Items:*%0A${itemsText}%0A%0A` +
+        `*Total: KES ${totalAmount.toLocaleString()}*`;
+
+      openCustomerOrdersModal();
+      window.open(`https://wa.me/254723784185?text=${waMessage}`, '_blank');
+    }
+
+    // =========================================================
+    // CUSTOMER ORDER HISTORY PAGE
+    // =========================================================
+    function openCustomerOrdersModal() {
+      const body = document.getElementById('customerOrdersBody');
+      const userOrders = currentUser && currentUser.role !== 'owner'
+        ? orders.filter(o => o.customer.email.toLowerCase() === currentUser.email.toLowerCase())
+        : orders;
+
+      if (userOrders.length === 0) {
+        body.innerHTML = `
+          <div class="text-center py-10">
+            <i data-lucide="receipt" class="w-10 h-10 text-brand-gold mx-auto mb-2"></i>
+            <p class="font-display text-lg font-bold">No orders placed yet</p>
+            <p class="text-xs text-brand-muted mt-1">Once you place an order, you can track its live status from Pending to Completed right here.</p>
+          </div>`;
+      } else {
+        body.innerHTML = userOrders.map(o => `
+          <div class="bg-brand-ivory rounded-2xl p-5 border border-brand-softgray space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-brand-softgray pb-3">
+              <div>
+                <span class="font-display font-bold text-lg text-brand-charcoal">${o.orderNumber}</span>
+                <span class="text-xs text-brand-muted block">Date Needed: ${o.customer.date} • ${o.customer.fulfillment}</span>
+              </div>
+              <span class="px-3.5 py-1 rounded-full text-xs font-bold bg-brand-charcoal text-brand-gold">
+                ${o.status}
+              </span>
+            </div>
+
+            <div class="space-y-1.5 text-xs">
+              ${o.items.map(it => `
+                <div class="flex justify-between">
+                  <span>
+                    <strong>${it.title}</strong> (${it.size})
+                    ${it.occasion && it.occasion !== 'Accessory / Cupboard' ? `• ${it.occasion} • Designed: ${it.designed}` : ''}
+                    ${it.inscription ? `<em class="text-brand-muted"> — "${it.inscription}"</em>` : ''}
+                  </span>
+                  <span class="font-bold">KES ${it.price.toLocaleString()}</span>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="flex items-center justify-between pt-2 border-t border-brand-softgray">
+              <span class="font-bold text-sm">Total: KES ${o.totalAmount.toLocaleString()}</span>
+              <a href="https://wa.me/254723784185?text=Hello%20GoldenStar%20Cakes,%20following%20up%20on%20my%20order%20*${o.orderNumber}*%20(Status:%20${encodeURIComponent(o.status)})." target="_blank" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#1ebe5d] hover:underline">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Follow Up on WhatsApp
+              </a>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('customerOrdersModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeCustomerOrdersModal() {
+      document.getElementById('customerOrdersModal').classList.add('hidden');
+    }
+
+    // =========================================================
+    // AUTHENTICATION & DISCREET OWNER PORTAL
+    // =========================================================
+    function syncAuthUI() {
+      const loggedOutEl = document.getElementById('loggedOutAuthControls');
+      const loggedInEl = document.getElementById('loggedInAuthControls');
+      const ownerSwitcher = document.getElementById('ownerPortalSwitcher');
+      const badgeName = document.getElementById('currentUserBadgeName');
+
+      if (!currentUser) {
+        loggedOutEl.classList.remove('hidden');
+        loggedOutEl.classList.add('flex');
+        loggedInEl.classList.add('hidden');
+        ownerSwitcher.classList.add('hidden');
+        switchPortal('visitor');
+      } else {
+        loggedOutEl.classList.add('hidden');
+        loggedInEl.classList.remove('hidden');
+        loggedInEl.classList.add('flex');
+        badgeName.textContent = currentUser.name;
+
+        if (currentUser.role === 'owner') {
+          ownerSwitcher.classList.remove('hidden');
+          ownerSwitcher.classList.add('flex');
+        } else {
+          ownerSwitcher.classList.add('hidden');
+          switchPortal('visitor');
+        }
+      }
+    }
+
+    function openAuthModal(tab = 'login', fromCheckout = false) {
+      switchAuthTab(tab);
+      const notice = document.getElementById('checkoutAuthNotice');
+      if (fromCheckout) {
+        notice.classList.remove('hidden');
+      } else {
+        notice.classList.add('hidden');
+      }
+      document.getElementById('authModal').classList.remove('hidden');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.add('hidden');
+    }
+
+    function switchAuthTab(tab) {
+      const loginForm = document.getElementById('authForm-login');
+      const regForm = document.getElementById('authForm-register');
+      const tabLogin = document.getElementById('authTab-login');
+      const tabReg = document.getElementById('authTab-register');
+
+      if (tab === 'login') {
+        loginForm.classList.remove('hidden');
+        regForm.classList.add('hidden');
+        tabLogin.classList.add('bg-brand-charcoal', 'text-white');
+        tabLogin.classList.remove('text-brand-muted');
+        tabReg.classList.remove('bg-brand-charcoal', 'text-white');
+        tabReg.classList.add('text-brand-muted');
+      } else {
+        loginForm.classList.add('hidden');
+        regForm.classList.remove('hidden');
+        tabReg.classList.add('bg-brand-charcoal', 'text-white');
+        tabReg.classList.remove('text-brand-muted');
+        tabLogin.classList.remove('bg-brand-charcoal', 'text-white');
+        tabLogin.classList.add('text-brand-muted');
+      }
+    }
+
+    function handleUserLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const password = document.getElementById('loginPassword').value;
+
+      if (email === ownerAccount.email.toLowerCase() && password === ownerAccount.password) {
+        currentUser = { name: ownerAccount.name, email: ownerAccount.email, phone: ownerAccount.phone, role: 'owner' };
+        saveCurrentUser();
+        syncAuthUI();
+        closeAuthModal();
+        switchPortal('owner');
+        return;
+      }
+
+      const found = users.find(u => u.email.toLowerCase() === email && u.password === password);
+      if (!found) {
+        alert('Invalid email or password. Please try again or create a new account.');
+        return;
+      }
+
+      currentUser = { ...found, role: 'customer' };
+      saveCurrentUser();
+      syncAuthUI();
+      const wasCheckout = !document.getElementById('checkoutAuthNotice').classList.contains('hidden');
+      closeAuthModal();
+      if (wasCheckout && cart.length > 0) openCheckoutModal();
+    }
+
+    function handleCustomerRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const phone = document.getElementById('regPhone').value.trim();
+      const whatsapp = document.getElementById('regWhatsapp').value.trim();
+      const password = document.getElementById('regPassword').value;
+
+      if (users.some(u => u.email.toLowerCase() === email)) {
+        alert('An account with this email already exists. Please Sign In.');
+        switchAuthTab('login');
+        return;
+      }
+
+      const newUser = {
+        id: 'usr-' + Date.now(),
+        name,
+        email,
+        phone,
+        whatsapp,
+        password,
+        joinedAt: new Date().toISOString().split('T')[0]
+      };
+      users.push(newUser);
+      saveUsers();
+
+      currentUser = { ...newUser, role: 'customer' };
+      saveCurrentUser();
+      syncAuthUI();
+      const wasCheckout = !document.getElementById('checkoutAuthNotice').classList.contains('hidden');
+      closeAuthModal();
+      if (wasCheckout && cart.length > 0) openCheckoutModal();
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      saveCurrentUser();
+      syncAuthUI();
+    }
+
+    function triggerDiscreetOwnerAccess() {
+      if (currentUser && currentUser.role === 'owner') {
+        switchPortal('owner');
+      } else {
+        openAuthModal('login');
+      }
+    }
+
+    function switchPortal(mode) {
+      const visitorView = document.getElementById('visitorView');
+      const ownerView = document.getElementById('ownerView');
+      const btnVisitor = document.getElementById('btnViewVisitor');
+      const btnOwner = document.getElementById('btnViewOwner');
+
+      if (mode === 'owner' && currentUser && currentUser.role === 'owner') {
+        visitorView.classList.add('hidden');
+        ownerView.classList.remove('hidden');
+        btnOwner.classList.add('bg-brand-gold', 'text-brand-charcoal');
+        btnOwner.classList.remove('text-white/80');
+        btnVisitor.classList.remove('bg-brand-gold', 'text-brand-charcoal');
+        btnVisitor.classList.add('text-white/80');
+        renderOwnerOrders();
+        renderOwnerProducts();
+        renderOwnerGallery();
+        renderOwnerBanners();
+        renderOwnerAnalytics();
+        loadOwnerSecurityForm();
+      } else {
+        ownerView.classList.add('hidden');
+        visitorView.classList.remove('hidden');
+        btnVisitor.classList.add('bg-brand-gold', 'text-brand-charcoal');
+        btnVisitor.classList.remove('text-white/80');
+        btnOwner.classList.remove('bg-brand-gold', 'text-brand-charcoal');
+        btnOwner.classList.add('text-white/80');
+      }
+      lucide.createIcons();
+    }
+
+    function switchOwnerTab(tabName) {
+      document.querySelectorAll('.owner-tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`ownerTab-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.owner-tab-btn').forEach(btn => {
+        if (btn.dataset.otab === tabName) {
+          btn.classList.add('bg-brand-charcoal', 'text-white', 'shadow-xs');
+          btn.classList.remove('text-brand-muted');
+        } else {
+          btn.classList.remove('bg-brand-charcoal', 'text-white', 'shadow-xs');
+          btn.classList.add('text-brand-muted');
+        }
+      });
+
+      if (tabName === 'analytics') renderOwnerAnalytics();
+      if (tabName === 'gallery') renderOwnerGallery();
+      if (tabName === 'security') loadOwnerSecurityForm();
+      lucide.createIcons();
+    }
+
+    // =========================================================
+    // MASTER ADMIN: ORDERS & MANUAL OFF-WEBSITE ORDER ENTRY
+    // =========================================================
+    function updatePendingBadges() {
+      const activeCount = orders.filter(o => o.status !== 'Completed').length;
+      const badge = document.getElementById('ownerPendingBadge');
+      if (badge) badge.textContent = activeCount;
+    }
+
+    function renderOwnerOrders() {
+      const tbody = document.getElementById('ownerOrdersTableBody');
+      const filter = document.getElementById('ownerOrderFilter').value;
+      const filtered = filter === 'All' ? orders : orders.filter(o => o.status === filter);
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-xs text-brand-muted">No orders match this status filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(o => `
+        <tr class="hover:bg-brand-ivory/60 transition align-top">
+          <td class="py-4 px-4">
+            <span class="font-bold text-brand-charcoal block">${o.orderNumber}</span>
+            <span class="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold ${o.source === 'Off-Website' ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
+              ${o.source || 'Website'}
+            </span>
+            <span class="text-[10px] text-brand-muted block mt-1">Due: ${o.customer.date}</span>
+          </td>
+          <td class="py-4 px-4 text-xs">
+            <p class="font-bold text-brand-charcoal">${o.customer.name}</p>
+            <p class="text-brand-muted">Call: <a href="tel:${o.customer.phone}" class="underline">${o.customer.phone}</a></p>
+            <p class="text-brand-muted">WhatsApp: <strong>${o.customer.whatsapp || o.customer.phone}</strong></p>
+            <p class="text-[11px] text-brand-muted mt-0.5">${o.customer.fulfillment} • ${o.customer.address || 'Buruburu Pickup'}</p>
+          </td>
+          <td class="py-4 px-4 text-xs space-y-1.5 max-w-xs">
+            ${o.items.map(it => `
+              <div class="bg-brand-ivory p-2 rounded-xl border border-brand-softgray">
+                <p class="font-bold text-brand-charcoal">${it.title} (${it.size})</p>
+                ${it.occasion && it.occasion !== 'Accessory / Cupboard' ? `<p class="text-[11px] text-brand-muted">Occasion: <strong>${it.occasion}</strong> • Designed: <strong>${it.designed}</strong></p>` : ''}
+                ${it.inscription ? `<p class="text-[11px] text-brand-goldDark italic">"${it.inscription}"</p>` : ''}
+              </div>
+            `).join('')}
+          </td>
+          <td class="py-4 px-4 font-bold text-brand-charcoal whitespace-nowrap">
+            KES ${o.totalAmount.toLocaleString()}
+          </td>
+          <td class="py-4 px-4">
+            <select onchange="updateOrderStatus('${o.orderNumber}', this.value)" class="text-xs font-bold bg-white border border-brand-softgray rounded-xl px-2.5 py-1.5 focus:border-brand-gold">
+              ${ORDER_STATUSES.map(st => `<option value="${st}" ${o.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+          </td>
+          <td class="py-4 px-4 text-right">
+            <a href="https://wa.me/${formatKenyanWaNumber(o.customer.whatsapp || o.customer.phone)}?text=Hello%20${encodeURIComponent(o.customer.name)},%20your%20GoldenStar%20Cakes%20order%20*${o.orderNumber}*%20status%20is%20now:%20*${encodeURIComponent(o.status)}*." target="_blank" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#25D366] text-white text-[11px] font-bold hover:opacity-90">
+              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp
+            </a>
+          </td>
+        </tr>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function formatKenyanWaNumber(num) {
+      let cleaned = (num || '').replace(/\D/g, '');
+      if (cleaned.startsWith('0')) cleaned = '254' + cleaned.slice(1);
+      if (!cleaned.startsWith('254')) cleaned = '254' + cleaned;
+      return cleaned;
+    }
+
+    function updateOrderStatus(orderNumber, newStatus) {
+      const ord = orders.find(o => o.orderNumber === orderNumber);
+      if (ord) {
+        ord.status = newStatus;
+        saveOrders();
+        updatePendingBadges();
+        renderOwnerOrders();
+      }
+    }
+
+    function openManualOrderModal() {
+      document.getElementById('manualOrderModal').classList.remove('hidden');
+    }
+
+    function closeManualOrderModal() {
+      document.getElementById('manualOrderModal').classList.add('hidden');
+    }
+
+    function handleSaveManualOrder(e) {
+      e.preventDefault();
+      const name = document.getElementById('manCustName').value.trim();
+      const email = document.getElementById('manCustEmail').value.trim() || 'walkin@goldenstarcakes.co.ke';
+      const phone = document.getElementById('manCustPhone').value.trim();
+      const whatsapp = document.getElementById('manCustWhatsapp').value.trim();
+      const itemTitle = document.getElementById('manItemTitle').value.trim();
+      const occasion = document.getElementById('manOccasion').value;
+      const designed = document.getElementById('manDesigned').value;
+      const totalAmount = parseFloat(document.getElementById('manTotal').value);
+      const inscription = document.getElementById('manInscription').value.trim();
+      const date = document.getElementById('manDate').value;
+
+      const newOrder = {
+        orderNumber: 'GS-' + Math.floor(1000 + Math.random() * 9000),
+        source: "Off-Website",
+        customer: {
+          name,
+          email,
+          phone,
+          whatsapp,
+          address: "Walk-In / Direct Order",
+          date,
+          fulfillment: "Pickup"
+        },
+        items: [
+          {
+            title: itemTitle,
+            size: "Custom",
+            occasion,
+            designed,
+            inscription,
+            price: totalAmount,
+            qty: 1
+          }
+        ],
+        totalAmount,
+        status: "Pending",
+        createdAt: new Date().toLocaleString()
+      };
+
+      orders.unshift(newOrder);
+      saveOrders();
+      updatePendingBadges();
+      renderOwnerOrders();
+      e.target.reset();
+      closeManualOrderModal();
+    }
+
+    // =========================================================
+    // MASTER ADMIN: MENU & PRICES MANAGEMENT
+    // =========================================================
+    function toggleProdAddMediaMode(mode) {
+      const urlBox = document.getElementById('prodAddUrlBox');
+      const fileBox = document.getElementById('prodAddFileBox');
+      const urlBtn = document.getElementById('prodAddModeUrlBtn');
+      const fileBtn = document.getElementById('prodAddModeFileBtn');
+      if (mode === 'url') {
+        urlBox.classList.remove('hidden');
+        fileBox.classList.add('hidden');
+        urlBtn.classList.add('bg-brand-charcoal', 'text-white');
+        fileBtn.classList.remove('bg-brand-charcoal', 'text-white');
+      } else {
+        fileBox.classList.remove('hidden');
+        urlBox.classList.add('hidden');
+        fileBtn.classList.add('bg-brand-charcoal', 'text-white');
+        urlBtn.classList.remove('bg-brand-charcoal', 'text-white');
+      }
+    }
+
+    function previewProdAddMedia() {
+      const url = document.getElementById('prodMediaUrl').value.trim();
+      const box = document.getElementById('prodAddPreviewBox');
+      if (url) {
+        document.getElementById('prodAddPreviewImg').src = url;
+        box.classList.remove('hidden');
+      } else {
+        box.classList.add('hidden');
+      }
+    }
+
+    function handleProdAddFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById('prodMediaUrl').value = ev.target.result;
+        previewProdAddMedia();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearProdAddMedia() {
+      document.getElementById('prodMediaUrl').value = '';
+      document.getElementById('prodMediaFile').value = '';
+      document.getElementById('prodAddPreviewBox').classList.add('hidden');
+    }
+
+    function addVariantRow() {
+      const container = document.getElementById('variantsContainer');
+      const row = document.createElement('div');
+      row.className = 'variant-row grid grid-cols-1 sm:grid-cols-3 gap-3 items-end';
+      row.innerHTML = `
+        <div>
+          <input type="text" required class="variant-size w-full text-xs bg-white border border-brand-softgray rounded-xl px-3 py-2 font-medium" placeholder="e.g. 2KG">
+        </div>
+        <div>
+          <input type="number" min="1" step="any" oninput="validatePricingRules()" class="variant-regular w-full text-xs bg-white border border-brand-softgray rounded-xl px-3 py-2 font-bold" placeholder="Regular Price">
+        </div>
+        <div>
+          <input type="number" min="0" step="any" oninput="validatePricingRules()" class="variant-sale w-full text-xs bg-white border border-brand-softgray rounded-xl px-3 py-2 text-rose-600 font-bold" placeholder="Offer Price (Optional)">
+        </div>
+      `;
+      container.appendChild(row);
+    }
+
+    function validatePricingRules() {
+      let valid = true;
+      document.querySelectorAll('#variantsContainer .variant-row').forEach(row => {
+        const reg = parseFloat(row.querySelector('.variant-regular').value);
+        const sale = parseFloat(row.querySelector('.variant-sale').value);
+        if (!isNaN(sale) && sale > 0 && sale >= reg) valid = false;
+      });
+      const warn = document.getElementById('priceValidationWarning');
+      const btn = document.getElementById('saveProductBtn');
+      if (!valid) {
+        warn.classList.remove('hidden');
+        btn.disabled = true;
+        btn.classList.add('opacity-50');
+      } else {
+        warn.classList.add('hidden');
+        btn.disabled = false;
+        btn.classList.remove('opacity-50');
+      }
+      return valid;
+    }
+
+    function handleCreateProduct(e) {
+      e.preventDefault();
+      if (!validatePricingRules()) return;
+
+      const title = document.getElementById('prodTitle').value.trim();
+      const category = document.getElementById('prodCategory').value;
+      const mediaUrl = document.getElementById('prodMediaUrl').value.trim() || 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=75';
+      const description = document.getElementById('prodDesc').value.trim();
+
+      const variants = [];
+      document.querySelectorAll('#variantsContainer .variant-row').forEach(row => {
+        const size = row.querySelector('.variant-size').value.trim();
+        const regularPrice = parseFloat(row.querySelector('.variant-regular').value);
+        const saleVal = parseFloat(row.querySelector('.variant-sale').value);
+        if (size && !isNaN(regularPrice)) {
+          variants.push({
+            size,
+            regularPrice,
+            salePrice: (!isNaN(saleVal) && saleVal > 0) ? saleVal : null
+          });
+        }
+      });
+
+      products.unshift({
+        id: 'gs-' + Date.now(),
+        title,
+        category,
+        description,
+        media: [{ src: mediaUrl }],
+        variants
+      });
+
+      saveProducts();
+      renderProducts();
+      renderOwnerProducts();
+      e.target.reset();
+      clearProdAddMedia();
+    }
+
+    function renderOwnerProducts() {
+      const list = document.getElementById('ownerProductList');
+      list.innerHTML = products.map(p => `
+        <div class="bg-brand-ivory rounded-2xl p-4 border border-brand-softgray flex flex-col justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <img src="${getProductImage(p)}" alt="${p.title}" loading="lazy" class="w-14 h-14 rounded-xl object-cover shrink-0">
+            <div class="min-w-0">
+              <span class="text-[10px] font-bold uppercase text-brand-goldDark">${p.category}</span>
+              <h4 class="font-bold text-sm text-brand-charcoal truncate">${p.title}</h4>
+              <p class="text-[11px] text-brand-muted">${p.variants.length} sizes (from KES ${p.variants[0].regularPrice.toLocaleString()})</p>
+            </div>
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-2 border-t border-brand-softgray">
+            <button onclick="openEditProductModal('${p.id}')" class="px-3 py-1.5 rounded-lg bg-brand-charcoal text-white text-[11px] font-bold hover:bg-brand-goldDark transition">
+              Edit Prices
+            </button>
+            <button onclick="deleteProduct('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-[11px] font-bold hover:bg-rose-100">
+              Delete
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function deleteProduct(id) {
+      products = products.filter(p => p.id !== id);
+      saveProducts();
+      renderProducts();
+      renderOwnerProducts();
+    }
+
+    function openEditProductModal(id) {
+      const prod = products.find(p => p.id === id);
+      if (!prod) return;
+
+      document.getElementById('editProdId').value = prod.id;
+      document.getElementById('editProdTitle').value = prod.title;
+      document.getElementById('editProdCategory').value = prod.category;
+      document.getElementById('editProdDesc').value = prod.description || '';
+      document.getElementById('editProdMediaUrl').value = getProductImage(prod);
+      syncEditProdPreview();
+
+      const container = document.getElementById('editVariantsContainer');
+      container.innerHTML = prod.variants.map(v => `
+        <div class="edit-variant-row grid grid-cols-1 sm:grid-cols-3 gap-2 items-end bg-white p-2.5 rounded-xl border border-brand-softgray">
+          <div>
+            <label class="block text-[10px] text-gray-500 mb-1">Size / Weight *</label>
+            <input type="text" value="${v.size}" required class="edit-v-size w-full text-xs border border-brand-softgray rounded-lg px-2.5 py-1.5 font-medium">
+          </div>
+          <div>
+            <label class="block text-[10px] text-gray-500 mb-1">Regular Price (KES) *</label>
+            <input type="number" min="1" step="any" value="${v.regularPrice}" oninput="validateEditPricingRules()" class="edit-v-regular w-full text-xs border border-brand-softgray rounded-lg px-2.5 py-1.5 font-bold">
+          </div>
+          <div>
+            <label class="block text-[10px] text-gray-500 mb-1">Offer Price (Optional)</label>
+            <input type="number" min="0" step="any" value="${v.salePrice || ''}" oninput="validateEditPricingRules()" class="edit-v-sale w-full text-xs border border-brand-softgray rounded-lg px-2.5 py-1.5 text-rose-600 font-bold" placeholder="Regular only">
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('editProductModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function addEditVariantRow() {
+      const container = document.getElementById('editVariantsContainer');
+      const div = document.createElement('div');
+      div.className = 'edit-variant-row grid grid-cols-1 sm:grid-cols-3 gap-2 items-end bg-white p-2.5 rounded-xl border border-brand-softgray';
+      div.innerHTML = `
+        <div>
+          <input type="text" required placeholder="e.g. 5.5KG" class="edit-v-size w-full text-xs border border-brand-softgray rounded-lg px-2.5 py-1.5 font-medium">
+        </div>
+        <div>
+          <input type="number" min="1" step="any" required oninput="validateEditPricingRules()" placeholder="Regular KES" class="edit-v-regular w-full text-xs border border-brand-softgray rounded-lg px-2.5 py-1.5 font-bold">
+        </div>
+        <div>
+          <input type="number" min="0" step="any" oninput="validateEditPricingRules()" placeholder="Offer KES" class="edit-v-sale w-full text-xs border border-brand-softgray rounded-lg px-2.5 py-1.5 text-rose-600 font-bold">
+        </div>
+      `;
+      container.appendChild(div);
+    }
+
+    function validateEditPricingRules() {
+      let valid = true;
+      document.querySelectorAll('#editVariantsContainer .edit-variant-row').forEach(row => {
+        const reg = parseFloat(row.querySelector('.edit-v-regular').value);
+        const sale = parseFloat(row.querySelector('.edit-v-sale').value);
+        if (!isNaN(sale) && sale > 0 && sale >= reg) valid = false;
+      });
+      const warn = document.getElementById('editPriceValidationWarning');
+      const btn = document.getElementById('saveEditProdBtn');
+      if (!valid) {
+        warn.classList.remove('hidden');
+        btn.disabled = true;
+      } else {
+        warn.classList.add('hidden');
+        btn.disabled = false;
+      }
+      return valid;
+    }
+
+    function toggleEditProdMediaMode(mode) {
+      const urlWrap = document.getElementById('editProdUrlWrapper');
+      const fileWrap = document.getElementById('editProdFileWrapper');
+      if (mode === 'url') {
+        urlWrap.classList.remove('hidden');
+        fileWrap.classList.add('hidden');
+      } else {
+        fileWrap.classList.remove('hidden');
+        urlWrap.classList.add('hidden');
+      }
+    }
+
+    function syncEditProdPreview() {
+      const url = document.getElementById('editProdMediaUrl').value.trim();
+      const wrap = document.getElementById('editProdPreviewWrapper');
+      if (url) {
+        document.getElementById('editProdPreviewImg').src = url;
+        wrap.classList.remove('hidden');
+      } else {
+        wrap.classList.add('hidden');
+      }
+    }
+
+    function handleEditProdFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById('editProdMediaUrl').value = ev.target.result;
+        syncEditProdPreview();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeEditProductPhoto() {
+      document.getElementById('editProdMediaUrl').value = '';
+      document.getElementById('editProdPreviewWrapper').classList.add('hidden');
+    }
+
+    function handleSaveEditedProduct(e) {
+      e.preventDefault();
+      if (!validateEditPricingRules()) return;
+
+      const id = document.getElementById('editProdId').value;
+      const prod = products.find(p => p.id === id);
+      if (!prod) return;
+
+      prod.title = document.getElementById('editProdTitle').value.trim();
+      prod.category = document.getElementById('editProdCategory').value;
+      prod.description = document.getElementById('editProdDesc').value.trim();
+      const newUrl = document.getElementById('editProdMediaUrl').value.trim();
+      if (newUrl) prod.media = [{ src: newUrl }];
+
+      const updatedVariants = [];
+      document.querySelectorAll('#editVariantsContainer .edit-variant-row').forEach(row => {
+        const size = row.querySelector('.edit-v-size').value.trim();
+        const regularPrice = parseFloat(row.querySelector('.edit-v-regular').value);
+        const saleVal = parseFloat(row.querySelector('.edit-v-sale').value);
+        if (size && !isNaN(regularPrice)) {
+          updatedVariants.push({
+            size,
+            regularPrice,
+            salePrice: (!isNaN(saleVal) && saleVal > 0) ? saleVal : null
+          });
+        }
+      });
+      prod.variants = updatedVariants;
+
+      saveProducts();
+      renderProducts();
+      renderOwnerProducts();
+      closeEditProductModal();
+    }
+
+    function closeEditProductModal() {
+      document.getElementById('editProductModal').classList.add('hidden');
+    }
+
+    // =========================================================
+    // MASTER ADMIN: GALLERY MANAGER
+    // =========================================================
+    let uploadedGalDataUrl = '';
+
+    function toggleGalMediaMode(mode) {
+      const fileBox = document.getElementById('galFileBox');
+      const urlBox = document.getElementById('galUrlBox');
+      const fileBtn = document.getElementById('galModeFileBtn');
+      const urlBtn = document.getElementById('galModeUrlBtn');
+      if (mode === 'file') {
+        fileBox.classList.remove('hidden');
+        urlBox.classList.add('hidden');
+        fileBtn.classList.add('bg-brand-charcoal', 'text-white');
+        urlBtn.classList.remove('bg-brand-charcoal', 'text-white');
+      } else {
+        urlBox.classList.remove('hidden');
+        fileBox.classList.add('hidden');
+        urlBtn.classList.add('bg-brand-charcoal', 'text-white');
+        fileBtn.classList.remove('bg-brand-charcoal', 'text-white');
+      }
+    }
+
+    function handleGalFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        uploadedGalDataUrl = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleAddGalleryPhoto(e) {
+      e.preventDefault();
+      const occasion = document.getElementById('galOccasionInput').value;
+      const description = document.getElementById('galDescInput').value.trim();
+      const urlInput = document.getElementById('galImageUrl').value.trim();
+      const finalUrl = uploadedGalDataUrl || urlInput;
+
+      if (!finalUrl) {
+        alert('Please upload a cake photo or paste an image URL/path.');
+        return;
+      }
+
+      galleryItems.unshift({
+        id: 'gal-' + Date.now(),
+        occasion,
+        description,
+        url: finalUrl
+      });
+
+      uploadedGalDataUrl = '';
+      saveGallery();
+      renderGallery();
+      renderOwnerGallery();
+      e.target.reset();
+    }
+
+    function renderOwnerGallery() {
+      const grid = document.getElementById('ownerGalleryGrid');
+      const total = document.getElementById('ownerGalleryTotal');
+      if (!grid) return;
+
+      total.textContent = `${galleryItems.length} Photos`;
+      grid.innerHTML = galleryItems.map(item => `
+        <div class="bg-brand-ivory rounded-2xl border border-brand-softgray overflow-hidden flex flex-col justify-between">
+          <div>
+            <div class="relative h-40">
+              <img src="${item.url}" alt="${item.description}" loading="lazy" class="w-full h-full object-cover">
+              <span class="absolute top-2 left-2 px-2.5 py-0.5 rounded-full bg-brand-charcoal/85 text-brand-gold text-[10px] font-bold">
+                ${item.occasion}
+              </span>
+            </div>
+            <p class="p-3 text-xs font-medium text-brand-charcoal">${item.description}</p>
+          </div>
+          <div class="px-3 pb-3">
+            <button onclick="deleteGalleryPhoto('${item.id}')" class="w-full py-1.5 rounded-lg bg-rose-50 text-rose-600 text-[11px] font-bold hover:bg-rose-100">
+              Remove Photo
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function deleteGalleryPhoto(id) {
+      galleryItems = galleryItems.filter(g => g.id !== id);
+      saveGallery();
+      renderGallery();
+      renderOwnerGallery();
+    }
+
+    // =========================================================
+    // MASTER ADMIN: BANNERS MANAGEMENT
+    // =========================================================
+    function toggleAdMediaMode(mode) {
+      const urlWrap = document.getElementById('adUrlInputWrapper');
+      const fileWrap = document.getElementById('adFileInputWrapper');
+      const urlBtn = document.getElementById('adModeUrlBtn');
+      const fileBtn = document.getElementById('adModeFileBtn');
+      if (mode === 'url') {
+        urlWrap.classList.remove('hidden');
+        fileWrap.classList.add('hidden');
+        urlBtn.classList.add('bg-brand-charcoal', 'text-white');
+        fileBtn.classList.remove('bg-brand-charcoal', 'text-white');
+      } else {
+        fileWrap.classList.remove('hidden');
+        urlWrap.classList.add('hidden');
+        fileBtn.classList.add('bg-brand-charcoal', 'text-white');
+        urlBtn.classList.remove('bg-brand-charcoal', 'text-white');
+      }
+    }
+
+    function previewCreateAdImage() {
+      const url = document.getElementById('adImage').value.trim();
+      const wrap = document.getElementById('adCreatePreviewWrapper');
+      if (url) {
+        document.getElementById('adCreatePreviewImg').src = url;
+        wrap.classList.remove('hidden');
+      } else {
+        wrap.classList.add('hidden');
+      }
+    }
+
+    function handleAdFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById('adImage').value = ev.target.result;
+        previewCreateAdImage();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleCreateAd(e) {
+      e.preventDefault();
+      const title = document.getElementById('adTitle').value.trim();
+      const subtitle = document.getElementById('adSubtitle').value.trim();
+      const imageUrl = document.getElementById('adImage').value.trim() || 'assetsglow/wedding-photos/1000519357.jpeg';
+      const targetCategory = document.getElementById('adTarget').value;
+      const endDate = document.getElementById('adEndDate').value;
+
+      banners.unshift({
+        id: 'ban-' + Date.now(),
+        title,
+        subtitle,
+        imageUrl,
+        targetCategory,
+        endDate,
+        isActive: true
+      });
+
+      saveBanners();
+      renderBannersSlider();
+      renderOwnerBanners();
+      e.target.reset();
+      document.getElementById('adCreatePreviewWrapper').classList.add('hidden');
+    }
+
+    function renderOwnerBanners() {
+      const list = document.getElementById('ownerBannersList');
+      list.innerHTML = banners.map(b => `
+        <div class="bg-brand-ivory rounded-2xl border border-brand-softgray overflow-hidden flex flex-col justify-between">
+          <div>
+            <img src="${b.imageUrl}" alt="${b.title}" loading="lazy" class="w-full h-36 object-cover">
+            <div class="p-4">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="font-bold text-sm text-brand-charcoal">${b.title}</h4>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${b.isActive ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-200 text-gray-600'}">
+                  ${b.isActive ? 'Active' : 'Paused'}
+                </span>
+              </div>
+              <p class="text-xs text-brand-muted mt-1">${b.subtitle}</p>
+              <p class="text-[11px] font-semibold text-brand-goldDark mt-2">Ends: ${b.endDate} • Target: ${b.targetCategory}</p>
+            </div>
+          </div>
+          <div class="px-4 pb-4 flex items-center justify-end gap-2">
+            <button onclick="openEditBannerModal('${b.id}')" class="px-3 py-1.5 rounded-lg bg-brand-charcoal text-white text-xs font-bold">Edit</button>
+            <button onclick="deleteBanner('${b.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function deleteBanner(id) {
+      banners = banners.filter(b => b.id !== id);
+      saveBanners();
+      renderBannersSlider();
+      renderOwnerBanners();
+    }
+
+    function openEditBannerModal(id) {
+      const b = banners.find(item => item.id === id);
+      if (!b) return;
+      document.getElementById('editBannerId').value = b.id;
+      document.getElementById('editBannerTitle').value = b.title;
+      document.getElementById('editBannerSubtitle').value = b.subtitle;
+      document.getElementById('editBannerImage').value = b.imageUrl;
+      document.getElementById('editBannerTarget').value = b.targetCategory;
+      document.getElementById('editBannerEndDate').value = b.endDate;
+      document.getElementById('editBannerActive').checked = b.isActive;
+      syncEditBannerPreview();
+      document.getElementById('editBannerModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeEditBannerModal() {
+      document.getElementById('editBannerModal').classList.add('hidden');
+    }
+
+    function toggleEditBannerMediaMode(mode) {
+      const urlW = document.getElementById('editBannerUrlWrapper');
+      const fileW = document.getElementById('editBannerFileWrapper');
+      if (mode === 'url') {
+        urlW.classList.remove('hidden');
+        fileW.classList.add('hidden');
+      } else {
+        fileW.classList.remove('hidden');
+        urlW.classList.add('hidden');
+      }
+    }
+
+    function syncEditBannerPreview() {
+      const url = document.getElementById('editBannerImage').value.trim();
+      const wrap = document.getElementById('editBannerPreviewWrapper');
+      if (url) {
+        document.getElementById('editBannerPreviewImg').src = url;
+        wrap.classList.remove('hidden');
+      } else {
+        wrap.classList.add('hidden');
+      }
+    }
+
+    function handleEditBannerFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        document.getElementById('editBannerImage').value = ev.target.result;
+        syncEditBannerPreview();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeEditBannerPhoto() {
+      document.getElementById('editBannerImage').value = '';
+      document.getElementById('editBannerPreviewWrapper').classList.add('hidden');
+    }
+
+    function handleSaveEditedBanner(e) {
+      e.preventDefault();
+      const id = document.getElementById('editBannerId').value;
+      const b = banners.find(item => item.id === id);
+      if (!b) return;
+
+      b.title = document.getElementById('editBannerTitle').value.trim();
+      b.subtitle = document.getElementById('editBannerSubtitle').value.trim();
+      const img = document.getElementById('editBannerImage').value.trim();
+      if (img) b.imageUrl = img;
+      b.targetCategory = document.getElementById('editBannerTarget').value;
+      b.endDate = document.getElementById('editBannerEndDate').value;
+      b.isActive = document.getElementById('editBannerActive').checked;
+
+      saveBanners();
+      renderBannersSlider();
+      renderOwnerBanners();
+      closeEditBannerModal();
+    }
+
+    // =========================================================
+    // MASTER ADMIN: ANALYTICS & REGISTERED CUSTOMERS
+    // =========================================================
+    function renderOwnerAnalytics() {
+      const totalRev = orders.reduce((s, o) => s + o.totalAmount, 0);
+      const pendingCount = orders.filter(o => o.status !== 'Completed').length;
+
+      document.getElementById('kpiRevenue').textContent = `KES ${totalRev.toLocaleString()}`;
+      document.getElementById('kpiOrders').textContent = orders.length;
+      document.getElementById('kpiPending').textContent = pendingCount;
+      document.getElementById('kpiCustomers').textContent = users.length;
+      document.getElementById('registryTotalBadge').textContent = `${users.length} Clients`;
+
+      const tbody = document.getElementById('registeredCustomersTableBody');
+      tbody.innerHTML = users.map(u => {
+        const clientOrders = orders.filter(o => o.customer.email.toLowerCase() === u.email.toLowerCase());
+        const spend = clientOrders.reduce((s, o) => s + o.totalAmount, 0);
+        return `
+          <tr class="hover:bg-brand-ivory/50">
+            <td class="py-3 px-4 font-bold text-brand-charcoal">${u.name}</td>
+            <td class="py-3 px-4 text-xs text-brand-muted">${u.email}</td>
+            <td class="py-3 px-4 text-xs font-medium">${u.phone}</td>
+            <td class="py-3 px-4 text-xs font-semibold text-[#1ebe5d]">${u.whatsapp || u.phone}</td>
+            <td class="py-3 px-4 text-center font-bold text-xs">${clientOrders.length}</td>
+            <td class="py-3 px-4 text-right font-bold text-xs">KES ${spend.toLocaleString()}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const catCounts = { 'Forest Cakes': 0, 'Classic & Fruit': 0, 'Velvet & Chocolate': 0, 'Cake Cupboards': 0 };
+      products.forEach(p => {
+        if (catCounts[p.category] !== undefined) catCounts[p.category]++;
+      });
+
+      const ctxCat = document.getElementById('categorySalesChart');
+      if (ctxCat) {
+        if (categoryChartInstance) categoryChartInstance.destroy();
+        categoryChartInstance = new Chart(ctxCat, {
+          type: 'bar',
+          data: {
+            labels: Object.keys(catCounts),
+            datasets: [{
+              label: 'Menu Items',
+              data: Object.values(catCounts),
+              backgroundColor: '#D4AF37',
+              borderRadius: 8
+            }]
+          },
+          options: { plugins: { legend: { display: false } } }
+        });
+      }
+
+      const statusCounts = {};
+      ORDER_STATUSES.forEach(st => statusCounts[st] = 0);
+      orders.forEach(o => {
+        if (statusCounts[o.status] !== undefined) statusCounts[o.status]++;
+      });
+
+      const ctxStat = document.getElementById('statusDoughnutChart');
+      if (ctxStat) {
+        if (statusChartInstance) statusChartInstance.destroy();
+        statusChartInstance = new Chart(ctxStat, {
+          type: 'doughnut',
+          data: {
+            labels: Object.keys(statusCounts),
+            datasets: [{
+              data: Object.values(statusCounts),
+              backgroundColor: ['#F59E0B', '#10B981', '#D4AF37', '#3B82F6', '#6366F1', '#14B8A6', '#1F1F1F']
+            }]
+          }
+        });
+      }
+    }
+
+    // =========================================================
+    // MASTER ADMIN: SECURITY CREDENTIALS
+    // =========================================================
+    function loadOwnerSecurityForm() {
+      document.getElementById('secOwnerName').value = ownerAccount.name;
+      document.getElementById('secOwnerPhone').value = ownerAccount.phone;
+      document.getElementById('secOwnerEmail').value = ownerAccount.email;
+      document.getElementById('secOwnerPassword').value = ownerAccount.password;
+    }
+
+    function toggleSecPasswordVisibility() {
+      const inp = document.getElementById('secOwnerPassword');
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function handleUpdateOwnerSecurity(e) {
+      e.preventDefault();
+      ownerAccount.name = document.getElementById('secOwnerName').value.trim();
+      ownerAccount.phone = document.getElementById('secOwnerPhone').value.trim();
+      ownerAccount.email = document.getElementById('secOwnerEmail').value.trim();
+      ownerAccount.password = document.getElementById('secOwnerPassword').value;
+      saveOwnerAccount();
+
+      if (currentUser && currentUser.role === 'owner') {
+        currentUser.name = ownerAccount.name;
+        currentUser.email = ownerAccount.email;
+        saveCurrentUser();
+        syncAuthUI();
+      }
+      alert('Master Admin credentials updated successfully.');
+    }
+  </script>
+</body>
+</html>
