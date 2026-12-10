@@ -14,9 +14,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <!-- Chart.js for Analytics -->
+  <!-- Non-blocking External Scripts -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
-  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest" defer></script>
 
   <script>
@@ -75,13 +74,19 @@
     .animate-fade-slide {
       animation: fadeSlide 0.35s ease-out forwards;
     }
-    /* Smooth image fade-in for fast perceived loading */
-    img.lazy-img {
-      opacity: 1;
-      transition: transform 0.5s ease;
+    /* Subtle cream shimmer behind card containers while decoding */
+    .img-placeholder {
+      background: linear-gradient(110deg, #F8F4EC 30%, #FDFBF7 50%, #F8F4EC 70%);
+      background-size: 200% 100%;
+      animation: shimmerBg 1.5s ease-in-out infinite;
     }
-    img.lazy-img.is-loaded {
+    @keyframes shimmerBg {
+      to { background-position-x: -200%; }
+    }
+    /* Never hide images at opacity:0 so cached & eager photos display instantly */
+    img.card-img {
       opacity: 1;
+      transition: transform 0.45s ease;
     }
     /* Clean Print Styles for All Orders PDF & Client Invoices */
     @media print {
@@ -268,9 +273,7 @@
 
     <!-- CATEGORY NAVIGATION BAR (SPECIAL OFFERS IMMEDIATELY AFTER ALL MENU) -->
     <section class="max-w-7xl mx-auto px-4 sm:px-8 py-4">
-      <div id="categoryPillsBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2">
-        <!-- Rendered dynamically so Special Offers sits immediately after All Menu and creative tags sync with Admin -->
-      </div>
+      <div id="categoryPillsBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2"></div>
     </section>
 
     <!-- STOREFRONT CATALOG SECTION -->
@@ -421,7 +424,6 @@
 
     <!-- OWNER TAB 2: MENU, CREATIVE TAGS & PRICES -->
     <div id="ownerTab-products" class="owner-tab-panel hidden space-y-8">
-      <!-- Creative Tags Manager Card -->
       <div class="bg-white rounded-3xl p-6 border border-brand-softgray shadow-xs">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
@@ -537,7 +539,7 @@
       </div>
     </div>
 
-    <!-- OWNER TAB 3: GALLERY MANAGER (UPLOAD, LINK & EDIT PORTFOLIO ITEMS) -->
+    <!-- OWNER TAB 3: GALLERY MANAGER -->
     <div id="ownerTab-gallery" class="owner-tab-panel hidden space-y-8">
       <div class="bg-white rounded-3xl p-6 sm:p-8 border border-brand-softgray shadow-xs">
         <h2 class="font-display text-2xl font-bold mb-1">Upload to Occasions Inspiration Gallery</h2>
@@ -1440,7 +1442,6 @@
   <!-- APPLICATION JAVASCRIPT & OFFICIAL PRICE SHEET DATA        -->
   <!-- ========================================================= -->
   <script>
-    // SINGLE "Birthday" CATEGORY REPLACING KIDS/ADULT BIRTHDAY
     const OCCASIONS_LIST = [
       "Birthday",
       "Corporate",
@@ -1467,7 +1468,6 @@
       "Completed"
     ];
 
-    // CREATIVE MENU TAGS (Editable & Extendable in Master Admin)
     const DEFAULT_MENU_TAGS = [
       "Signature Liqueur & Forest",
       "Velvet & Decadent Cocoa",
@@ -1476,7 +1476,12 @@
       "Cake Cupboards"
     ];
 
-    // HELPER: READS BOTH media[0].src AND media[0].url SEAMLESSLY
+    function refreshIcons() {
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
     function getProductImage(prod) {
       if (!prod || !prod.media || !prod.media.length) {
         return "assetsglow/amarula-white-forest-cake.jpeg";
@@ -1484,8 +1489,7 @@
       return prod.media[0].src || prod.media[0].url || "";
     }
 
-    // CLIENT-SIDE IMAGE COMPRESSION FOR FASTER GALLERY/CATALOG LOADING
-    function compressUploadedImage(file, maxWidth = 900, quality = 0.8) {
+    function compressUploadedImage(file, maxWidth = 800, quality = 0.8) {
       return new Promise((resolve) => {
         const reader = new FileReader();
         reader.onload = (ev) => {
@@ -1940,7 +1944,6 @@
       }
     ];
 
-    // LOCAL OCCASIONS GALLERY PORTFOLIO (MAPPED TO YOUR 5 assetsglow/ FOLDERS)
     const LOCAL_GALLERY_FOLDERS = [
       {
         folder: "wedding-photos",
@@ -2011,7 +2014,6 @@
       }))
     );
 
-    // BANNER 2 AMENDED TO ATTACHED LOCAL SIGNATURE AMARULA WHITE FOREST CAKE
     const defaultBanners = [
       {
         id: "ban-1",
@@ -2063,13 +2065,13 @@
       }
     ];
 
-    // State Management with LocalStorage Persistence (v7 keys)
-    let menuTags = JSON.parse(localStorage.getItem('gs_tags_v7')) || DEFAULT_MENU_TAGS;
-    let products = JSON.parse(localStorage.getItem('gs_products_v7')) || defaultProducts;
-    let galleryItems = JSON.parse(localStorage.getItem('gs_gallery_v7')) || defaultGallery;
-    let banners = JSON.parse(localStorage.getItem('gs_banners_v7')) || defaultBanners;
-    let orders = JSON.parse(localStorage.getItem('gs_orders_v7')) || defaultOrders;
-    let cart = JSON.parse(localStorage.getItem('gs_cart_v7')) || [];
+    // State Management with LocalStorage Persistence (v8 keys)
+    let menuTags = JSON.parse(localStorage.getItem('gs_tags_v8')) || DEFAULT_MENU_TAGS;
+    let products = JSON.parse(localStorage.getItem('gs_products_v8')) || defaultProducts;
+    let galleryItems = JSON.parse(localStorage.getItem('gs_gallery_v8')) || defaultGallery;
+    let banners = JSON.parse(localStorage.getItem('gs_banners_v8')) || defaultBanners;
+    let orders = JSON.parse(localStorage.getItem('gs_orders_v8')) || defaultOrders;
+    let cart = JSON.parse(localStorage.getItem('gs_cart_v8')) || [];
 
     const defaultOwnerAccount = {
       name: "GoldenStar Cakes Nairobi",
@@ -2079,7 +2081,7 @@
       kraPin: "",
       paymentInfo: "M-Pesa Buy Goods / Send Money: 0723784185 (GoldenStar Cakes)"
     };
-    let ownerAccount = JSON.parse(localStorage.getItem('gs_owner_account_v7')) || defaultOwnerAccount;
+    let ownerAccount = JSON.parse(localStorage.getItem('gs_owner_account_v8')) || defaultOwnerAccount;
 
     const defaultUsers = [
       {
@@ -2092,8 +2094,8 @@
         joinedAt: "2026-10-12"
       }
     ];
-    let users = JSON.parse(localStorage.getItem('gs_users_v7')) || defaultUsers;
-    let currentUser = JSON.parse(localStorage.getItem('gs_current_user_v7')) || null;
+    let users = JSON.parse(localStorage.getItem('gs_users_v8')) || defaultUsers;
+    let currentUser = JSON.parse(localStorage.getItem('gs_current_user_v8')) || null;
 
     let activeCategory = 'All';
     let searchQuery = '';
@@ -2103,21 +2105,76 @@
     let lightboxCurrentIndex = 0;
     let categoryChartInstance = null;
     let statusChartInstance = null;
+    let galleryPreloadStarted = false;
 
-    function saveMenuTags() { localStorage.setItem('gs_tags_v7', JSON.stringify(menuTags)); }
-    function saveProducts() { localStorage.setItem('gs_products_v7', JSON.stringify(products)); }
-    function saveGallery() { localStorage.setItem('gs_gallery_v7', JSON.stringify(galleryItems)); }
-    function saveBanners() { localStorage.setItem('gs_banners_v7', JSON.stringify(banners)); }
-    function saveOrders() { localStorage.setItem('gs_orders_v7', JSON.stringify(orders)); }
-    function saveCart() { localStorage.setItem('gs_cart_v7', JSON.stringify(cart)); }
-    function saveUsers() { localStorage.setItem('gs_users_v7', JSON.stringify(users)); }
-    function saveOwnerAccount() { localStorage.setItem('gs_owner_account_v7', JSON.stringify(ownerAccount)); }
+    function saveMenuTags() { localStorage.setItem('gs_tags_v8', JSON.stringify(menuTags)); }
+    function saveProducts() { localStorage.setItem('gs_products_v8', JSON.stringify(products)); }
+    function saveGallery() { localStorage.setItem('gs_gallery_v8', JSON.stringify(galleryItems)); }
+    function saveBanners() { localStorage.setItem('gs_banners_v8', JSON.stringify(banners)); }
+    function saveOrders() { localStorage.setItem('gs_orders_v8', JSON.stringify(orders)); }
+    function saveCart() { localStorage.setItem('gs_cart_v8', JSON.stringify(cart)); }
+    function saveUsers() { localStorage.setItem('gs_users_v8', JSON.stringify(users)); }
+    function saveOwnerAccount() { localStorage.setItem('gs_owner_account_v8', JSON.stringify(ownerAccount)); }
     function saveCurrentUser() {
       if (currentUser) {
-        localStorage.setItem('gs_current_user_v7', JSON.stringify(currentUser));
+        localStorage.setItem('gs_current_user_v8', JSON.stringify(currentUser));
       } else {
-        localStorage.removeItem('gs_current_user_v7');
+        localStorage.removeItem('gs_current_user_v8');
       }
+    }
+
+    // =========================================================
+    // BACKGROUND IMAGE PRELOADER (PRE-WARMS MENU + GALLERY)
+    // =========================================================
+    function preloadAllStorefrontImages() {
+      // Phase 1: Eagerly preload all 23 Menu & Banner photos immediately so mobile scroll is instant
+      const menuUrls = [
+        ...banners.map(b => b.imageUrl),
+        ...products.map(p => getProductImage(p))
+      ].filter(Boolean);
+
+      let loadedMenuCount = 0;
+      const totalMenu = menuUrls.length;
+
+      const triggerGalleryWarmup = () => {
+        if (galleryPreloadStarted) return;
+        galleryPreloadStarted = true;
+        // Phase 2: Once menu photos finish, preload Gallery photos in gentle batches of 6
+        const galleryUrls = galleryItems.map(g => g.url).filter(Boolean);
+        let cursor = 0;
+        function loadNextBatch() {
+          if (cursor >= galleryUrls.length) return;
+          const batch = galleryUrls.slice(cursor, cursor + 6);
+          cursor += 6;
+          batch.forEach(src => {
+            const img = new Image();
+            img.decoding = 'async';
+            img.src = src;
+          });
+          setTimeout(loadNextBatch, 250);
+        }
+        loadNextBatch();
+      };
+
+      if (totalMenu === 0) {
+        triggerGalleryWarmup();
+        return;
+      }
+
+      menuUrls.forEach(src => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = img.onerror = () => {
+          loadedMenuCount++;
+          if (loadedMenuCount >= totalMenu) {
+            triggerGalleryWarmup();
+          }
+        };
+        img.src = src;
+      });
+
+      // Fallback timer so gallery warmup still runs within 2.5s even on slow links
+      setTimeout(triggerGalleryWarmup, 2500);
     }
 
     // =========================================================
@@ -2129,11 +2186,14 @@
       renderCategoryPills();
       renderBannersSlider();
       renderProducts();
-      renderGallery();
+      // Gallery is rendered on-demand when opened, while preloaded quietly in background
       updateCartUI();
       updatePendingBadges();
       syncAuthUI();
-      lucide.createIcons();
+      refreshIcons();
+
+      // Start immediate background preloading for instant mobile scrolling
+      preloadAllStorefrontImages();
 
       const futureDate = new Date();
       futureDate.setDate(futureDate.getDate() + 30);
@@ -2176,7 +2236,6 @@
       if (editBannerTarget) editBannerTarget.innerHTML = bannerTargets;
     }
 
-    // CATEGORY PILLS BAR (SPECIAL OFFERS IMMEDIATELY AFTER ALL MENU)
     function renderCategoryPills() {
       const bar = document.getElementById('categoryPillsBar');
       if (!bar) return;
@@ -2283,7 +2342,7 @@
         <button onclick="goToBanner(${idx})" class="h-2 rounded-full transition-all ${idx === currentBannerIndex ? 'w-7 bg-brand-gold' : 'w-2 bg-white/50'}"></button>
       `).join('');
 
-      lucide.createIcons();
+      refreshIcons();
     }
 
     function prevBanner() {
@@ -2325,19 +2384,17 @@
         catalogSec.classList.remove('hidden');
         renderProducts();
       }
-      lucide.createIcons();
+      refreshIcons();
     }
 
     function handleSearch(val) {
       searchQuery = val.trim().toLowerCase();
 
-      // Keep desktop, mobile, and inline menu search inputs in sync
       ['searchInput', 'mobileSearchInput', 'menuInlineSearchInput'].forEach(id => {
         const el = document.getElementById(id);
         if (el && el.value !== val) el.value = val;
       });
 
-      // Toggle clear (X) buttons across all search bars
       ['clearDesktopSearchBtn', 'clearMobileSearchBtn', 'clearInlineSearchBtn'].forEach(btnId => {
         const btn = document.getElementById(btnId);
         if (btn) btn.classList.toggle('hidden', searchQuery === '');
@@ -2370,7 +2427,7 @@
     }
 
     // =========================================================
-    // STOREFRONT CATALOG RENDERING (LAZY-LOADED LOCAL ASSETS)
+    // STOREFRONT CATALOG RENDERING (EAGER + PRELOADED IMAGES)
     // =========================================================
     function renderProducts() {
       const grid = document.getElementById('productGrid');
@@ -2406,7 +2463,7 @@
             <p class="text-xs text-brand-muted mt-1">Try another flavor or reset filters.</p>
             <button onclick="resetFilters()" class="mt-4 px-5 py-2 rounded-full bg-brand-charcoal text-white text-xs font-bold">Reset Filters</button>
           </div>`;
-        lucide.createIcons();
+        refreshIcons();
         return;
       }
 
@@ -2424,8 +2481,8 @@
         return `
           <div class="bg-white rounded-3xl border border-brand-softgray overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between group">
             <div>
-              <div onclick="openProductLightbox('${prod.id}')" class="relative h-56 bg-brand-cream overflow-hidden cursor-pointer">
-                <img src="${imgSrc}" alt="${prod.title}" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" class="lazy-img w-full h-full object-cover group-hover:scale-105">
+              <div onclick="openProductLightbox('${prod.id}')" class="relative h-56 bg-brand-cream img-placeholder overflow-hidden cursor-pointer">
+                <img src="${imgSrc}" alt="${prod.title}" decoding="async" onload="this.parentElement.classList.remove('img-placeholder')" class="card-img w-full h-full object-cover group-hover:scale-105">
                 <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brand-charcoal/85 text-brand-gold text-[10px] font-bold uppercase tracking-wider">
                   ${prod.category}
                 </span>
@@ -2499,7 +2556,7 @@
         `;
       }).join('');
 
-      lucide.createIcons();
+      refreshIcons();
     }
 
     function updateCardVariantPrice(prodId) {
@@ -2554,14 +2611,14 @@
             <h3 class="font-display text-xl font-bold">No designs posted for "${activeGalleryOccasion}" yet</h3>
             <p class="text-xs text-brand-muted mt-1">Contact us on WhatsApp (0723784185) and we will craft a bespoke design for your occasion!</p>
           </div>`;
-        lucide.createIcons();
+        refreshIcons();
         return;
       }
 
       gridEl.innerHTML = filteredGallery.map((item, idx) => `
         <div onclick="openGalleryLightbox(${idx})" class="group bg-white rounded-3xl border border-brand-softgray overflow-hidden shadow-xs hover:shadow-lg transition cursor-pointer flex flex-col">
-          <div class="relative h-64 bg-brand-cream overflow-hidden">
-            <img src="${item.url}" alt="${item.description}" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" class="lazy-img w-full h-full object-cover group-hover:scale-105">
+          <div class="relative h-64 bg-brand-cream img-placeholder overflow-hidden">
+            <img src="${item.url}" alt="${item.description}" decoding="async" onload="this.parentElement.classList.remove('img-placeholder')" class="card-img w-full h-full object-cover group-hover:scale-105">
             <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-brand-charcoal/85 text-brand-gold text-[10px] font-bold uppercase tracking-wider">
               ${item.occasion}
             </span>
@@ -2577,7 +2634,7 @@
         </div>
       `).join('');
 
-      lucide.createIcons();
+      refreshIcons();
     }
 
     function filterGalleryByOccasion(occ) {
@@ -2615,7 +2672,6 @@
       document.getElementById('lightboxModal').classList.remove('hidden');
     }
 
-    // HIGH-CONTRAST LIGHTBOX CAPTION CARD (Dark charcoal lettering on warm ivory card so text never clashes with bright photos)
     function renderLightboxSlide() {
       const item = lightboxMediaList[lightboxCurrentIndex];
       if (!item) return;
@@ -2717,7 +2773,7 @@
             <p class="font-display text-lg font-bold text-brand-charcoal">Your basket is empty</p>
             <p class="text-xs text-brand-muted mt-1">Select a cake flavor, weight, and occasion from the menu.</p>
           </div>`;
-        lucide.createIcons();
+        refreshIcons();
         return;
       }
 
@@ -2745,7 +2801,7 @@
         </div>
       `).join('');
 
-      lucide.createIcons();
+      refreshIcons();
     }
 
     function toggleCartDrawer(forceOpen = null) {
@@ -2889,7 +2945,7 @@
       }
 
       document.getElementById('customerOrdersModal').classList.remove('hidden');
-      lucide.createIcons();
+      refreshIcons();
     }
 
     function closeCustomerOrdersModal() {
@@ -3069,7 +3125,7 @@
         btnOwner.classList.remove('bg-brand-gold', 'text-brand-charcoal');
         btnOwner.classList.add('text-white/80');
       }
-      lucide.createIcons();
+      refreshIcons();
     }
 
     function switchOwnerTab(tabName) {
@@ -3093,7 +3149,7 @@
         renderOwnerProducts();
       }
       if (tabName === 'security') loadOwnerSecurityForm();
-      lucide.createIcons();
+      refreshIcons();
     }
 
     // =========================================================
@@ -3160,7 +3216,7 @@
         </tr>
       `).join('');
 
-      lucide.createIcons();
+      refreshIcons();
     }
 
     function formatKenyanWaNumber(num) {
@@ -3180,7 +3236,6 @@
       }
     }
 
-    // PRINT ALL ORDERS VIA PDF
     function printAllOrdersPDF() {
       const printArea = document.getElementById('printDocumentArea');
       const totalRevenue = orders.reduce((s, o) => s + Number(o.totalAmount || 0), 0);
@@ -3238,7 +3293,6 @@
       printArea.classList.add('hidden');
     }
 
-    // CLIENT INVOICE BUILDER (WITH OPTIONAL KRA PIN INPUT + PROFILE AUTO-FILL)
     function openInvoiceForOrder(orderNumber) {
       const ord = orders.find(o => o.orderNumber === orderNumber);
       if (!ord) return;
@@ -3255,7 +3309,7 @@
       document.getElementById('invDeliveryFee').value = 0;
 
       document.getElementById('invoiceBuilderModal').classList.remove('hidden');
-      lucide.createIcons();
+      refreshIcons();
     }
 
     function openCustomInvoiceModal() {
@@ -3269,7 +3323,7 @@
       document.getElementById('invDeliveryFee').value = 0;
 
       document.getElementById('invoiceBuilderModal').classList.remove('hidden');
-      lucide.createIcons();
+      refreshIcons();
     }
 
     function closeInvoiceModal() {
@@ -3493,7 +3547,7 @@
     async function handleProdAddFileUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
-      const compressed = await compressUploadedImage(file, 900, 0.82);
+      const compressed = await compressUploadedImage(file, 800, 0.8);
       document.getElementById('prodMediaUrl').value = compressed;
       previewProdAddMedia();
     }
@@ -3587,7 +3641,7 @@
       list.innerHTML = products.map(p => `
         <div class="bg-brand-ivory rounded-2xl p-4 border border-brand-softgray flex flex-col justify-between gap-3">
           <div class="flex items-center gap-3">
-            <img src="${getProductImage(p)}" alt="${p.title}" loading="lazy" class="w-14 h-14 rounded-xl object-cover shrink-0">
+            <img src="${getProductImage(p)}" alt="${p.title}" class="w-14 h-14 rounded-xl object-cover shrink-0">
             <div class="min-w-0 flex-1">
               <h4 class="font-bold text-sm text-brand-charcoal truncate">${p.title}</h4>
               <select onchange="changeProductTagInline('${p.id}', this.value)" class="mt-1 w-full bg-white border border-brand-softgray rounded-lg px-2 py-1 text-[11px] font-bold text-brand-goldDark">
@@ -3646,7 +3700,7 @@
       `).join('');
 
       document.getElementById('editProductModal').classList.remove('hidden');
-      lucide.createIcons();
+      refreshIcons();
     }
 
     function addEditVariantRow() {
@@ -3712,7 +3766,7 @@
     async function handleEditProdFileUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
-      const compressed = await compressUploadedImage(file, 900, 0.82);
+      const compressed = await compressUploadedImage(file, 800, 0.8);
       document.getElementById('editProdMediaUrl').value = compressed;
       syncEditProdPreview();
     }
@@ -3762,7 +3816,7 @@
     }
 
     // =========================================================
-    // MASTER ADMIN: GALLERY MANAGER (UPLOAD, LINK & EDIT PORTFOLIO)
+    // MASTER ADMIN: GALLERY MANAGER
     // =========================================================
     let uploadedGalDataUrl = '';
 
@@ -3787,7 +3841,7 @@
     async function handleGalFileUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
-      uploadedGalDataUrl = await compressUploadedImage(file, 900, 0.82);
+      uploadedGalDataUrl = await compressUploadedImage(file, 800, 0.8);
     }
 
     function handleAddGalleryPhoto(e) {
@@ -3826,7 +3880,7 @@
       document.getElementById('editGalUrl').value = item.url;
       document.getElementById('editGalPreviewImg').src = item.url;
       document.getElementById('editGalleryModal').classList.remove('hidden');
-      lucide.createIcons();
+      refreshIcons();
     }
 
     function closeEditGalleryModal() {
@@ -3853,7 +3907,7 @@
     async function handleEditGalFileUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
-      const compressed = await compressUploadedImage(file, 900, 0.82);
+      const compressed = await compressUploadedImage(file, 800, 0.8);
       document.getElementById('editGalUrl').value = compressed;
       syncEditGalPreview();
     }
@@ -3946,7 +4000,7 @@
     async function handleAdFileUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
-      const compressed = await compressUploadedImage(file, 1200, 0.82);
+      const compressed = await compressUploadedImage(file, 1000, 0.8);
       document.getElementById('adImage').value = compressed;
       previewCreateAdImage();
     }
@@ -3981,7 +4035,7 @@
       list.innerHTML = banners.map(b => `
         <div class="bg-brand-ivory rounded-2xl border border-brand-softgray overflow-hidden flex flex-col justify-between">
           <div>
-            <img src="${b.imageUrl}" alt="${b.title}" loading="lazy" class="w-full h-36 object-cover">
+            <img src="${b.imageUrl}" alt="${b.title}" class="w-full h-36 object-cover">
             <div class="p-4">
               <div class="flex items-center justify-between gap-2">
                 <h4 class="font-bold text-sm text-brand-charcoal">${b.title}</h4>
@@ -4021,7 +4075,7 @@
       document.getElementById('editBannerActive').checked = b.isActive;
       syncEditBannerPreview();
       document.getElementById('editBannerModal').classList.remove('hidden');
-      lucide.createIcons();
+      refreshIcons();
     }
 
     function closeEditBannerModal() {
@@ -4054,7 +4108,7 @@
     async function handleEditBannerFileUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
-      const compressed = await compressUploadedImage(file, 1200, 0.82);
+      const compressed = await compressUploadedImage(file, 1000, 0.8);
       document.getElementById('editBannerImage').value = compressed;
       syncEditBannerPreview();
     }
@@ -4112,6 +4166,8 @@
           </tr>
         `;
       }).join('');
+
+      if (!window.Chart) return;
 
       const catCounts = {};
       menuTags.forEach(t => catCounts[t] = 0);
