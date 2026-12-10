@@ -4,6 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GoldenStar Cakes | Luxury Confectionery & Custom Cakes Kenya</title>
+  <!-- Preload Hero & Signature Amarula Local Images for Instant Above-the-Fold Load -->
+  <link rel="preload" as="image" href="assetsglow/wedding-photos/1000519357.jpeg" fetchpriority="high">
+  <link rel="preload" as="image" href="assetsglow/amarula-white-forest-cake.jpeg" fetchpriority="high">
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
@@ -70,6 +74,32 @@
     }
     .animate-fade-slide {
       animation: fadeSlide 0.35s ease-out forwards;
+    }
+    /* Smooth image fade-in for fast perceived loading */
+    img.lazy-img {
+      opacity: 0;
+      transition: opacity 0.3s ease-in-out, transform 0.5s ease;
+    }
+    img.lazy-img.is-loaded {
+      opacity: 1;
+    }
+    /* Clean Print Styles for All Orders PDF & Client Invoices */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #printDocumentArea, #printDocumentArea * {
+        visibility: visible !important;
+      }
+      #printDocumentArea {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        color: #1F1F1F !important;
+        padding: 16px !important;
+      }
     }
   </style>
 </head>
@@ -147,7 +177,7 @@
         </div>
       </a>
 
-      <!-- Search Input (Storefront Mode) -->
+      <!-- Search Input (Desktop Storefront Mode) -->
       <div id="storefrontSearchWrapper" class="hidden md:flex flex-1 max-w-md mx-4">
         <div class="relative w-full">
           <i data-lucide="search" class="w-4 h-4 text-brand-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
@@ -155,9 +185,18 @@
             type="text"
             id="searchInput"
             oninput="handleSearch(this.value)"
-            placeholder="Search Passion, Amarula, Red Velvet, Cupboards..."
-            class="w-full bg-white border border-brand-softgray rounded-full pl-10 pr-4 py-2 text-sm focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 transition"
+            placeholder="Search Passion, Amarula, Royal Velvet, Cupboards..."
+            class="w-full bg-white border border-brand-softgray rounded-full pl-10 pr-9 py-2 text-sm focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 transition"
           />
+          <button
+            type="button"
+            id="clearDesktopSearchBtn"
+            onclick="clearSearchInput()"
+            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-brand-muted hover:text-brand-charcoal"
+            aria-label="Clear search"
+          >
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
         </div>
       </div>
 
@@ -178,6 +217,29 @@
           <i data-lucide="shopping-bag" class="w-4 h-4 text-brand-gold"></i>
           <span>Cart</span>
           <span id="cartCountBadge" class="bg-brand-gold text-brand-charcoal text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search Bar (Visible on phones & small tablets) -->
+    <div id="mobileSearchWrapper" class="md:hidden px-4 pb-3 pt-2 bg-brand-ivory/95 border-t border-brand-softgray/60">
+      <div class="relative w-full">
+        <i data-lucide="search" class="w-4 h-4 text-brand-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+        <input
+          type="text"
+          id="mobileSearchInput"
+          oninput="handleSearch(this.value)"
+          placeholder="Search Amarula, Red Velvet, Passion, Cupboards..."
+          class="w-full bg-white border border-brand-softgray rounded-full pl-10 pr-9 py-2 text-sm focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 transition"
+        />
+        <button
+          type="button"
+          id="clearMobileSearchBtn"
+          onclick="clearSearchInput()"
+          class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-brand-muted hover:text-brand-charcoal"
+          aria-label="Clear search"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
     </div>
@@ -204,41 +266,44 @@
       </div>
     </section>
 
-    <!-- CATEGORY NAVIGATION BAR -->
+    <!-- CATEGORY NAVIGATION BAR (SPECIAL OFFERS IMMEDIATELY AFTER ALL MENU) -->
     <section class="max-w-7xl mx-auto px-4 sm:px-8 py-4">
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2">
-        <button onclick="switchCategory('All')" data-cat="All" class="cat-pill active shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-brand-gold text-brand-charcoal shadow-xs">
-          All Menu
-        </button>
-        <button onclick="switchCategory('Forest Cakes')" data-cat="Forest Cakes" class="cat-pill shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white border border-brand-softgray text-brand-charcoal hover:border-brand-gold">
-          🌲 Forest Cakes
-        </button>
-        <button onclick="switchCategory('Classic & Fruit')" data-cat="Classic & Fruit" class="cat-pill shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white border border-brand-softgray text-brand-charcoal hover:border-brand-gold">
-          🍓 Classic &amp; Fruit
-        </button>
-        <button onclick="switchCategory('Velvet & Chocolate')" data-cat="Velvet & Chocolate" class="cat-pill shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white border border-brand-softgray text-brand-charcoal hover:border-brand-gold">
-          🍫 Velvet &amp; Chocolate
-        </button>
-        <button onclick="switchCategory('Cake Cupboards')" data-cat="Cake Cupboards" class="cat-pill shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-white border border-brand-softgray text-brand-charcoal hover:border-brand-gold">
-          📦 Cake Cupboards
-        </button>
-        <button onclick="switchCategory('Offers')" data-cat="Offers" class="cat-pill shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 flex items-center gap-1.5">
-          <i data-lucide="tag" class="w-3.5 h-3.5"></i> Special Offers
-        </button>
-        <button onclick="switchCategory('Gallery')" data-cat="Gallery" class="cat-pill shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-brand-charcoal text-brand-gold hover:bg-brand-goldDark hover:text-white flex items-center gap-1.5">
-          <i data-lucide="camera" class="w-3.5 h-3.5"></i> Occasions Gallery
-        </button>
+      <div id="categoryPillsBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2">
+        <!-- Rendered dynamically so Special Offers sits immediately after All Menu and creative tags sync with Admin -->
       </div>
     </section>
 
     <!-- STOREFRONT CATALOG SECTION -->
     <section id="catalogSection" class="max-w-7xl mx-auto px-4 sm:px-8 pt-2 pb-16">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
         <div>
           <span class="text-xs uppercase tracking-widest text-brand-goldDark font-bold">Official GoldenStar Menu (0.5KG – 5KG)</span>
           <h2 id="catalogHeading" class="font-display text-3xl font-bold text-brand-charcoal">All Flavors &amp; Cake Cupboards</h2>
         </div>
-        <p id="productCountLabel" class="text-sm text-brand-muted">Showing 0 items</p>
+
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+          <!-- Direct Menu Search Box -->
+          <div class="relative w-full sm:w-72">
+            <i data-lucide="search" class="w-4 h-4 text-brand-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input
+              type="text"
+              id="menuInlineSearchInput"
+              oninput="handleSearch(this.value)"
+              placeholder="Find a cake flavor..."
+              class="w-full bg-white border border-brand-softgray rounded-full pl-10 pr-9 py-2 text-xs sm:text-sm focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 transition"
+            />
+            <button
+              type="button"
+              id="clearInlineSearchBtn"
+              onclick="clearSearchInput()"
+              class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-brand-muted hover:text-brand-charcoal"
+              aria-label="Clear search"
+            >
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+          <p id="productCountLabel" class="text-sm text-brand-muted shrink-0">Showing 0 items</p>
+        </div>
       </div>
 
       <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"></div>
@@ -284,11 +349,11 @@
 
       <div class="flex flex-wrap gap-2 bg-brand-cream p-1.5 rounded-2xl border border-brand-softgray">
         <button onclick="switchOwnerTab('orders')" data-otab="orders" class="owner-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition bg-brand-charcoal text-white shadow-xs flex items-center gap-1.5">
-          <i data-lucide="clipboard-list" class="w-3.5 h-3.5 text-brand-gold"></i> Orders
+          <i data-lucide="clipboard-list" class="w-3.5 h-3.5 text-brand-gold"></i> Orders &amp; Invoices
           <span id="ownerPendingBadge" class="bg-brand-gold text-brand-charcoal px-1.5 py-0.5 rounded-full text-[10px]">0</span>
         </button>
         <button onclick="switchOwnerTab('products')" data-otab="products" class="owner-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition text-brand-muted hover:text-brand-charcoal flex items-center gap-1.5">
-          <i data-lucide="cake" class="w-3.5 h-3.5"></i> Menu &amp; Prices
+          <i data-lucide="cake" class="w-3.5 h-3.5"></i> Menu, Tags &amp; Prices
         </button>
         <button onclick="switchOwnerTab('gallery')" data-otab="gallery" class="owner-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition text-brand-muted hover:text-brand-charcoal flex items-center gap-1.5">
           <i data-lucide="images" class="w-3.5 h-3.5"></i> Gallery Manager
@@ -300,22 +365,28 @@
           <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i> Analytics &amp; Clients
         </button>
         <button onclick="switchOwnerTab('security')" data-otab="security" class="owner-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition text-brand-muted hover:text-brand-charcoal flex items-center gap-1.5">
-          <i data-lucide="key-round" class="w-3.5 h-3.5"></i> Account
+          <i data-lucide="key-round" class="w-3.5 h-3.5"></i> Account &amp; KRA PIN
         </button>
       </div>
     </div>
 
-    <!-- OWNER TAB 1: ORDERS & MANUAL ORDER ENTRY -->
+    <!-- OWNER TAB 1: ORDERS, PDF PRINT & CLIENT INVOICING -->
     <div id="ownerTab-orders" class="owner-tab-panel space-y-6">
       <div class="bg-white rounded-3xl p-6 border border-brand-softgray shadow-xs">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
           <div>
-            <h2 class="font-display text-2xl font-bold">Client Orders &amp; Tracking</h2>
-            <p class="text-xs text-brand-muted">Update statuses from Pending → Paid → Bakery → Ready for Dispatch → Dispatched → Delivered → Completed.</p>
+            <h2 class="font-display text-2xl font-bold">Client Orders, PDF Reports &amp; Invoicing</h2>
+            <p class="text-xs text-brand-muted">Update statuses, export all orders to PDF, or raise an itemized client invoice (with optional KRA PIN).</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openCustomInvoiceModal()" class="px-4 py-2 rounded-xl bg-brand-charcoal text-brand-gold text-xs font-bold shadow-xs hover:bg-brand-goldDark hover:text-white transition flex items-center gap-1.5">
+              <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Raise Client Invoice
+            </button>
+            <button onclick="printAllOrdersPDF()" class="px-4 py-2 rounded-xl bg-white border border-brand-softgray text-brand-charcoal text-xs font-bold shadow-xs hover:border-brand-gold transition flex items-center gap-1.5">
+              <i data-lucide="printer" class="w-3.5 h-3.5 text-brand-goldDark"></i> Print All Orders (PDF)
+            </button>
             <button onclick="openManualOrderModal()" class="px-4 py-2 rounded-xl gold-gradient text-brand-charcoal text-xs font-bold shadow-xs hover:opacity-95 transition flex items-center gap-1.5">
-              <i data-lucide="plus-circle" class="w-4 h-4"></i> Create Off-Website Order
+              <i data-lucide="plus-circle" class="w-4 h-4"></i> Off-Website Order
             </button>
             <select id="ownerOrderFilter" onchange="renderOwnerOrders()" class="text-xs bg-brand-ivory border border-brand-softgray rounded-xl px-3 py-2 font-semibold">
               <option value="All">All Statuses</option>
@@ -339,7 +410,7 @@
                 <th class="py-3 px-4">Cake Order &amp; Design Specs</th>
                 <th class="py-3 px-4">Total (KES)</th>
                 <th class="py-3 px-4">Status</th>
-                <th class="py-3 px-4 text-right">Follow-Up</th>
+                <th class="py-3 px-4 text-right">Invoice &amp; Follow-Up</th>
               </tr>
             </thead>
             <tbody id="ownerOrdersTableBody" class="divide-y divide-brand-softgray/60 text-sm"></tbody>
@@ -348,8 +419,25 @@
       </div>
     </div>
 
-    <!-- OWNER TAB 2: MENU & PRICES -->
+    <!-- OWNER TAB 2: MENU, CREATIVE TAGS & PRICES -->
     <div id="ownerTab-products" class="owner-tab-panel hidden space-y-8">
+      <!-- Creative Tags Manager Card -->
+      <div class="bg-white rounded-3xl p-6 border border-brand-softgray shadow-xs">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h3 class="font-display text-xl font-bold text-brand-charcoal">Menu Category Tags</h3>
+            <p class="text-xs text-brand-muted">Create custom creative tags or assign any tag to cakes below. Changes update the storefront immediately.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <input type="text" id="newCreativeTagInput" placeholder="e.g. Artisanal Signatures" class="bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-xs focus:border-brand-gold focus:outline-none">
+            <button type="button" onclick="handleAddCreativeTag()" class="px-4 py-2 rounded-xl gold-gradient text-brand-charcoal text-xs font-bold shadow-xs hover:opacity-95">
+              + Add Tag
+            </button>
+          </div>
+        </div>
+        <div id="activeTagsPillsAdmin" class="flex flex-wrap gap-2 mt-4"></div>
+      </div>
+
       <div class="bg-white rounded-3xl p-6 sm:p-8 border border-brand-softgray shadow-xs">
         <h2 class="font-display text-2xl font-bold mb-1">Add New Cake Flavor or Cake Cupboard</h2>
         <p class="text-xs text-brand-muted mb-6">Add custom weight sizes &amp; KES pricing. Offer prices must be lower than regular prices.</p>
@@ -362,13 +450,8 @@
             </div>
 
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">Menu Category *</label>
-              <select id="prodCategory" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-4 py-2.5 text-sm focus:border-brand-gold focus:outline-none">
-                <option value="Forest Cakes">Forest Cakes</option>
-                <option value="Classic & Fruit">Classic &amp; Fruit</option>
-                <option value="Velvet & Chocolate">Velvet &amp; Chocolate</option>
-                <option value="Cake Cupboards">Cake Cupboards</option>
-              </select>
+              <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">Menu Category Tag *</label>
+              <select id="prodCategory" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-4 py-2.5 text-sm focus:border-brand-gold focus:outline-none"></select>
             </div>
 
             <div>
@@ -447,18 +530,18 @@
 
       <div class="bg-white rounded-3xl p-6 border border-brand-softgray shadow-xs">
         <div class="flex items-center justify-between mb-4">
-          <h3 class="font-display text-xl font-bold">Live Menu &amp; Price Matrix</h3>
-          <span class="text-xs text-brand-muted">Click <strong>Edit Prices</strong> on any flavor or cupboard to update rates</span>
+          <h3 class="font-display text-xl font-bold">Live Menu, Tags &amp; Price Matrix</h3>
+          <span class="text-xs text-brand-muted">Change tags inline or click <strong>Edit</strong> to update rates &amp; descriptions</span>
         </div>
         <div id="ownerProductList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
     </div>
 
-    <!-- OWNER TAB 3: GALLERY MANAGER -->
+    <!-- OWNER TAB 3: GALLERY MANAGER (UPLOAD, LINK & EDIT PORTFOLIO ITEMS) -->
     <div id="ownerTab-gallery" class="owner-tab-panel hidden space-y-8">
       <div class="bg-white rounded-3xl p-6 sm:p-8 border border-brand-softgray shadow-xs">
         <h2 class="font-display text-2xl font-bold mb-1">Upload to Occasions Inspiration Gallery</h2>
-        <p class="text-xs text-brand-muted mb-6">Add photos of completed cakes tagged by occasion so clients can filter and view in full screen.</p>
+        <p class="text-xs text-brand-muted mb-6">Add photos of completed cakes tagged by occasion or edit existing portfolio titles and images below.</p>
 
         <form onsubmit="handleAddGalleryPhoto(event)" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
           <div>
@@ -467,7 +550,7 @@
           </div>
 
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">Design Description / Caption *</label>
+            <label class="block text-xs font-bold uppercase tracking-wider text-brand-charcoal mb-1.5">Design Name / Caption *</label>
             <input type="text" id="galDescInput" required placeholder="e.g. 3-Tier Gold & White Ruracio Cake" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-4 py-2.5 text-sm focus:border-brand-gold focus:outline-none">
           </div>
 
@@ -538,13 +621,7 @@
 
           <div>
             <label class="block text-xs font-bold uppercase tracking-wider mb-1.5">Target Destination *</label>
-            <select id="adTarget" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-4 py-2.5 text-sm">
-              <option value="Gallery">Occasions Inspiration Gallery</option>
-              <option value="Forest Cakes">Forest Cakes Menu</option>
-              <option value="Classic & Fruit">Classic &amp; Fruit Menu</option>
-              <option value="Velvet & Chocolate">Velvet &amp; Chocolate Menu</option>
-              <option value="Offers">Special Offers</option>
-            </select>
+            <select id="adTarget" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-4 py-2.5 text-sm"></select>
           </div>
 
           <div>
@@ -628,7 +705,7 @@
       </div>
     </div>
 
-    <!-- OWNER TAB 6: ACCOUNT & CREDENTIALS -->
+    <!-- OWNER TAB 6: ACCOUNT, CREDENTIALS & OPTIONAL KRA PIN -->
     <div id="ownerTab-security" class="owner-tab-panel hidden space-y-6">
       <div class="bg-white rounded-3xl p-6 sm:p-8 border border-brand-softgray shadow-xs max-w-2xl">
         <div class="flex items-center gap-3 mb-6">
@@ -636,15 +713,15 @@
             <i data-lucide="shield-alert" class="w-5 h-5"></i>
           </div>
           <div>
-            <h2 class="font-display text-2xl font-bold text-brand-charcoal">Owner Login &amp; WhatsApp Routing</h2>
-            <p class="text-xs text-brand-muted">View or update your Master Admin credentials and WhatsApp order alert number.</p>
+            <h2 class="font-display text-2xl font-bold text-brand-charcoal">Owner Account, KRA PIN &amp; WhatsApp Routing</h2>
+            <p class="text-xs text-brand-muted">Update your Master Admin credentials, WhatsApp order alert number, and optional KRA PIN for invoices.</p>
           </div>
         </div>
 
         <form onsubmit="handleUpdateOwnerSecurity(event)" class="space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-bold uppercase tracking-wider mb-1">Owner Display Name</label>
+              <label class="block text-xs font-bold uppercase tracking-wider mb-1">Owner / Bakery Display Name</label>
               <input type="text" id="secOwnerName" required class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-4 py-2.5 text-sm">
             </div>
             <div>
@@ -653,9 +730,20 @@
             </div>
           </div>
 
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider mb-1">Owner Login Email *</label>
+              <input type="email" id="secOwnerEmail" required class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-4 py-2.5 text-sm font-medium">
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider mb-1">KRA PIN (Optional — Auto-fills on Invoices)</label>
+              <input type="text" id="secOwnerKraPin" placeholder="e.g. P051234567X" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-4 py-2.5 text-sm font-mono uppercase">
+            </div>
+          </div>
+
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider mb-1">Owner Login Email *</label>
-            <input type="email" id="secOwnerEmail" required class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-4 py-2.5 text-sm font-medium">
+            <label class="block text-xs font-bold uppercase tracking-wider mb-1">M-Pesa / Payment Details on Invoices</label>
+            <input type="text" id="secOwnerPaymentInfo" placeholder="e.g. M-Pesa Till / Send Money: 0723784185 (GoldenStar Cakes)" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-4 py-2.5 text-sm">
           </div>
 
           <div>
@@ -671,7 +759,7 @@
           <div class="pt-3 flex items-center justify-between border-t border-brand-softgray">
             <span class="text-[11px] text-brand-muted">Shortcut: <kbd class="px-1.5 py-0.5 bg-brand-ivory border rounded text-[10px] font-mono">Ctrl + Shift + K</kbd></span>
             <button type="submit" class="px-6 py-2.5 rounded-xl gold-gradient text-brand-charcoal font-bold text-sm shadow-sm hover:opacity-95 transition">
-              Save Credentials
+              Save Account &amp; KRA PIN
             </button>
           </div>
         </form>
@@ -700,7 +788,7 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- LIGHTBOX FULL-SCREEN MODAL (GALLERY & CAKES BACK/NEXT)    -->
+  <!-- LIGHTBOX FULL-SCREEN MODAL (HIGH-CONTRAST CAPTION CARD)   -->
   <!-- ========================================================= -->
   <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex items-center justify-center p-4">
     <button onclick="closeLightbox()" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition z-20" aria-label="Close">
@@ -813,6 +901,74 @@
         <button type="submit" class="w-full py-3.5 rounded-full bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
           <i data-lucide="message-circle" class="w-4 h-4"></i>
           <span>Submit Order &amp; Launch WhatsApp</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- CLIENT INVOICE BUILDER MODAL (WITH OPTIONAL KRA PIN)      -->
+  <!-- ========================================================= -->
+  <div id="invoiceBuilderModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-brand-gold/30 animate-fade-slide">
+      <div class="bg-brand-charcoal text-white px-6 py-4 flex items-center justify-between shrink-0">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-brand-gold font-bold">Billing &amp; Client Invoicing</span>
+          <h3 class="font-display text-lg font-bold">Generate Client Invoice</h3>
+        </div>
+        <button type="button" onclick="closeInvoiceModal()" class="text-white/70 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleGenerateClientInvoice(event)" class="p-6 space-y-4 overflow-y-auto flex-grow">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1">Invoice Number *</label>
+            <input type="text" id="invNumber" required class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm font-bold">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1">Invoice Date *</label>
+            <input type="date" id="invDate" required class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1">Client Name *</label>
+            <input type="text" id="invClientName" required placeholder="e.g. Grace Wanjiku" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1">Client Phone / Email</label>
+            <input type="text" id="invClientContact" placeholder="07XX XXX XXX" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase mb-1">Admin KRA PIN (Optional)</label>
+          <input type="text" id="invKraPin" placeholder="Auto-filled from profile if saved, or enter here" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm font-mono uppercase">
+          <p class="text-[11px] text-brand-muted mt-0.5">Appears on the invoice header if entered here or saved in Account &amp; KRA PIN.</p>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase mb-1">Order / Cake Details *</label>
+          <textarea id="invDescription" rows="2" required placeholder="e.g. 2KG Amarula White Forest Cake — Custom Birthday Theme" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1">Cake Amount (KES) *</label>
+            <input type="number" id="invAmount" required min="1" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm font-bold">
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase mb-1">Delivery Fee (KES)</label>
+            <input type="number" id="invDeliveryFee" min="0" value="0" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm">
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl gold-gradient text-brand-charcoal font-bold text-sm shadow-sm hover:opacity-95 transition flex items-center justify-center gap-2">
+          <i data-lucide="printer" class="w-4 h-4"></i>
+          <span>Generate &amp; Save Invoice PDF</span>
         </button>
       </form>
     </div>
@@ -996,6 +1152,64 @@
   </div>
 
   <!-- ========================================================= -->
+  <!-- EDIT GALLERY PORTFOLIO ITEM MODAL (MASTER ADMIN)          -->
+  <!-- ========================================================= -->
+  <div id="editGalleryModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-brand-gold/30 animate-fade-slide">
+      <div class="bg-brand-charcoal text-white px-6 py-4 flex items-center justify-between shrink-0">
+        <div>
+          <span class="text-[10px] uppercase tracking-widest text-brand-gold font-bold">Gallery Portfolio Editor</span>
+          <h3 class="font-display text-lg font-bold">Edit Portfolio Photo &amp; Details</h3>
+        </div>
+        <button type="button" onclick="closeEditGalleryModal()" class="text-white/70 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form id="editGalleryForm" onsubmit="handleSaveEditedGalleryItem(event)" class="p-6 space-y-4 overflow-y-auto flex-grow">
+        <input type="hidden" id="editGalId">
+
+        <div>
+          <label class="block text-xs font-bold uppercase mb-1">Occasion Category *</label>
+          <select id="editGalOccasion" required class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm font-semibold"></select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold uppercase mb-1">Design Name / Caption *</label>
+          <input type="text" id="editGalDesc" required class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm">
+        </div>
+
+        <div class="bg-brand-ivory p-3.5 rounded-2xl border border-brand-softgray space-y-2.5">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold uppercase text-brand-charcoal">Portfolio Photo *</label>
+            <div class="flex gap-1.5">
+              <button type="button" onclick="toggleEditGalMediaMode('url')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-brand-charcoal text-white">Link / Path</button>
+              <button type="button" onclick="toggleEditGalMediaMode('file')" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-white border border-brand-softgray text-brand-charcoal">Upload New</button>
+            </div>
+          </div>
+
+          <div class="relative rounded-xl overflow-hidden border border-brand-softgray bg-white h-32 flex items-center justify-center">
+            <img id="editGalPreviewImg" src="" alt="Gallery preview" class="w-full h-full object-cover">
+          </div>
+
+          <div id="editGalUrlWrapper">
+            <input type="text" id="editGalUrl" oninput="syncEditGalPreview()" placeholder="assetsglow/... or https://..." class="w-full bg-white border border-brand-softgray rounded-xl px-3 py-2 text-xs">
+          </div>
+
+          <div id="editGalFileWrapper" class="hidden">
+            <input type="file" id="editGalFile" accept="image/*" onchange="handleEditGalFileUpload(event)" class="w-full text-xs bg-white border border-brand-softgray rounded-xl p-1.5 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[11px] file:font-bold file:bg-brand-gold file:text-brand-charcoal">
+          </div>
+        </div>
+      </form>
+
+      <div class="px-6 py-4 bg-brand-ivory border-t border-brand-softgray flex justify-end gap-2 shrink-0">
+        <button type="button" onclick="closeEditGalleryModal()" class="px-4 py-2 rounded-xl border border-brand-softgray bg-white text-xs font-bold text-brand-muted hover:text-brand-charcoal">Cancel</button>
+        <button type="submit" form="editGalleryForm" class="px-6 py-2 rounded-xl gold-gradient text-brand-charcoal text-xs font-bold shadow-sm hover:opacity-95">Save Portfolio Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
   <!-- EDIT BANNER MODAL (MASTER ADMIN)                          -->
   <!-- ========================================================= -->
   <div id="editBannerModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
@@ -1051,13 +1265,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block text-xs font-bold uppercase mb-1">Target Destination</label>
-            <select id="editBannerTarget" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm">
-              <option value="Gallery">Occasions Inspiration Gallery</option>
-              <option value="Forest Cakes">Forest Cakes Menu</option>
-              <option value="Classic & Fruit">Classic &amp; Fruit Menu</option>
-              <option value="Velvet & Chocolate">Velvet &amp; Chocolate Menu</option>
-              <option value="Offers">Special Offers</option>
-            </select>
+            <select id="editBannerTarget" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm"></select>
           </div>
           <div>
             <label class="block text-xs font-bold uppercase mb-1">Campaign End Date *</label>
@@ -1086,7 +1294,7 @@
       <div class="bg-brand-charcoal text-white px-6 py-4 flex items-center justify-between shrink-0">
         <div>
           <span class="text-[10px] uppercase tracking-widest text-brand-gold font-bold">Menu &amp; Price Matrix Editor</span>
-          <h3 class="font-display text-lg font-bold">Edit Flavor / Cupboard Prices</h3>
+          <h3 class="font-display text-lg font-bold">Edit Flavor, Tag &amp; Prices</h3>
         </div>
         <button type="button" onclick="closeEditProductModal()" class="text-white/70 hover:text-white">
           <i data-lucide="x" class="w-5 h-5"></i>
@@ -1102,13 +1310,8 @@
             <input type="text" id="editProdTitle" required class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm">
           </div>
           <div>
-            <label class="block text-xs font-bold uppercase mb-1">Category *</label>
-            <select id="editProdCategory" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm">
-              <option value="Forest Cakes">Forest Cakes</option>
-              <option value="Classic & Fruit">Classic &amp; Fruit</option>
-              <option value="Velvet & Chocolate">Velvet &amp; Chocolate</option>
-              <option value="Cake Cupboards">Cake Cupboards</option>
-            </select>
+            <label class="block text-xs font-bold uppercase mb-1">Menu Tag / Category *</label>
+            <select id="editProdCategory" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm"></select>
           </div>
         </div>
 
@@ -1163,6 +1366,9 @@
     </div>
   </div>
 
+  <!-- Hidden Print Area for PDF Reports & Client Invoices -->
+  <div id="printDocumentArea" class="hidden"></div>
+
   <!-- ========================================================= -->
   <!-- FOOTER (VISIBLE WHITE FACEBOOK & TIKTOK TAGS)             -->
   <!-- ========================================================= -->
@@ -1195,9 +1401,10 @@
       <div>
         <h4 class="font-display text-white font-bold mb-3">Menu &amp; Portfolio</h4>
         <ul class="space-y-2 text-xs">
-          <li><button onclick="switchCategory('Forest Cakes')" class="hover:text-brand-gold transition">Forest Cakes (0.5KG – 5KG)</button></li>
-          <li><button onclick="switchCategory('Classic & Fruit')" class="hover:text-brand-gold transition">Classic &amp; Fruit Cakes</button></li>
-          <li><button onclick="switchCategory('Velvet & Chocolate')" class="hover:text-brand-gold transition">Velvet &amp; Chocolate Cakes</button></li>
+          <li><button onclick="switchCategory('Signature Liqueur & Forest')" class="hover:text-brand-gold transition">Signature Liqueur &amp; Forest (0.5KG – 5KG)</button></li>
+          <li><button onclick="switchCategory('Velvet & Decadent Cocoa')" class="hover:text-brand-gold transition">Velvet &amp; Decadent Cocoa</button></li>
+          <li><button onclick="switchCategory('Tropical & Orchard Harvest')" class="hover:text-brand-gold transition">Tropical &amp; Orchard Harvest</button></li>
+          <li><button onclick="switchCategory('Caramel & Artisan Roasts')" class="hover:text-brand-gold transition">Caramel &amp; Artisan Roasts</button></li>
           <li><button onclick="switchCategory('Cake Cupboards')" class="hover:text-brand-gold transition">Cake Cupboards (Sold Separately)</button></li>
           <li><button onclick="switchCategory('Gallery')" class="hover:text-brand-gold transition">Occasions Inspiration Gallery</button></li>
         </ul>
@@ -1260,22 +1467,53 @@
       "Completed"
     ];
 
+    // CREATIVE MENU TAGS (Editable & Extendable in Master Admin)
+    const DEFAULT_MENU_TAGS = [
+      "Signature Liqueur & Forest",
+      "Velvet & Decadent Cocoa",
+      "Tropical & Orchard Harvest",
+      "Caramel & Artisan Roasts",
+      "Cake Cupboards"
+    ];
+
     // HELPER: READS BOTH media[0].src AND media[0].url SEAMLESSLY
     function getProductImage(prod) {
       if (!prod || !prod.media || !prod.media.length) {
-        return "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=75";
+        return "assetsglow/amarula-white-forest-cake.jpeg";
       }
       return prod.media[0].src || prod.media[0].url || "";
     }
 
-    // OFFICIAL GOLDENSTAR CAKE PRICE LIST (UNIFORM PLATED CAKE SLICE PHOTOS)
+    // CLIENT-SIDE IMAGE COMPRESSION FOR FASTER GALLERY/CATALOG LOADING
+    function compressUploadedImage(file, maxWidth = 900, quality = 0.8) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            const scale = Math.min(1, maxWidth / img.width);
+            canvas.width = img.width * scale;
+            canvas.height = img.height * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = () => resolve(ev.target.result);
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // OFFICIAL GOLDENSTAR CAKE PRICE LIST — ALL MAPPED TO LOCAL assetsglow/ PHOTOS
     const defaultProducts = [
       {
         id: "gs-passion",
         title: "Passion Cake",
-        category: "Forest Cakes",
-        description: "Zesty Kenyan passion fruit cream layered with moist vanilla forest sponge and white chocolate curls.",
-        media: [{ src: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=75" }],
+        category: "Tropical & Orchard Harvest",
+        description: "Soft vanilla sponge layered with tangy Kenyan purple passion fruit curd, lightly whipped farm cream, and crisp white chocolate curls.",
+        media: [{ src: "assetsglow/passion-cake.jpeg" }],
         variants: [
           { size: "0.5KG", regularPrice: 1600, salePrice: null },
           { size: "1KG", regularPrice: 2400, salePrice: null },
@@ -1292,9 +1530,9 @@
       {
         id: "gs-white-forest",
         title: "White Forest",
-        category: "Forest Cakes",
-        description: "Delicate vanilla sponge soaked in cherry syrup, whipped dairy cream, and shaved Belgian white chocolate.",
-        media: [{ src: "https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=800&q=75" }],
+        category: "Signature Liqueur & Forest",
+        description: "Tender vanilla sponge brushed with cherry syrup, layered with sweet dark Morello cherries, whipped cream, and ivory white chocolate curls.",
+        media: [{ src: "assetsglow/white-forest-cake.jpeg" }],
         variants: [
           { size: "0.5KG", regularPrice: 1600, salePrice: null },
           { size: "1KG", regularPrice: 2400, salePrice: null },
@@ -1311,9 +1549,9 @@
       {
         id: "gs-black-forest",
         title: "Black Forest",
-        category: "Forest Cakes",
-        description: "Classic dark chocolate sponge layered with dark cherries, fresh whipped cream, and dark chocolate shavings.",
-        media: [{ src: "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=800&q=75" }],
+        category: "Signature Liqueur & Forest",
+        description: "Three moist cocoa sponge layers soaked in dark cherry reduction, filled with whole pitted cherries, fresh whipped cream, and dark chocolate curls.",
+        media: [{ src: "assetsglow/black-forest-cake.jpeg" }],
         variants: [
           { size: "0.5KG", regularPrice: 1600, salePrice: null },
           { size: "1KG", regularPrice: 2400, salePrice: null },
@@ -1330,9 +1568,9 @@
       {
         id: "gs-amarula-bf",
         title: "Amarula Black Forest",
-        category: "Forest Cakes",
-        description: "Rich chocolate forest sponge infused with creamy Amarula liqueur, dark cherries, and chocolate ganache.",
-        media: [{ src: "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=800&q=75" }],
+        category: "Signature Liqueur & Forest",
+        description: "Dark chocolate sponge infused with authentic Amarula cream liqueur, layered with fresh dairy cream and hand-shaved dark chocolate.",
+        media: [{ src: "assetsglow/amarula-black-forest-cake.jpeg" }],
         variants: [
           { size: "0.5KG", regularPrice: 1900, salePrice: null },
           { size: "1KG", regularPrice: 2700, salePrice: null },
@@ -1349,9 +1587,9 @@
       {
         id: "gs-amarula-wf",
         title: "Amarula White Forest",
-        category: "Forest Cakes",
-        description: "Velvety vanilla sponge drizzled with Amarula cream, white chocolate shards, and fresh cream.",
-        media: [{ src: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=800&q=75" }],
+        category: "Signature Liqueur & Forest",
+        description: "Vanilla bean sponge soaked in creamy Amarula liqueur, layered with whipped mascarpone cream, white chocolate curls, and a silky Amarula glaze drip.",
+        media: [{ src: "assetsglow/amarula-white-forest-cake.jpeg" }],
         variants: [
           { size: "0.5KG", regularPrice: 1900, salePrice: null },
           { size: "1KG", regularPrice: 2900, salePrice: null },
@@ -1368,9 +1606,9 @@
       {
         id: "gs-blueberry",
         title: "Blueberry Forest",
-        category: "Forest Cakes",
-        description: "Soft vanilla forest sponge filled with sweet-tart blueberry compote and whipped cream frosting.",
-        media: [{ src: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=75" }],
+        category: "Tropical & Orchard Harvest",
+        description: "Fluffy vanilla layers paired with slow-simmered whole blueberry compote, velvety whipped cream, and white chocolate curls.",
+        media: [{ src: "assetsglow/blueberry-forest-cake.jpeg" }],
         variants: [
           { size: "0.5KG", regularPrice: 1700, salePrice: null },
           { size: "1KG", regularPrice: 2900, salePrice: null },
@@ -1387,9 +1625,9 @@
       {
         id: "gs-raspberry",
         title: "Raspberry Forest",
-        category: "Forest Cakes",
-        description: "Fragrant raspberry preserve folded into airy cream and white chocolate forest layers.",
-        media: [{ src: "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=800&q=75" }],
+        category: "Tropical & Orchard Harvest",
+        description: "Light vanilla sponge balanced with tangy ruby-red raspberry reduction, fresh raspberries, whipped cream, and white chocolate curls.",
+        media: [{ src: "assetsglow/raspberry-forest-cake.jpeg" }],
         variants: [
           { size: "0.5KG", regularPrice: 1700, salePrice: null },
           { size: "1KG", regularPrice: 2900, salePrice: null },
@@ -1406,9 +1644,9 @@
       {
         id: "gs-pinacolada",
         title: "Pinacolada Forest",
-        category: "Forest Cakes",
-        description: "Tropical pineapple chunks and toasted coconut cream layered inside moist vanilla forest sponge.",
-        media: [{ src: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=800&q=75" }],
+        category: "Tropical & Orchard Harvest",
+        description: "Tropical coconut-infused sponge layered with caramelized pineapple chunks, toasted coconut flakes, whipped coconut cream, and white chocolate curls.",
+        media: [{ src: "assetsglow/pinacolada-forest-cake.jpeg" }],
         variants: [
           { size: "0.5KG", regularPrice: 1700, salePrice: null },
           { size: "1KG", regularPrice: 2900, salePrice: null },
@@ -1425,9 +1663,9 @@
       {
         id: "gs-forest-fudge",
         title: "Forest Fudge",
-        category: "Forest Cakes",
-        description: "Decadent chocolate fudge ribbons swirled with forest cream and rich cocoa sponge.",
-        media: [{ src: "https://images.unsplash.com/photo-1605807646983-377bc5a76493?auto=format&fit=crop&w=800&q=75" }],
+        category: "Velvet & Decadent Cocoa",
+        description: "Rich dark cocoa sponge layered with fresh whipped cream and warm chocolate fudge ganache, crowned with glossy dark chocolate curls.",
+        media: [{ src: "assetsglow/forest-fudge-cake.jpeg" }],
         variants: [
           { size: "0.5KG", regularPrice: 1700, salePrice: null },
           { size: "1KG", regularPrice: 2900, salePrice: null },
@@ -1444,9 +1682,9 @@
       {
         id: "gs-mocha",
         title: "Mocha Forest",
-        category: "Forest Cakes",
-        description: "Kenyan AA espresso-infused chocolate sponge with silky coffee cream and dark cocoa dusting.",
-        media: [{ src: "https://images.unsplash.com/photo-1550617931-e17a7b70dce2?auto=format&fit=crop&w=800&q=75" }],
+        category: "Caramel & Artisan Roasts",
+        description: "Espresso-kissed dark chocolate layers paired with fresh cream, roasted Kenyan coffee buttercream, cocoa dusting, and dark chocolate curls.",
+        media: [{ src: "assetsglow/mocha-forest-cake.jpeg" }],
         variants: [
           { size: "0.5KG", regularPrice: 1800, salePrice: null },
           { size: "1KG", regularPrice: 2600, salePrice: null },
@@ -1463,9 +1701,9 @@
       {
         id: "gs-butterscotch",
         title: "Butter Scotch",
-        category: "Forest Cakes",
-        description: "Caramelized brown-butter crunch praline layered with golden butterscotch cream.",
-        media: [{ src: "https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&fit=crop&w=800&q=75" }],
+        category: "Caramel & Artisan Roasts",
+        description: "Brown-sugar sponge layered with whipped butterscotch cream, house-made almond praline brittle, and a golden butterscotch drip.",
+        media: [{ src: "assetsglow/butter-scotch-cake.jpeg" }],
         variants: [
           { size: "0.5KG", regularPrice: 1700, salePrice: null },
           { size: "1KG", regularPrice: 2800, salePrice: null },
@@ -1482,9 +1720,9 @@
       {
         id: "gs-tiramisu",
         title: "Tiramisu",
-        category: "Forest Cakes",
-        description: "Italian-inspired espresso sponge layered with mascarpone cream and Dutch-processed cocoa.",
-        media: [{ src: "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=800&q=75" }],
+        category: "Caramel & Artisan Roasts",
+        description: "Delicate sponge soaked in freshly pulled espresso, layered with whipped mascarpone mousse, dark cocoa powder, and espresso chocolate curls.",
+        media: [{ src: "assetsglow/tiramisu-cake.jpeg" }],
         variants: [
           { size: "0.5KG", regularPrice: 1700, salePrice: null },
           { size: "1KG", regularPrice: 2800, salePrice: null },
@@ -1501,9 +1739,9 @@
       {
         id: "gs-vanilla",
         title: "Vanilla Cake",
-        category: "Classic & Fruit",
-        description: "Madagascar vanilla bean butter sponge with silky whipped vanilla buttercream finish.",
-        media: [{ src: "https://images.unsplash.com/photo-1557925923-cd4648e211a0?auto=format&fit=crop&w=800&q=75" }],
+        category: "Caramel & Artisan Roasts",
+        description: "Classic all-butter sponge speckled with real vanilla bean pods, frosted in smooth vanilla buttercream and white chocolate curls.",
+        media: [{ src: "assetsglow/vanilla-cake.jpeg" }],
         variants: [
           { size: "0.5KG", regularPrice: 1500, salePrice: null },
           { size: "1KG", regularPrice: 2200, salePrice: null },
@@ -1520,9 +1758,9 @@
       {
         id: "gs-marble",
         title: "Marble Cake",
-        category: "Classic & Fruit",
-        description: "Artisanal swirl of golden vanilla and rich cocoa sponge finished with dual chocolate cream.",
-        media: [{ src: "https://images.unsplash.com/photo-1602351447937-745cb720612f?auto=format&fit=crop&w=800&q=75" }],
+        category: "Velvet & Decadent Cocoa",
+        description: "Hand-swirled batter of rich Dutch cocoa and golden vanilla sponge, finished with two-tone chocolate-vanilla cream and marbled curls.",
+        media: [{ src: "assetsglow/marble-cake.jpeg" }],
         variants: [
           { size: "0.5KG", regularPrice: 1600, salePrice: null },
           { size: "1KG", regularPrice: 2400, salePrice: null },
@@ -1539,9 +1777,9 @@
       {
         id: "gs-orange",
         title: "Orange Cake",
-        category: "Classic & Fruit",
-        description: "Sun-ripened orange zest and fresh citrus juice baked into a tender, aromatic sponge.",
-        media: [{ src: "https://images.unsplash.com/photo-1519340333755-56e9c1d04579?auto=format&fit=crop&w=800&q=75" }],
+        category: "Tropical & Orchard Harvest",
+        description: "Fragrant citrus sponge baked with fresh orange zest and juice, layered with smooth orange cream frosting and candied orange peel.",
+        media: [{ src: "assetsglow/orange-cake.jpeg" }],
         variants: [
           { size: "0.5KG", regularPrice: 1600, salePrice: null },
           { size: "1KG", regularPrice: 2400, salePrice: null },
@@ -1558,9 +1796,9 @@
       {
         id: "gs-lemon",
         title: "Lemon Cake",
-        category: "Classic & Fruit",
-        description: "Refreshing lemon sponge layered with tangy homemade lemon curd and light citrus cream.",
-        media: [{ src: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=800&q=75" }],
+        category: "Tropical & Orchard Harvest",
+        description: "Bright, tender lemon sponge filled with tangy homemade lemon curd, whipped lemon cream, and candied lemon twists.",
+        media: [{ src: "assetsglow/lemon-cake.jpeg" }],
         variants: [
           { size: "0.5KG", regularPrice: 1600, salePrice: null },
           { size: "1KG", regularPrice: 2400, salePrice: null },
@@ -1577,9 +1815,9 @@
       {
         id: "gs-strawberry",
         title: "Strawberry Cake",
-        category: "Classic & Fruit",
-        description: "Fresh strawberry purée sponge layered with ripe strawberry compote and pink velvet cream.",
-        media: [{ src: "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=75" }],
+        category: "Tropical & Orchard Harvest",
+        description: "Soft strawberry-infused sponge layered with sliced fresh strawberries, pink strawberry cream frosting, and glossy berry compote.",
+        media: [{ src: "assetsglow/strawberry-cake.jpeg" }],
         variants: [
           { size: "0.5KG", regularPrice: 1600, salePrice: null },
           { size: "1KG", regularPrice: 2400, salePrice: null },
@@ -1596,9 +1834,9 @@
       {
         id: "gs-caramel",
         title: "Caramel Cake",
-        category: "Classic & Fruit",
-        description: "Rich salted caramel sponge glazed with slow-cooked golden caramel drip (starts from 1KG).",
-        media: [{ src: "https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&fit=crop&w=800&q=75" }],
+        category: "Caramel & Artisan Roasts",
+        description: "Moist caramel-infused sponge finished with silky caramel buttercream and slow-cooked amber salted caramel cascades (starts from 1KG).",
+        media: [{ src: "assetsglow/caramel-cake.jpeg" }],
         variants: [
           { size: "1KG", regularPrice: 3000, salePrice: null },
           { size: "1.5KG", regularPrice: 4500, salePrice: null },
@@ -1614,9 +1852,9 @@
       {
         id: "gs-fruit-cake",
         title: "Rich Fruit Cake",
-        category: "Classic & Fruit",
-        description: "Traditional spiced fruit cake loaded with macerated raisins, cherries, nuts, and marzipan finish.",
-        media: [{ src: "https://images.unsplash.com/photo-1607920591413-4ec007e70023?auto=format&fit=crop&w=800&q=75" }],
+        category: "Signature Liqueur & Forest",
+        description: "Traditional dense celebration fruit cake packed with macerated raisins, sultanas, glazed cherries, candied peel, and roasted almonds.",
+        media: [{ src: "assetsglow/rich-fruit-cake.jpeg" }],
         variants: [
           { size: "0.5KG", regularPrice: 1800, salePrice: null },
           { size: "1KG", regularPrice: 2900, salePrice: null },
@@ -1633,9 +1871,9 @@
       {
         id: "gs-red-velvet",
         title: "Red Velvet",
-        category: "Velvet & Chocolate",
-        description: "Crimson buttermilk cocoa sponge paired with signature tangy cream cheese frosting.",
-        media: [{ src: "https://images.unsplash.com/photo-1616541823729-00fe0aacd32c?auto=format&fit=crop&w=800&q=75" }],
+        category: "Velvet & Decadent Cocoa",
+        description: "Velvety crimson cocoa-buttermilk sponge paired with tangy, silky cream cheese frosting and fine red velvet cake crumbs.",
+        media: [{ src: "assetsglow/red-velvet-cake.jpeg" }],
         variants: [
           { size: "0.5KG", regularPrice: 1800, salePrice: null },
           { size: "1KG", regularPrice: 3000, salePrice: null },
@@ -1652,9 +1890,9 @@
       {
         id: "gs-royal-velvet",
         title: "Royal Velvet",
-        category: "Velvet & Chocolate",
-        description: "Plush royal-grade velvet sponge layered with whipped mascarpone cream cheese and gold accents.",
-        media: [{ src: "https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=800&q=75" }],
+        category: "Velvet & Decadent Cocoa",
+        description: "Regal deep-violet velvet sponge layered with smooth cream cheese frosting, fresh blackberries, and delicate edible gold leaf accents.",
+        media: [{ src: "assetsglow/royal-velvet-cake.jpeg" }],
         variants: [
           { size: "0.5KG", regularPrice: 1800, salePrice: null },
           { size: "1KG", regularPrice: 3000, salePrice: null },
@@ -1671,9 +1909,9 @@
       {
         id: "gs-chocolate",
         title: "Chocolate Cake",
-        category: "Velvet & Chocolate",
-        description: "Deep Dutch-cocoa fudge sponge coated in glossy dark chocolate ganache.",
-        media: [{ src: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=75" }],
+        category: "Velvet & Decadent Cocoa",
+        description: "Deep, moist dark chocolate sponge layers filled and frosted with whipped dark chocolate ganache and topped with artisan chocolate curls.",
+        media: [{ src: "assetsglow/chocolate-cake.jpeg" }],
         variants: [
           { size: "0.5KG", regularPrice: 1600, salePrice: null },
           { size: "1KG", regularPrice: 2500, salePrice: null },
@@ -1773,6 +2011,7 @@
       }))
     );
 
+    // BANNER 2 AMENDED TO ATTACHED LOCAL SIGNATURE AMARULA WHITE FOREST CAKE
     const defaultBanners = [
       {
         id: "ban-1",
@@ -1785,10 +2024,10 @@
       },
       {
         id: "ban-2",
-        title: "Signature Amarula & Forest Range",
+        title: "Signature Amarula & Liqueur Forest Range",
         subtitle: "Order online and confirm directly on WhatsApp (0723784185). Same-day Nairobi delivery available.",
-        imageUrl: "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=1400&q=80",
-        targetCategory: "Forest Cakes",
+        imageUrl: "assetsglow/amarula-white-forest-cake.jpeg",
+        targetCategory: "Signature Liqueur & Forest",
         endDate: "2026-12-31",
         isActive: true
       }
@@ -1824,20 +2063,23 @@
       }
     ];
 
-    // State Management with LocalStorage Persistence (v5 keys)
-    let products = JSON.parse(localStorage.getItem('gs_products_v5')) || defaultProducts;
-    let galleryItems = JSON.parse(localStorage.getItem('gs_gallery_v5')) || defaultGallery;
-    let banners = JSON.parse(localStorage.getItem('gs_banners_v5')) || defaultBanners;
-    let orders = JSON.parse(localStorage.getItem('gs_orders_v5')) || defaultOrders;
-    let cart = JSON.parse(localStorage.getItem('gs_cart_v5')) || [];
+    // State Management with LocalStorage Persistence (v7 keys)
+    let menuTags = JSON.parse(localStorage.getItem('gs_tags_v7')) || DEFAULT_MENU_TAGS;
+    let products = JSON.parse(localStorage.getItem('gs_products_v7')) || defaultProducts;
+    let galleryItems = JSON.parse(localStorage.getItem('gs_gallery_v7')) || defaultGallery;
+    let banners = JSON.parse(localStorage.getItem('gs_banners_v7')) || defaultBanners;
+    let orders = JSON.parse(localStorage.getItem('gs_orders_v7')) || defaultOrders;
+    let cart = JSON.parse(localStorage.getItem('gs_cart_v7')) || [];
 
     const defaultOwnerAccount = {
-      name: "GoldenStar Master Admin",
+      name: "GoldenStar Cakes Nairobi",
       email: "owner@goldenstar.co.ke",
       password: "admin123",
-      phone: "0723784185"
+      phone: "0723784185",
+      kraPin: "",
+      paymentInfo: "M-Pesa Buy Goods / Send Money: 0723784185 (GoldenStar Cakes)"
     };
-    let ownerAccount = JSON.parse(localStorage.getItem('gs_owner_account_v5')) || defaultOwnerAccount;
+    let ownerAccount = JSON.parse(localStorage.getItem('gs_owner_account_v7')) || defaultOwnerAccount;
 
     const defaultUsers = [
       {
@@ -1850,8 +2092,8 @@
         joinedAt: "2026-10-12"
       }
     ];
-    let users = JSON.parse(localStorage.getItem('gs_users_v5')) || defaultUsers;
-    let currentUser = JSON.parse(localStorage.getItem('gs_current_user_v5')) || null;
+    let users = JSON.parse(localStorage.getItem('gs_users_v7')) || defaultUsers;
+    let currentUser = JSON.parse(localStorage.getItem('gs_current_user_v7')) || null;
 
     let activeCategory = 'All';
     let searchQuery = '';
@@ -1862,18 +2104,19 @@
     let categoryChartInstance = null;
     let statusChartInstance = null;
 
-    function saveProducts() { localStorage.setItem('gs_products_v5', JSON.stringify(products)); }
-    function saveGallery() { localStorage.setItem('gs_gallery_v5', JSON.stringify(galleryItems)); }
-    function saveBanners() { localStorage.setItem('gs_banners_v5', JSON.stringify(banners)); }
-    function saveOrders() { localStorage.setItem('gs_orders_v5', JSON.stringify(orders)); }
-    function saveCart() { localStorage.setItem('gs_cart_v5', JSON.stringify(cart)); }
-    function saveUsers() { localStorage.setItem('gs_users_v5', JSON.stringify(users)); }
-    function saveOwnerAccount() { localStorage.setItem('gs_owner_account_v5', JSON.stringify(ownerAccount)); }
+    function saveMenuTags() { localStorage.setItem('gs_tags_v7', JSON.stringify(menuTags)); }
+    function saveProducts() { localStorage.setItem('gs_products_v7', JSON.stringify(products)); }
+    function saveGallery() { localStorage.setItem('gs_gallery_v7', JSON.stringify(galleryItems)); }
+    function saveBanners() { localStorage.setItem('gs_banners_v7', JSON.stringify(banners)); }
+    function saveOrders() { localStorage.setItem('gs_orders_v7', JSON.stringify(orders)); }
+    function saveCart() { localStorage.setItem('gs_cart_v7', JSON.stringify(cart)); }
+    function saveUsers() { localStorage.setItem('gs_users_v7', JSON.stringify(users)); }
+    function saveOwnerAccount() { localStorage.setItem('gs_owner_account_v7', JSON.stringify(ownerAccount)); }
     function saveCurrentUser() {
       if (currentUser) {
-        localStorage.setItem('gs_current_user_v5', JSON.stringify(currentUser));
+        localStorage.setItem('gs_current_user_v7', JSON.stringify(currentUser));
       } else {
-        localStorage.removeItem('gs_current_user_v5');
+        localStorage.removeItem('gs_current_user_v7');
       }
     }
 
@@ -1882,6 +2125,8 @@
     // =========================================================
     document.addEventListener('DOMContentLoaded', () => {
       populateOccasionDropdowns();
+      populateMenuTagDropdowns();
+      renderCategoryPills();
       renderBannersSlider();
       renderProducts();
       renderGallery();
@@ -1907,8 +2152,75 @@
       const optionsHtml = OCCASIONS_LIST.map(occ => `<option value="${occ}">${occ}</option>`).join('');
       const galSelect = document.getElementById('galOccasionInput');
       if (galSelect) galSelect.innerHTML = optionsHtml;
+      const editGalSelect = document.getElementById('editGalOccasion');
+      if (editGalSelect) editGalSelect.innerHTML = optionsHtml;
       const manSelect = document.getElementById('manOccasion');
       if (manSelect) manSelect.innerHTML = optionsHtml;
+    }
+
+    function populateMenuTagDropdowns() {
+      const tagOptions = menuTags.map(t => `<option value="${t}">${t}</option>`).join('');
+      const addSel = document.getElementById('prodCategory');
+      if (addSel) addSel.innerHTML = tagOptions;
+      const editSel = document.getElementById('editProdCategory');
+      if (editSel) editSel.innerHTML = tagOptions;
+
+      const bannerTargets = `
+        <option value="Gallery">Occasions Inspiration Gallery</option>
+        <option value="Offers">Special Offers</option>
+        ${menuTags.map(t => `<option value="${t}">${t}</option>`).join('')}
+      `;
+      const adTarget = document.getElementById('adTarget');
+      if (adTarget) adTarget.innerHTML = bannerTargets;
+      const editBannerTarget = document.getElementById('editBannerTarget');
+      if (editBannerTarget) editBannerTarget.innerHTML = bannerTargets;
+    }
+
+    // CATEGORY PILLS BAR (SPECIAL OFFERS IMMEDIATELY AFTER ALL MENU)
+    function renderCategoryPills() {
+      const bar = document.getElementById('categoryPillsBar');
+      if (!bar) return;
+
+      const getTagIcon = (tag) => {
+        if (tag.toLowerCase().includes('liqueur') || tag.toLowerCase().includes('forest')) return '🌲 ';
+        if (tag.toLowerCase().includes('velvet') || tag.toLowerCase().includes('cocoa')) return '🍫 ';
+        if (tag.toLowerCase().includes('tropical') || tag.toLowerCase().includes('orchard')) return '🍓 ';
+        if (tag.toLowerCase().includes('caramel') || tag.toLowerCase().includes('roast')) return '🍯 ';
+        if (tag.toLowerCase().includes('cupboard')) return '📦 ';
+        return '✨ ';
+      };
+
+      let html = `
+        <button onclick="switchCategory('All')" data-cat="All" class="cat-pill shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all ${
+          activeCategory === 'All' ? 'bg-brand-gold text-brand-charcoal shadow-xs' : 'bg-white border border-brand-softgray text-brand-charcoal hover:border-brand-gold'
+        }">
+          All Menu
+        </button>
+        <button onclick="switchCategory('Offers')" data-cat="Offers" class="cat-pill shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all flex items-center gap-1.5 ${
+          activeCategory === 'Offers' ? 'bg-rose-600 text-white shadow-xs' : 'bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100'
+        }">
+          <i data-lucide="tag" class="w-3.5 h-3.5"></i> Special Offers
+        </button>
+      `;
+
+      menuTags.forEach(tag => {
+        const isAct = activeCategory === tag;
+        html += `
+          <button onclick="switchCategory('${tag.replace(/'/g, "\\'")}')" data-cat="${tag}" class="cat-pill shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all ${
+            isAct ? 'bg-brand-gold text-brand-charcoal shadow-xs' : 'bg-white border border-brand-softgray text-brand-charcoal hover:border-brand-gold'
+          }">
+            ${getTagIcon(tag)}${tag}
+          </button>
+        `;
+      });
+
+      html += `
+        <button onclick="switchCategory('Gallery')" data-cat="Gallery" class="cat-pill shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold transition-all bg-brand-charcoal text-brand-gold hover:bg-brand-goldDark hover:text-white flex items-center gap-1.5">
+          <i data-lucide="camera" class="w-3.5 h-3.5"></i> Occasions Gallery
+        </button>
+      `;
+
+      bar.innerHTML = html;
     }
 
     // =========================================================
@@ -1950,7 +2262,7 @@
 
       container.innerHTML = `
         <div class="relative w-full h-[260px] sm:h-[340px] flex items-center">
-          <img src="${banner.imageUrl}" alt="${banner.title}" decoding="async" class="absolute inset-0 w-full h-full object-cover opacity-50">
+          <img src="${banner.imageUrl}" alt="${banner.title}" fetchpriority="high" decoding="async" class="absolute inset-0 w-full h-full object-cover opacity-55">
           <div class="absolute inset-0 bg-gradient-to-r from-brand-charcoal via-brand-charcoal/80 to-transparent"></div>
           <div class="relative z-10 px-8 sm:px-16 max-w-2xl space-y-3 animate-fade-slide">
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-gold/20 border border-brand-gold/50 text-brand-gold text-xs font-bold uppercase tracking-wider">
@@ -1959,7 +2271,7 @@
             <h1 class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">${banner.title}</h1>
             <p class="text-xs sm:text-sm text-white/85 leading-relaxed">${banner.subtitle}</p>
             <div class="pt-2">
-              <button onclick="switchCategory('${banner.targetCategory}')" class="px-6 py-2.5 rounded-full gold-gradient text-brand-charcoal font-bold text-xs sm:text-sm shadow-lg hover:scale-105 transition">
+              <button onclick="switchCategory('${banner.targetCategory.replace(/'/g, "\\'")}')" class="px-6 py-2.5 rounded-full gold-gradient text-brand-charcoal font-bold text-xs sm:text-sm shadow-lg hover:scale-105 transition">
                 Explore ${banner.targetCategory} &rarr;
               </button>
             </div>
@@ -1994,21 +2306,12 @@
     }
 
     // =========================================================
-    // CATEGORY & GALLERY NAVIGATION
+    // CATEGORY, GALLERY & SYNCED SEARCH NAVIGATION
     // =========================================================
     function switchCategory(cat) {
       activeCategory = cat;
       updateBannerVisibility();
-
-      document.querySelectorAll('.cat-pill').forEach(btn => {
-        if (btn.dataset.cat === cat) {
-          btn.classList.add('bg-brand-gold', 'text-brand-charcoal', 'shadow-xs');
-          btn.classList.remove('bg-white', 'text-brand-charcoal', 'border', 'border-brand-softgray');
-        } else if (btn.dataset.cat !== 'Offers' && btn.dataset.cat !== 'Gallery') {
-          btn.classList.remove('bg-brand-gold', 'shadow-xs');
-          btn.classList.add('bg-white', 'border', 'border-brand-softgray');
-        }
-      });
+      renderCategoryPills();
 
       const catalogSec = document.getElementById('catalogSection');
       const gallerySec = document.getElementById('gallerySection');
@@ -2027,6 +2330,19 @@
 
     function handleSearch(val) {
       searchQuery = val.trim().toLowerCase();
+
+      // Keep desktop, mobile, and inline menu search inputs in sync
+      ['searchInput', 'mobileSearchInput', 'menuInlineSearchInput'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.value !== val) el.value = val;
+      });
+
+      // Toggle clear (X) buttons across all search bars
+      ['clearDesktopSearchBtn', 'clearMobileSearchBtn', 'clearInlineSearchBtn'].forEach(btnId => {
+        const btn = document.getElementById(btnId);
+        if (btn) btn.classList.toggle('hidden', searchQuery === '');
+      });
+
       if (activeCategory === 'Gallery' && searchQuery !== '') {
         switchCategory('All');
       } else {
@@ -2035,16 +2351,26 @@
       }
     }
 
+    function clearSearchInput() {
+      handleSearch('');
+    }
+
     function resetFilters() {
       activeCategory = 'All';
       searchQuery = '';
-      const searchEl = document.getElementById('searchInput');
-      if (searchEl) searchEl.value = '';
+      ['searchInput', 'mobileSearchInput', 'menuInlineSearchInput'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = '';
+      });
+      ['clearDesktopSearchBtn', 'clearMobileSearchBtn', 'clearInlineSearchBtn'].forEach(btnId => {
+        const btn = document.getElementById(btnId);
+        if (btn) btn.classList.add('hidden');
+      });
       switchCategory('All');
     }
 
     // =========================================================
-    // STOREFRONT CATALOG RENDERING (LAZY-LOADED UNIFORM CARDS)
+    // STOREFRONT CATALOG RENDERING (LAZY-LOADED LOCAL ASSETS)
     // =========================================================
     function renderProducts() {
       const grid = document.getElementById('productGrid');
@@ -2065,7 +2391,11 @@
         return true;
       });
 
-      heading.textContent = activeCategory === 'All' ? 'All Flavors & Cake Cupboards' : activeCategory;
+      if (searchQuery) {
+        heading.textContent = `Search Results for "${searchQuery}"`;
+      } else {
+        heading.textContent = activeCategory === 'All' ? 'All Flavors & Cake Cupboards' : activeCategory;
+      }
       countLabel.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'item' : 'items'}`;
 
       if (filtered.length === 0) {
@@ -2094,8 +2424,8 @@
         return `
           <div class="bg-white rounded-3xl border border-brand-softgray overflow-hidden shadow-xs hover:shadow-md transition-all flex flex-col justify-between group">
             <div>
-              <div onclick="openProductLightbox('${prod.id}')" class="relative h-52 bg-brand-cream overflow-hidden cursor-pointer">
-                <img src="${imgSrc}" alt="${prod.title}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <div onclick="openProductLightbox('${prod.id}')" class="relative h-56 bg-brand-cream overflow-hidden cursor-pointer">
+                <img src="${imgSrc}" alt="${prod.title}" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" class="lazy-img w-full h-full object-cover group-hover:scale-105">
                 <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-brand-charcoal/85 text-brand-gold text-[10px] font-bold uppercase tracking-wider">
                   ${prod.category}
                 </span>
@@ -2191,7 +2521,7 @@
     }
 
     // =========================================================
-    // OCCASIONS INSPIRATION GALLERY & FULLSCREEN VIEWER
+    // OCCASIONS INSPIRATION GALLERY & HIGH-CONTRAST LIGHTBOX
     // =========================================================
     function renderGallery() {
       const filtersEl = document.getElementById('galleryOccasionFilters');
@@ -2231,7 +2561,7 @@
       gridEl.innerHTML = filteredGallery.map((item, idx) => `
         <div onclick="openGalleryLightbox(${idx})" class="group bg-white rounded-3xl border border-brand-softgray overflow-hidden shadow-xs hover:shadow-lg transition cursor-pointer flex flex-col">
           <div class="relative h-64 bg-brand-cream overflow-hidden">
-            <img src="${item.url}" alt="${item.description}" loading="lazy" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+            <img src="${item.url}" alt="${item.description}" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" class="lazy-img w-full h-full object-cover group-hover:scale-105">
             <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-brand-charcoal/85 text-brand-gold text-[10px] font-bold uppercase tracking-wider">
               ${item.occasion}
             </span>
@@ -2262,7 +2592,9 @@
 
       lightboxMediaList = filteredGallery.map(item => ({
         url: item.url,
-        caption: `[${item.occasion}] ${item.description}`
+        tag: item.occasion,
+        title: item.description,
+        desc: 'Custom celebration creation by GoldenStar Cakes Nairobi.'
       }));
       lightboxCurrentIndex = index;
       renderLightboxSlide();
@@ -2274,21 +2606,28 @@
       if (!prod) return;
       lightboxMediaList = prod.media.map(m => ({
         url: m.src || m.url,
-        caption: `${prod.title} (${prod.category}) — ${prod.description || ''}`
+        tag: prod.category,
+        title: prod.title,
+        desc: prod.description || ''
       }));
       lightboxCurrentIndex = 0;
       renderLightboxSlide();
       document.getElementById('lightboxModal').classList.remove('hidden');
     }
 
+    // HIGH-CONTRAST LIGHTBOX CAPTION CARD (Dark charcoal lettering on warm ivory card so text never clashes with bright photos)
     function renderLightboxSlide() {
       const item = lightboxMediaList[lightboxCurrentIndex];
       if (!item) return;
       document.getElementById('lightboxContent').innerHTML = `
-        <img src="${item.url}" alt="${item.caption}" class="max-h-[76vh] max-w-full rounded-2xl shadow-2xl object-contain border border-white/15">
-        <div class="mt-4 text-center max-w-xl px-4">
-          <p class="text-white text-sm font-semibold">${item.caption}</p>
-          <span class="text-brand-gold text-xs font-bold mt-1 inline-block">
+        <img src="${item.url}" alt="${item.title}" class="max-h-[68vh] max-w-full rounded-t-2xl shadow-2xl object-contain bg-brand-cream border-x border-t border-brand-gold/30">
+        <div class="w-full max-w-2xl bg-brand-ivory text-brand-charcoal rounded-2xl p-4 sm:p-5 mt-3 shadow-xl border border-brand-gold/40 text-center">
+          <span class="inline-block px-3 py-0.5 rounded-full bg-brand-charcoal text-brand-gold text-[10px] font-bold uppercase tracking-wider mb-1">
+            ${item.tag}
+          </span>
+          <h4 class="font-display text-xl sm:text-2xl font-bold text-brand-charcoal">${item.title}</h4>
+          ${item.desc ? `<p class="text-xs sm:text-sm text-brand-charcoal/85 font-medium mt-1 leading-relaxed">${item.desc}</p>` : ''}
+          <span class="text-brand-goldDark text-xs font-bold mt-2 inline-block">
             Photo ${lightboxCurrentIndex + 1} of ${lightboxMediaList.length} (Use Left / Right arrows)
           </span>
         </div>
@@ -2716,6 +3055,7 @@
         btnVisitor.classList.remove('bg-brand-gold', 'text-brand-charcoal');
         btnVisitor.classList.add('text-white/80');
         renderOwnerOrders();
+        renderAdminTagsManager();
         renderOwnerProducts();
         renderOwnerGallery();
         renderOwnerBanners();
@@ -2748,12 +3088,16 @@
 
       if (tabName === 'analytics') renderOwnerAnalytics();
       if (tabName === 'gallery') renderOwnerGallery();
+      if (tabName === 'products') {
+        renderAdminTagsManager();
+        renderOwnerProducts();
+      }
       if (tabName === 'security') loadOwnerSecurityForm();
       lucide.createIcons();
     }
 
     // =========================================================
-    // MASTER ADMIN: ORDERS & MANUAL OFF-WEBSITE ORDER ENTRY
+    // MASTER ADMIN: ORDERS, PRINT ALL ORDERS PDF & INVOICE BUILDER
     // =========================================================
     function updatePendingBadges() {
       const activeCount = orders.filter(o => o.status !== 'Completed').length;
@@ -2804,9 +3148,14 @@
             </select>
           </td>
           <td class="py-4 px-4 text-right">
-            <a href="https://wa.me/${formatKenyanWaNumber(o.customer.whatsapp || o.customer.phone)}?text=Hello%20${encodeURIComponent(o.customer.name)},%20your%20GoldenStar%20Cakes%20order%20*${o.orderNumber}*%20status%20is%20now:%20*${encodeURIComponent(o.status)}*." target="_blank" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#25D366] text-white text-[11px] font-bold hover:opacity-90">
-              <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp
-            </a>
+            <div class="inline-flex flex-col sm:flex-row items-end sm:items-center gap-1.5">
+              <button onclick="openInvoiceForOrder('${o.orderNumber}')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-brand-charcoal text-brand-gold text-[11px] font-bold hover:bg-brand-goldDark hover:text-white transition">
+                <i data-lucide="file-text" class="w-3.5 h-3.5"></i> Invoice
+              </button>
+              <a href="https://wa.me/${formatKenyanWaNumber(o.customer.whatsapp || o.customer.phone)}?text=Hello%20${encodeURIComponent(o.customer.name)},%20your%20GoldenStar%20Cakes%20order%20*${o.orderNumber}*%20status%20is%20now:%20*${encodeURIComponent(o.status)}*." target="_blank" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#25D366] text-white text-[11px] font-bold hover:opacity-90">
+                <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> WhatsApp
+              </a>
+            </div>
           </td>
         </tr>
       `).join('');
@@ -2829,6 +3178,176 @@
         updatePendingBadges();
         renderOwnerOrders();
       }
+    }
+
+    // PRINT ALL ORDERS VIA PDF
+    function printAllOrdersPDF() {
+      const printArea = document.getElementById('printDocumentArea');
+      const totalRevenue = orders.reduce((s, o) => s + Number(o.totalAmount || 0), 0);
+
+      printArea.innerHTML = `
+        <div style="font-family: 'Plus Jakarta Sans', Arial, sans-serif; max-width: 900px; margin: 0 auto;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid #D4AF37; padding-bottom:14px; margin-bottom:18px;">
+            <div>
+              <h1 style="margin:0; font-size:24px; color:#1F1F1F;">${ownerAccount.name}</h1>
+              <p style="margin:4px 0 0; font-size:12px; color:#555;">Buruburu Phase 5, Nairobi &bull; Tel: ${ownerAccount.phone} &bull; ${ownerAccount.email}</p>
+              ${ownerAccount.kraPin ? `<p style="margin:4px 0 0; font-size:12px; font-weight:700; color:#1F1F1F;">KRA PIN: ${ownerAccount.kraPin}</p>` : ''}
+            </div>
+            <div style="text-align:right;">
+              <h2 style="margin:0; font-size:18px; color:#B89225;">ALL ORDERS SUMMARY REPORT</h2>
+              <p style="margin:4px 0 0; font-size:12px; color:#555;">Printed: ${new Date().toLocaleDateString('en-KE', { dateStyle: 'medium' })}</p>
+              <p style="margin:2px 0 0; font-size:12px; font-weight:700;">Total Orders: ${orders.length}</p>
+            </div>
+          </div>
+
+          <table style="width:100%; border-collapse:collapse; font-size:12px;">
+            <thead>
+              <tr style="background:#F8F4EC; text-align:left;">
+                <th style="padding:8px; border:1px solid #E5E0D8;">Order ID</th>
+                <th style="padding:8px; border:1px solid #E5E0D8;">Client</th>
+                <th style="padding:8px; border:1px solid #E5E0D8;">Cake Order &amp; Specs</th>
+                <th style="padding:8px; border:1px solid #E5E0D8;">Due Date</th>
+                <th style="padding:8px; border:1px solid #E5E0D8;">Status</th>
+                <th style="padding:8px; border:1px solid #E5E0D8; text-align:right;">Amount (KES)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${orders.map(o => `
+                <tr>
+                  <td style="padding:8px; border:1px solid #E5E0D8; font-weight:bold;">${o.orderNumber}</td>
+                  <td style="padding:8px; border:1px solid #E5E0D8;">${o.customer.name}<br><span style="color:#666; font-size:11px;">${o.customer.phone}</span></td>
+                  <td style="padding:8px; border:1px solid #E5E0D8;">${o.items.map(it => `${it.title} (${it.size})${it.inscription ? ` — "${it.inscription}"` : ''}`).join('; ')}</td>
+                  <td style="padding:8px; border:1px solid #E5E0D8;">${o.customer.date}</td>
+                  <td style="padding:8px; border:1px solid #E5E0D8;">${o.status}</td>
+                  <td style="padding:8px; border:1px solid #E5E0D8; text-align:right; font-weight:bold;">${Number(o.totalAmount).toLocaleString()}</td>
+                </tr>
+              `).join('')}
+            </tbody>
+            <tfoot>
+              <tr style="background:#FDFBF7;">
+                <td colspan="5" style="padding:10px; border:1px solid #E5E0D8; text-align:right; font-weight:bold;">TOTAL ORDER VALUE</td>
+                <td style="padding:10px; border:1px solid #E5E0D8; text-align:right; font-weight:bold; font-size:14px; color:#1F1F1F;">KES ${totalRevenue.toLocaleString()}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      `;
+
+      printArea.classList.remove('hidden');
+      window.print();
+      printArea.classList.add('hidden');
+    }
+
+    // CLIENT INVOICE BUILDER (WITH OPTIONAL KRA PIN INPUT + PROFILE AUTO-FILL)
+    function openInvoiceForOrder(orderNumber) {
+      const ord = orders.find(o => o.orderNumber === orderNumber);
+      if (!ord) return;
+
+      document.getElementById('invNumber').value = 'INV-' + ord.orderNumber.replace('GS-', '');
+      document.getElementById('invDate').value = new Date().toISOString().split('T')[0];
+      document.getElementById('invClientName').value = ord.customer.name;
+      document.getElementById('invClientContact').value = `${ord.customer.phone} | ${ord.customer.email}`;
+      document.getElementById('invKraPin').value = ownerAccount.kraPin || '';
+      document.getElementById('invDescription').value = ord.items.map(it =>
+        `${it.title} (${it.size})${it.occasion && it.occasion !== 'Accessory / Cupboard' ? ` — ${it.occasion}` : ''}${it.inscription ? ` [Inscription: "${it.inscription}"]` : ''}`
+      ).join('\n');
+      document.getElementById('invAmount').value = ord.totalAmount;
+      document.getElementById('invDeliveryFee').value = 0;
+
+      document.getElementById('invoiceBuilderModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function openCustomInvoiceModal() {
+      document.getElementById('invNumber').value = 'INV-' + Math.floor(2000 + Math.random() * 7999);
+      document.getElementById('invDate').value = new Date().toISOString().split('T')[0];
+      document.getElementById('invClientName').value = '';
+      document.getElementById('invClientContact').value = '';
+      document.getElementById('invKraPin').value = ownerAccount.kraPin || '';
+      document.getElementById('invDescription').value = '';
+      document.getElementById('invAmount').value = '';
+      document.getElementById('invDeliveryFee').value = 0;
+
+      document.getElementById('invoiceBuilderModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeInvoiceModal() {
+      document.getElementById('invoiceBuilderModal').classList.add('hidden');
+    }
+
+    function handleGenerateClientInvoice(e) {
+      e.preventDefault();
+      const invNum = document.getElementById('invNumber').value.trim();
+      const invDate = document.getElementById('invDate').value;
+      const clientName = document.getElementById('invClientName').value.trim();
+      const clientContact = document.getElementById('invClientContact').value.trim();
+      const kraPin = document.getElementById('invKraPin').value.trim().toUpperCase();
+      const description = document.getElementById('invDescription').value.trim();
+      const amount = Number(document.getElementById('invAmount').value || 0);
+      const deliveryFee = Number(document.getElementById('invDeliveryFee').value || 0);
+      const grandTotal = amount + deliveryFee;
+
+      const printArea = document.getElementById('printDocumentArea');
+      printArea.innerHTML = `
+        <div style="font-family: 'Plus Jakarta Sans', Arial, sans-serif; max-width: 760px; margin: 0 auto; border: 1px solid #E5E0D8; padding: 32px; border-radius: 16px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:2px solid #D4AF37; padding-bottom:16px;">
+            <div>
+              <h1 style="margin:0; font-size:26px; color:#1F1F1F;">${ownerAccount.name}</h1>
+              <p style="margin:4px 0 0; font-size:12px; color:#6E6A63;">Buruburu Phase 5, Nairobi &bull; Tel: ${ownerAccount.phone}</p>
+              <p style="margin:2px 0 0; font-size:12px; color:#6E6A63;">Email: ${ownerAccount.email}</p>
+              ${kraPin ? `<p style="margin:8px 0 0; font-size:12px; font-weight:700; color:#1F1F1F; background:#F3E5AB; display:inline-block; padding:4px 10px; border-radius:6px;">KRA PIN: ${kraPin}</p>` : ''}
+            </div>
+            <div style="text-align:right;">
+              <span style="font-size:24px; font-weight:800; color:#B89225; letter-spacing:1px;">INVOICE</span>
+              <p style="margin:6px 0 0; font-size:13px;"><strong>Invoice #:</strong> ${invNum}</p>
+              <p style="margin:2px 0 0; font-size:13px;"><strong>Date:</strong> ${invDate}</p>
+            </div>
+          </div>
+
+          <div style="margin:20px 0; background:#FDFBF7; padding:14px 18px; border-radius:10px; border:1px solid #E5E0D8;">
+            <p style="margin:0; font-size:10px; text-transform:uppercase; color:#6E6A63; font-weight:700; letter-spacing:1px;">Billed To</p>
+            <p style="margin:4px 0 0; font-size:15px; font-weight:700; color:#1F1F1F;">${clientName}</p>
+            ${clientContact ? `<p style="margin:2px 0 0; font-size:12px; color:#6E6A63;">${clientContact}</p>` : ''}
+          </div>
+
+          <table style="width:100%; border-collapse:collapse; font-size:13px; margin-bottom:20px;">
+            <thead>
+              <tr style="background:#1F1F1F; color:#FDFBF7; text-align:left;">
+                <th style="padding:10px 12px;">Description</th>
+                <th style="padding:10px 12px; text-align:right;">Amount (KES)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding:12px; border-bottom:1px solid #E5E0D8; white-space:pre-line;">${description}</td>
+                <td style="padding:12px; border-bottom:1px solid #E5E0D8; text-align:right; font-weight:600;">${amount.toLocaleString()}</td>
+              </tr>
+              ${deliveryFee > 0 ? `
+              <tr>
+                <td style="padding:12px; border-bottom:1px solid #E5E0D8;">Nairobi Delivery Fee</td>
+                <td style="padding:12px; border-bottom:1px solid #E5E0D8; text-align:right; font-weight:600;">${deliveryFee.toLocaleString()}</td>
+              </tr>` : ''}
+            </tbody>
+            <tfoot>
+              <tr style="background:#F8F4EC;">
+                <td style="padding:12px; font-weight:800; font-size:15px; color:#1F1F1F;">TOTAL DUE (KES)</td>
+                <td style="padding:12px; text-align:right; font-weight:800; font-size:16px; color:#B89225;">KES ${grandTotal.toLocaleString()}</td>
+              </tr>
+            </tfoot>
+          </table>
+
+          <div style="border-top:1px dashed #E5E0D8; padding-top:14px; font-size:12px; color:#555;">
+            <p style="margin:0 0 4px;"><strong>Payment Details:</strong> ${ownerAccount.paymentInfo || 'M-Pesa / Call 0723784185'}</p>
+            <p style="margin:0; color:#6E6A63;">Thank you for celebrating with ${ownerAccount.name}!</p>
+          </div>
+        </div>
+      `;
+
+      closeInvoiceModal();
+      printArea.classList.remove('hidden');
+      window.print();
+      printArea.classList.add('hidden');
     }
 
     function openManualOrderModal() {
@@ -2889,8 +3408,59 @@
     }
 
     // =========================================================
-    // MASTER ADMIN: MENU & PRICES MANAGEMENT
+    // MASTER ADMIN: CREATIVE TAGS, MENU & PRICES MANAGEMENT
     // =========================================================
+    function renderAdminTagsManager() {
+      const wrap = document.getElementById('activeTagsPillsAdmin');
+      if (!wrap) return;
+      wrap.innerHTML = menuTags.map(tag => `
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-ivory border border-brand-softgray text-xs font-semibold text-brand-charcoal">
+          <span>${tag}</span>
+          ${tag !== 'Cake Cupboards' ? `<button type="button" onclick="deleteCreativeTag('${tag.replace(/'/g, "\\'")}')" class="text-rose-600 hover:text-rose-800 font-bold" title="Remove tag">&times;</button>` : ''}
+        </span>
+      `).join('');
+    }
+
+    function handleAddCreativeTag() {
+      const input = document.getElementById('newCreativeTagInput');
+      const val = input.value.trim();
+      if (!val) return;
+      if (!menuTags.includes(val)) {
+        menuTags.push(val);
+        saveMenuTags();
+        populateMenuTagDropdowns();
+        renderCategoryPills();
+        renderAdminTagsManager();
+        renderOwnerProducts();
+      }
+      input.value = '';
+    }
+
+    function deleteCreativeTag(tag) {
+      if (menuTags.length <= 2) return alert('At least two category tags must remain active.');
+      menuTags = menuTags.filter(t => t !== tag);
+      const fallbackTag = menuTags[0];
+      products.forEach(p => {
+        if (p.category === tag) p.category = fallbackTag;
+      });
+      saveMenuTags();
+      saveProducts();
+      populateMenuTagDropdowns();
+      renderCategoryPills();
+      renderProducts();
+      renderAdminTagsManager();
+      renderOwnerProducts();
+    }
+
+    function changeProductTagInline(prodId, newTag) {
+      const prod = products.find(p => p.id === prodId);
+      if (prod) {
+        prod.category = newTag;
+        saveProducts();
+        renderProducts();
+      }
+    }
+
     function toggleProdAddMediaMode(mode) {
       const urlBox = document.getElementById('prodAddUrlBox');
       const fileBox = document.getElementById('prodAddFileBox');
@@ -2920,15 +3490,12 @@
       }
     }
 
-    function handleProdAddFileUpload(e) {
+    async function handleProdAddFileUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        document.getElementById('prodMediaUrl').value = ev.target.result;
-        previewProdAddMedia();
-      };
-      reader.readAsDataURL(file);
+      const compressed = await compressUploadedImage(file, 900, 0.82);
+      document.getElementById('prodMediaUrl').value = compressed;
+      previewProdAddMedia();
     }
 
     function clearProdAddMedia() {
@@ -2982,7 +3549,7 @@
 
       const title = document.getElementById('prodTitle').value.trim();
       const category = document.getElementById('prodCategory').value;
-      const mediaUrl = document.getElementById('prodMediaUrl').value.trim() || 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=75';
+      const mediaUrl = document.getElementById('prodMediaUrl').value.trim() || 'assetsglow/amarula-white-forest-cake.jpeg';
       const description = document.getElementById('prodDesc').value.trim();
 
       const variants = [];
@@ -3021,15 +3588,17 @@
         <div class="bg-brand-ivory rounded-2xl p-4 border border-brand-softgray flex flex-col justify-between gap-3">
           <div class="flex items-center gap-3">
             <img src="${getProductImage(p)}" alt="${p.title}" loading="lazy" class="w-14 h-14 rounded-xl object-cover shrink-0">
-            <div class="min-w-0">
-              <span class="text-[10px] font-bold uppercase text-brand-goldDark">${p.category}</span>
+            <div class="min-w-0 flex-1">
               <h4 class="font-bold text-sm text-brand-charcoal truncate">${p.title}</h4>
-              <p class="text-[11px] text-brand-muted">${p.variants.length} sizes (from KES ${p.variants[0].regularPrice.toLocaleString()})</p>
+              <select onchange="changeProductTagInline('${p.id}', this.value)" class="mt-1 w-full bg-white border border-brand-softgray rounded-lg px-2 py-1 text-[11px] font-bold text-brand-goldDark">
+                ${menuTags.map(t => `<option value="${t}" ${p.category === t ? 'selected' : ''}>${t}</option>`).join('')}
+              </select>
+              <p class="text-[11px] text-brand-muted mt-1">${p.variants.length} sizes (from KES ${p.variants[0].regularPrice.toLocaleString()})</p>
             </div>
           </div>
           <div class="flex items-center justify-end gap-2 pt-2 border-t border-brand-softgray">
             <button onclick="openEditProductModal('${p.id}')" class="px-3 py-1.5 rounded-lg bg-brand-charcoal text-white text-[11px] font-bold hover:bg-brand-goldDark transition">
-              Edit Prices
+              Edit Prices &amp; Details
             </button>
             <button onclick="deleteProduct('${p.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-[11px] font-bold hover:bg-rose-100">
               Delete
@@ -3050,6 +3619,7 @@
       const prod = products.find(p => p.id === id);
       if (!prod) return;
 
+      populateMenuTagDropdowns();
       document.getElementById('editProdId').value = prod.id;
       document.getElementById('editProdTitle').value = prod.title;
       document.getElementById('editProdCategory').value = prod.category;
@@ -3139,15 +3709,12 @@
       }
     }
 
-    function handleEditProdFileUpload(e) {
+    async function handleEditProdFileUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        document.getElementById('editProdMediaUrl').value = ev.target.result;
-        syncEditProdPreview();
-      };
-      reader.readAsDataURL(file);
+      const compressed = await compressUploadedImage(file, 900, 0.82);
+      document.getElementById('editProdMediaUrl').value = compressed;
+      syncEditProdPreview();
     }
 
     function removeEditProductPhoto() {
@@ -3195,7 +3762,7 @@
     }
 
     // =========================================================
-    // MASTER ADMIN: GALLERY MANAGER
+    // MASTER ADMIN: GALLERY MANAGER (UPLOAD, LINK & EDIT PORTFOLIO)
     // =========================================================
     let uploadedGalDataUrl = '';
 
@@ -3217,14 +3784,10 @@
       }
     }
 
-    function handleGalFileUpload(e) {
+    async function handleGalFileUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        uploadedGalDataUrl = ev.target.result;
-      };
-      reader.readAsDataURL(file);
+      uploadedGalDataUrl = await compressUploadedImage(file, 900, 0.82);
     }
 
     function handleAddGalleryPhoto(e) {
@@ -3253,6 +3816,65 @@
       e.target.reset();
     }
 
+    function openEditGalleryModal(id) {
+      const item = galleryItems.find(g => g.id === id);
+      if (!item) return;
+
+      document.getElementById('editGalId').value = item.id;
+      document.getElementById('editGalOccasion').value = item.occasion;
+      document.getElementById('editGalDesc').value = item.description;
+      document.getElementById('editGalUrl').value = item.url;
+      document.getElementById('editGalPreviewImg').src = item.url;
+      document.getElementById('editGalleryModal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeEditGalleryModal() {
+      document.getElementById('editGalleryModal').classList.add('hidden');
+    }
+
+    function toggleEditGalMediaMode(mode) {
+      const urlW = document.getElementById('editGalUrlWrapper');
+      const fileW = document.getElementById('editGalFileWrapper');
+      if (mode === 'url') {
+        urlW.classList.remove('hidden');
+        fileW.classList.add('hidden');
+      } else {
+        fileW.classList.remove('hidden');
+        urlW.classList.add('hidden');
+      }
+    }
+
+    function syncEditGalPreview() {
+      const url = document.getElementById('editGalUrl').value.trim();
+      if (url) document.getElementById('editGalPreviewImg').src = url;
+    }
+
+    async function handleEditGalFileUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const compressed = await compressUploadedImage(file, 900, 0.82);
+      document.getElementById('editGalUrl').value = compressed;
+      syncEditGalPreview();
+    }
+
+    function handleSaveEditedGalleryItem(e) {
+      e.preventDefault();
+      const id = document.getElementById('editGalId').value;
+      const item = galleryItems.find(g => g.id === id);
+      if (!item) return;
+
+      item.occasion = document.getElementById('editGalOccasion').value;
+      item.description = document.getElementById('editGalDesc').value.trim();
+      const newUrl = document.getElementById('editGalUrl').value.trim();
+      if (newUrl) item.url = newUrl;
+
+      saveGallery();
+      renderGallery();
+      renderOwnerGallery();
+      closeEditGalleryModal();
+    }
+
     function renderOwnerGallery() {
       const grid = document.getElementById('ownerGalleryGrid');
       const total = document.getElementById('ownerGalleryTotal');
@@ -3270,9 +3892,12 @@
             </div>
             <p class="p-3 text-xs font-medium text-brand-charcoal">${item.description}</p>
           </div>
-          <div class="px-3 pb-3">
-            <button onclick="deleteGalleryPhoto('${item.id}')" class="w-full py-1.5 rounded-lg bg-rose-50 text-rose-600 text-[11px] font-bold hover:bg-rose-100">
-              Remove Photo
+          <div class="px-3 pb-3 flex items-center gap-2">
+            <button onclick="openEditGalleryModal('${item.id}')" class="flex-1 py-1.5 rounded-lg bg-brand-charcoal text-white text-[11px] font-bold hover:bg-brand-goldDark transition">
+              Edit
+            </button>
+            <button onclick="deleteGalleryPhoto('${item.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-[11px] font-bold hover:bg-rose-100">
+              Remove
             </button>
           </div>
         </div>
@@ -3318,22 +3943,19 @@
       }
     }
 
-    function handleAdFileUpload(e) {
+    async function handleAdFileUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        document.getElementById('adImage').value = ev.target.result;
-        previewCreateAdImage();
-      };
-      reader.readAsDataURL(file);
+      const compressed = await compressUploadedImage(file, 1200, 0.82);
+      document.getElementById('adImage').value = compressed;
+      previewCreateAdImage();
     }
 
     function handleCreateAd(e) {
       e.preventDefault();
       const title = document.getElementById('adTitle').value.trim();
       const subtitle = document.getElementById('adSubtitle').value.trim();
-      const imageUrl = document.getElementById('adImage').value.trim() || 'assetsglow/wedding-photos/1000519357.jpeg';
+      const imageUrl = document.getElementById('adImage').value.trim() || 'assetsglow/amarula-white-forest-cake.jpeg';
       const targetCategory = document.getElementById('adTarget').value;
       const endDate = document.getElementById('adEndDate').value;
 
@@ -3389,6 +4011,7 @@
     function openEditBannerModal(id) {
       const b = banners.find(item => item.id === id);
       if (!b) return;
+      populateMenuTagDropdowns();
       document.getElementById('editBannerId').value = b.id;
       document.getElementById('editBannerTitle').value = b.title;
       document.getElementById('editBannerSubtitle').value = b.subtitle;
@@ -3428,15 +4051,12 @@
       }
     }
 
-    function handleEditBannerFileUpload(e) {
+    async function handleEditBannerFileUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        document.getElementById('editBannerImage').value = ev.target.result;
-        syncEditBannerPreview();
-      };
-      reader.readAsDataURL(file);
+      const compressed = await compressUploadedImage(file, 1200, 0.82);
+      document.getElementById('editBannerImage').value = compressed;
+      syncEditBannerPreview();
     }
 
     function removeEditBannerPhoto() {
@@ -3493,9 +4113,10 @@
         `;
       }).join('');
 
-      const catCounts = { 'Forest Cakes': 0, 'Classic & Fruit': 0, 'Velvet & Chocolate': 0, 'Cake Cupboards': 0 };
+      const catCounts = {};
+      menuTags.forEach(t => catCounts[t] = 0);
       products.forEach(p => {
-        if (catCounts[p.category] !== undefined) catCounts[p.category]++;
+        catCounts[p.category] = (catCounts[p.category] || 0) + 1;
       });
 
       const ctxCat = document.getElementById('categorySalesChart');
@@ -3539,13 +4160,15 @@
     }
 
     // =========================================================
-    // MASTER ADMIN: SECURITY CREDENTIALS
+    // MASTER ADMIN: SECURITY CREDENTIALS & OPTIONAL KRA PIN
     // =========================================================
     function loadOwnerSecurityForm() {
-      document.getElementById('secOwnerName').value = ownerAccount.name;
-      document.getElementById('secOwnerPhone').value = ownerAccount.phone;
-      document.getElementById('secOwnerEmail').value = ownerAccount.email;
-      document.getElementById('secOwnerPassword').value = ownerAccount.password;
+      document.getElementById('secOwnerName').value = ownerAccount.name || '';
+      document.getElementById('secOwnerPhone').value = ownerAccount.phone || '';
+      document.getElementById('secOwnerEmail').value = ownerAccount.email || '';
+      document.getElementById('secOwnerKraPin').value = ownerAccount.kraPin || '';
+      document.getElementById('secOwnerPaymentInfo').value = ownerAccount.paymentInfo || '';
+      document.getElementById('secOwnerPassword').value = ownerAccount.password || '';
     }
 
     function toggleSecPasswordVisibility() {
@@ -3558,6 +4181,8 @@
       ownerAccount.name = document.getElementById('secOwnerName').value.trim();
       ownerAccount.phone = document.getElementById('secOwnerPhone').value.trim();
       ownerAccount.email = document.getElementById('secOwnerEmail').value.trim();
+      ownerAccount.kraPin = document.getElementById('secOwnerKraPin').value.trim().toUpperCase();
+      ownerAccount.paymentInfo = document.getElementById('secOwnerPaymentInfo').value.trim();
       ownerAccount.password = document.getElementById('secOwnerPassword').value;
       saveOwnerAccount();
 
@@ -3567,7 +4192,7 @@
         saveCurrentUser();
         syncAuthUI();
       }
-      alert('Master Admin credentials updated successfully.');
+      alert('Master Admin credentials & KRA PIN settings updated successfully.');
     }
   </script>
 </body>
