@@ -3,7 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GoldenStar Cakes | Luxury Confectionery & Custom Cakes Kenya</title>
+  <title>GoldenStar Cakes | Custom Cakes, Delivery in Buruburu, Nairobi &amp; Across Kenya</title>
+  <meta name="description" content="Order freshly baked custom cakes from GoldenStar Cakes (0.5KG – 5KG). Signature Amarula, Red Velvet, Royal Velvet, Black Forest, Wedding &amp; Ruracio cakes. Same-day delivery in Buruburu &amp; Nairobi, plus scheduled dispatch to Kikuyu, Kiambu, Meru &amp; across Kenya." />
+  <meta name="keywords" content="GoldenStar Cakes, custom cakes Kenya, cakes Nairobi, Buruburu cakes, wedding cakes Kenya, ruracio cakes, Amarula cake Nairobi, Kikuyu cake delivery, Meru cake delivery, birthday cakes Kenya" />
+  <meta property="og:title" content="GoldenStar Cakes | Custom &amp; Celebration Cakes Kenya" />
+  <meta property="og:description" content="Handcrafted cakes baked fresh from 0.5KG to 5KG. Same-day delivery in Buruburu &amp; Nairobi, and dispatch across Kenya." />
+  <meta property="og:type" content="website" />
+
+  <!-- Structured Data for Google Search (Bakery + 4.7 Rating + Service Area across Kenya) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Bakery",
+    "name": "GoldenStar Cakes",
+    "telephone": "+254723784185",
+    "email": "orders@goldenstarcakes.co.ke",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.7",
+      "reviewCount": "11"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Buruburu Phase 5",
+      "addressLocality": "Nairobi",
+      "addressCountry": "KE"
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Nairobi" },
+      { "@type": "Place", "name": "Buruburu" },
+      { "@type": "Place", "name": "Kikuyu" },
+      { "@type": "City", "name": "Kiambu" },
+      { "@type": "City", "name": "Meru" },
+      { "@type": "Country", "name": "Kenya" }
+    ],
+    "priceRange": "KES 1,500 - KES 13,000"
+  }
+  </script>
+
   <!-- Preload Hero & Signature Amarula Local Images for Instant Above-the-Fold Load -->
   <link rel="preload" as="image" href="assetsglow/wedding-photos/1000519357.jpeg" fetchpriority="high">
   <link rel="preload" as="image" href="assetsglow/amarula-white-forest-cake.jpeg" fetchpriority="high">
@@ -74,7 +111,6 @@
     .animate-fade-slide {
       animation: fadeSlide 0.35s ease-out forwards;
     }
-    /* Subtle cream shimmer behind card containers while decoding */
     .img-placeholder {
       background: linear-gradient(110deg, #F8F4EC 30%, #FDFBF7 50%, #F8F4EC 70%);
       background-size: 200% 100%;
@@ -83,12 +119,10 @@
     @keyframes shimmerBg {
       to { background-position-x: -200%; }
     }
-    /* Never hide images at opacity:0 so cached & eager photos display instantly */
     img.card-img {
       opacity: 1;
       transition: transform 0.45s ease;
     }
-    /* Clean Print Styles for All Orders PDF & Client Invoices */
     @media print {
       body * {
         visibility: hidden !important;
@@ -110,15 +144,13 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-brand-goldLight selection:text-brand-charcoal">
 
-  <!-- ========================================================= -->
-  <!-- TOP BRAND UTILITY BAR                                     -->
-  <!-- ========================================================= -->
+  <!-- TOP BRAND UTILITY BAR -->
   <div class="bg-brand-charcoal text-brand-ivory text-xs py-2 px-4 sm:px-8 border-b border-brand-gold/30">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center space-x-3">
         <span class="inline-flex items-center text-brand-gold font-medium">
           <i data-lucide="sparkles" class="w-3.5 h-3.5 mr-1"></i>
-          Same-day delivery in Nairobi &amp; Buruburu Phase 5
+          Same-day delivery in Buruburu &amp; Nairobi &bull; Delivery across Kenya
         </span>
         <span class="hidden md:inline text-brand-ivory/40">|</span>
         <a href="tel:0723784185" class="hidden md:inline-flex items-center text-brand-ivory/80 hover:text-brand-gold transition">
@@ -128,9 +160,7 @@
         <span class="hidden lg:inline text-brand-ivory/70">Buruburu Phase 5</span>
       </div>
 
-      <!-- Account & Hidden Admin Bar -->
       <div class="flex items-center space-x-3 ml-auto">
-        <!-- Visible only when Owner is Authenticated -->
         <div id="ownerPortalSwitcher" class="hidden items-center bg-white/10 rounded-full p-0.5 border border-white/15">
           <button id="btnViewVisitor" onclick="switchPortal('visitor')" class="px-3 py-1 rounded-full text-[11px] font-semibold transition-all bg-brand-gold text-brand-charcoal shadow-sm">
             Storefront View
@@ -140,7 +170,6 @@
           </button>
         </div>
 
-        <!-- Logged-Out Client Controls -->
         <div id="loggedOutAuthControls" class="flex items-center gap-2">
           <button onclick="openAuthModal('login')" class="text-[11px] font-semibold text-white/90 hover:text-brand-gold transition px-2.5 py-1 rounded-full border border-white/20 hover:border-brand-gold">
             Sign In
@@ -150,7 +179,6 @@
           </button>
         </div>
 
-        <!-- Logged-In User Badge & Logout -->
         <div id="loggedInAuthControls" class="hidden items-center gap-2.5">
           <div class="flex items-center gap-1.5 text-[11px] text-brand-goldLight">
             <i data-lucide="user-check" class="w-3.5 h-3.5 text-brand-gold"></i>
@@ -164,12 +192,9 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- MAIN NAVIGATION HEADER                                    -->
-  <!-- ========================================================= -->
+  <!-- MAIN NAVIGATION HEADER -->
   <header class="sticky top-0 z-40 bg-brand-ivory/95 backdrop-blur-md border-b border-brand-softgray shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between gap-4">
-      <!-- Brand Logo -->
       <a href="#" onclick="resetFilters()" class="flex items-center gap-3 group shrink-0">
         <div class="w-11 h-11 rounded-full gold-gradient flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
           <i data-lucide="crown" class="w-6 h-6"></i>
@@ -182,7 +207,6 @@
         </div>
       </a>
 
-      <!-- Search Input (Desktop Storefront Mode) -->
       <div id="storefrontSearchWrapper" class="hidden md:flex flex-1 max-w-md mx-4">
         <div class="relative w-full">
           <i data-lucide="search" class="w-4 h-4 text-brand-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
@@ -193,19 +217,12 @@
             placeholder="Search Passion, Amarula, Royal Velvet, Cupboards..."
             class="w-full bg-white border border-brand-softgray rounded-full pl-10 pr-9 py-2 text-sm focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 transition"
           />
-          <button
-            type="button"
-            id="clearDesktopSearchBtn"
-            onclick="clearSearchInput()"
-            class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-brand-muted hover:text-brand-charcoal"
-            aria-label="Clear search"
-          >
+          <button type="button" id="clearDesktopSearchBtn" onclick="clearSearchInput()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-brand-muted hover:text-brand-charcoal" aria-label="Clear search">
             <i data-lucide="x" class="w-4 h-4"></i>
           </button>
         </div>
       </div>
 
-      <!-- Right Action Buttons -->
       <div class="flex items-center gap-2 sm:gap-3">
         <button onclick="switchCategory('Gallery')" class="flex items-center gap-1.5 text-sm font-medium text-brand-charcoal hover:text-brand-goldDark transition px-3 py-2 rounded-full hover:bg-brand-cream">
           <i data-lucide="images" class="w-4 h-4 text-brand-goldDark"></i>
@@ -226,7 +243,7 @@
       </div>
     </div>
 
-    <!-- Mobile Search Bar (Visible on phones & small tablets) -->
+    <!-- Mobile Search Bar -->
     <div id="mobileSearchWrapper" class="md:hidden px-4 pb-3 pt-2 bg-brand-ivory/95 border-t border-brand-softgray/60">
       <div class="relative w-full">
         <i data-lucide="search" class="w-4 h-4 text-brand-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
@@ -237,25 +254,17 @@
           placeholder="Search Amarula, Red Velvet, Passion, Cupboards..."
           class="w-full bg-white border border-brand-softgray rounded-full pl-10 pr-9 py-2 text-sm focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 transition"
         />
-        <button
-          type="button"
-          id="clearMobileSearchBtn"
-          onclick="clearSearchInput()"
-          class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-brand-muted hover:text-brand-charcoal"
-          aria-label="Clear search"
-        >
+        <button type="button" id="clearMobileSearchBtn" onclick="clearSearchInput()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-brand-muted hover:text-brand-charcoal" aria-label="Clear search">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- ========================================================= -->
-  <!-- VIEW 1: VISITOR STOREFRONT                                -->
-  <!-- ========================================================= -->
+  <!-- VIEW 1: VISITOR STOREFRONT -->
   <main id="visitorView" class="flex-grow">
 
-    <!-- PROMOTIONAL AD CAROUSEL (ONLY APPEARS ON HOMEPAGE) -->
+    <!-- PROMOTIONAL AD CAROUSEL -->
     <section id="heroBannerSection" class="max-w-7xl mx-auto px-4 sm:px-8 pt-6 pb-4">
       <div class="relative rounded-3xl overflow-hidden shadow-lg border border-brand-gold/30 bg-brand-charcoal min-h-[260px] sm:min-h-[340px] flex items-center">
         <div id="bannerSlidesContainer" class="w-full h-full"></div>
@@ -271,13 +280,13 @@
       </div>
     </section>
 
-    <!-- CATEGORY NAVIGATION BAR (SPECIAL OFFERS IMMEDIATELY AFTER ALL MENU) -->
+    <!-- CATEGORY NAVIGATION BAR -->
     <section class="max-w-7xl mx-auto px-4 sm:px-8 py-4">
       <div id="categoryPillsBar" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2"></div>
     </section>
 
     <!-- STOREFRONT CATALOG SECTION -->
-    <section id="catalogSection" class="max-w-7xl mx-auto px-4 sm:px-8 pt-2 pb-16">
+    <section id="catalogSection" class="max-w-7xl mx-auto px-4 sm:px-8 pt-2 pb-12">
       <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
         <div>
           <span class="text-xs uppercase tracking-widest text-brand-goldDark font-bold">Official GoldenStar Menu (0.5KG – 5KG)</span>
@@ -285,7 +294,6 @@
         </div>
 
         <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-          <!-- Direct Menu Search Box -->
           <div class="relative w-full sm:w-72">
             <i data-lucide="search" class="w-4 h-4 text-brand-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
             <input
@@ -295,13 +303,7 @@
               placeholder="Find a cake flavor..."
               class="w-full bg-white border border-brand-softgray rounded-full pl-10 pr-9 py-2 text-xs sm:text-sm focus:outline-none focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/20 transition"
             />
-            <button
-              type="button"
-              id="clearInlineSearchBtn"
-              onclick="clearSearchInput()"
-              class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-brand-muted hover:text-brand-charcoal"
-              aria-label="Clear search"
-            >
+            <button type="button" id="clearInlineSearchBtn" onclick="clearSearchInput()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-brand-muted hover:text-brand-charcoal" aria-label="Clear search">
               <i data-lucide="x" class="w-3.5 h-3.5"></i>
             </button>
           </div>
@@ -336,11 +338,113 @@
 
       <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
     </section>
+
+    <!-- ========================================================= -->
+    <!-- VERIFIED GOOGLE REVIEWS SECTION (4.7 ★ | 11 REVIEWS)      -->
+    <!-- ========================================================= -->
+    <section id="reviewsSection" class="max-w-7xl mx-auto px-4 sm:px-8 pt-4 pb-16">
+      <div class="bg-brand-cream rounded-3xl p-6 sm:p-10 border border-brand-softgray shadow-xs">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8 pb-6 border-b border-brand-softgray">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+            <!-- Overall Rating Summary Card -->
+            <div class="bg-brand-charcoal text-white px-6 py-4 rounded-2xl text-center shrink-0 border border-brand-gold/40 shadow-sm">
+              <div class="font-display text-4xl font-bold text-brand-gold leading-none">4.7</div>
+              <div class="text-amber-400 text-sm tracking-wider mt-1.5">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+              <p class="text-[11px] text-white/75 mt-1">11 Google Reviews</p>
+            </div>
+            <div>
+              <span class="text-xs uppercase tracking-widest text-brand-goldDark font-bold">Verified Google Feedback</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-brand-charcoal mt-0.5">Loved by Clients Across Kenya</h2>
+              <p class="text-xs sm:text-sm text-brand-muted mt-1">Real reviews from shoppers who ordered online and picked up or received fresh deliveries.</p>
+            </div>
+          </div>
+
+          <!-- Action Buttons: Check More Reviews & Write a Review -->
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+            <a href="https://www.google.com/search?q=golden+star+cakes&oq=golden+star+cakes&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIHCAEQABiABDIHCAIQABiABDIHCAMQABiABDIHCAQQABiABDIHCAUQABiABDIGCAYQRRg8MgYIBxBFGDzSAQgyODM3ajBqN6gCALACAA&sourceid=chrome&source=chrome.ob&ie=UTF-8#sv=CCYS9AEKEgoDdGJzEgtscmY6ITNzSUFFPQoWCgFxEhFnb2xkZW4gc3RhciBjYWtlcwoHCgN1ZG0SABABGhBwdi0vZy8xMWZzbGxucG5qKjIKDS9nLzExZnNsbG5wbmoiFwoRZ29sZGVuIHN0YXIgY2FrZXMQAhgDiQEKOj2ZR9LOJzJ1ChFnb2xkZW4gc3RhciBjYWtlc0iQramp4q2AgAhaHxAAEAEQAhgAGAEYAiIRZ29sZGVuIHN0YXIgY2FrZXOSAQZiYWtlcnmaASRDaGREU1VoTk1HOW5TMFZKUTBGblNVTmZlRFpUVG1sM1JSQUL6AQQIABAWGAogr8n6zQU"
+               target="_blank" rel="noopener"
+               class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white border border-brand-softgray hover:border-brand-gold text-brand-charcoal text-xs font-bold shadow-xs transition">
+              <i data-lucide="external-link" class="w-3.5 h-3.5 text-brand-goldDark"></i>
+              <span>Check More Reviews</span>
+            </a>
+            <button onclick="openGoogleReviewPopup(true)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full gold-gradient text-brand-charcoal text-xs font-bold shadow-sm hover:opacity-95 transition">
+              <i data-lucide="star" class="w-3.5 h-3.5"></i>
+              <span>Leave a Google Review</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Real Google Review Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Review 1: HARUN NJOROGE MAINA -->
+          <article class="bg-white p-6 rounded-3xl border border-brand-softgray shadow-xs flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <div class="text-amber-500 text-sm tracking-wider">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <span class="text-[11px] text-brand-muted">2 years ago</span>
+              </div>
+              <p class="text-sm text-brand-charcoal leading-relaxed">
+                "Really the BEST cake baker in town. Last week i enjoyed the best service from Goldenstar Cakes, did the entire process online. I only visited the shop to pick the cake. Quality, Time, Effeciency and Awesome customer relations all under one roof. Good Job."
+              </p>
+            </div>
+            <div class="pt-3 border-t border-brand-softgray flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-brand-charcoal text-brand-gold flex items-center justify-center font-bold text-xs shrink-0">HN</div>
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-brand-charcoal truncate">HARUN NJOROGE MAINA</p>
+                <p class="text-[11px] text-brand-muted">2 reviews &bull; Google Review</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Review 2: Cess Nyingi -->
+          <article class="bg-white p-6 rounded-3xl border border-brand-softgray shadow-xs flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <div class="text-amber-500 text-sm tracking-wider">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <span class="text-[11px] text-brand-muted">5 years ago</span>
+              </div>
+              <p class="text-sm text-brand-charcoal leading-relaxed">
+                "Jackie is very friendly. I totally enjoyed the experience since what I wanted was a bit complicated but she took her time to sort me out. I didn't feel rushed at all."
+              </p>
+            </div>
+            <div class="pt-3 border-t border-brand-softgray flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-brand-goldLight text-brand-charcoal flex items-center justify-center font-bold text-xs shrink-0">CN</div>
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-brand-charcoal truncate">Cess Nyingi</p>
+                <p class="text-[11px] text-brand-muted">4 reviews &bull; 1 photo &bull; Google Review</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Review 3: Lynn Mutindi -->
+          <article class="bg-white p-6 rounded-3xl border border-brand-softgray shadow-xs flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <div class="text-amber-500 text-sm tracking-wider">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <span class="text-[11px] text-brand-muted">a year ago</span>
+              </div>
+              <p class="text-sm text-brand-charcoal leading-relaxed">
+                "Freshly baked cakes &#128523; &#128522;"
+              </p>
+              <div class="mt-3 p-2.5 rounded-xl bg-brand-ivory border border-brand-softgray text-[11px] font-semibold text-brand-charcoal">
+                Food: 5/5 &nbsp;|&nbsp; Service: 5/5 &nbsp;|&nbsp; Atmosphere: 5/5
+              </div>
+              <p class="text-[11px] text-brand-muted mt-2">KES 2,500–3,000</p>
+            </div>
+            <div class="pt-3 border-t border-brand-softgray flex items-center gap-3">
+              <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs shrink-0">LM</div>
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-brand-charcoal truncate">Lynn Mutindi</p>
+                <p class="text-[11px] text-brand-muted">1 review &bull; 18 photos &bull; Google Review</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- ========================================================= -->
-  <!-- VIEW 2: MASTER ADMIN PORTAL                               -->
-  <!-- ========================================================= -->
+  <!-- VIEW 2: MASTER ADMIN PORTAL -->
   <main id="ownerView" class="hidden flex-grow max-w-7xl w-full mx-auto px-4 sm:px-8 py-8 animate-fade-slide">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-brand-softgray pb-6 mb-8">
       <div>
@@ -362,7 +466,7 @@
           <i data-lucide="images" class="w-3.5 h-3.5"></i> Gallery Manager
         </button>
         <button onclick="switchOwnerTab('ads')" data-otab="ads" class="owner-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition text-brand-muted hover:text-brand-charcoal flex items-center gap-1.5">
-          <i data-lucide="megaphone" class="w-3.5 h-3.5"></i> Banners
+          <i data-lucide="megaphone" class="w-3.5 h-3.5"></i> Banners &amp; Ads
         </button>
         <button onclick="switchOwnerTab('analytics')" data-otab="analytics" class="owner-tab-btn px-4 py-2 rounded-xl text-xs font-bold transition text-brand-muted hover:text-brand-charcoal flex items-center gap-1.5">
           <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i> Analytics &amp; Clients
@@ -587,11 +691,11 @@
       </div>
     </div>
 
-    <!-- OWNER TAB 4: PROMOTIONAL BANNERS -->
+    <!-- OWNER TAB 4: PROMOTIONAL BANNERS & AD BROADCAST -->
     <div id="ownerTab-ads" class="owner-tab-panel hidden space-y-8">
       <div class="bg-white rounded-3xl p-6 sm:p-8 border border-brand-softgray shadow-xs">
         <h2 class="font-display text-2xl font-bold mb-1">Create Homepage Promotional Banner</h2>
-        <p class="text-xs text-brand-muted mb-6">Banners appear exclusively on the main Homepage to keep category browsing clean.</p>
+        <p class="text-xs text-brand-muted mb-6">Banners appear exclusively on the main Homepage. Use <strong>Email Ad (BCC)</strong> or <strong>WhatsApp Ad</strong> below to send offers only to clients who opted in (&#10003;).</p>
 
         <form onsubmit="handleCreateAd(event)" class="grid grid-cols-1 md:grid-cols-2 gap-5">
           <div>
@@ -640,9 +744,9 @@
       </div>
 
       <div class="bg-white rounded-3xl p-6 border border-brand-softgray shadow-xs">
-        <div class="flex items-center justify-between mb-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
           <h3 class="font-display text-xl font-bold">Active &amp; Running Banners</h3>
-          <span class="text-xs text-brand-muted">Click <strong>Edit</strong> to extend dates or update photos</span>
+          <span id="optedInCountBannerNote" class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full">0 Opted-In Clients</span>
         </div>
         <div id="ownerBannersList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </div>
@@ -684,7 +788,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
           <div>
             <h3 class="font-display text-xl font-bold text-brand-charcoal">Registered Customer Accounts</h3>
-            <p class="text-xs text-brand-muted">Directory of clients with verified Phone Call &amp; WhatsApp contacts.</p>
+            <p class="text-xs text-brand-muted">Directory of clients with verified Phone Call, WhatsApp &amp; Offer Opt-In status (click &#10003; / &#10005; to toggle).</p>
           </div>
           <span id="registryTotalBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-brand-ivory border border-brand-softgray text-brand-charcoal">0 Clients</span>
         </div>
@@ -697,6 +801,7 @@
                 <th class="py-3 px-4">Email</th>
                 <th class="py-3 px-4">Call Number</th>
                 <th class="py-3 px-4">WhatsApp Number</th>
+                <th class="py-3 px-4 text-center">Offers Opt-In</th>
                 <th class="py-3 px-4 text-center">Orders</th>
                 <th class="py-3 px-4 text-right">Total Spend (KES)</th>
               </tr>
@@ -769,9 +874,39 @@
     </div>
   </main>
 
-  <!-- ========================================================= -->
-  <!-- DIRECT CONTACT BAR (PHONE CALL, WHATSAPP, GMAIL)          -->
-  <!-- ========================================================= -->
+  <!-- POST-ORDER GOOGLE REVIEW POPUP MODAL -->
+  <div id="googleReviewPopup" onclick="if(event.target===this) closeGoogleReviewPopup()" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-brand-gold/40 animate-fade-slide text-center p-7 space-y-4">
+      <div class="w-14 h-14 rounded-full bg-brand-goldLight/60 text-brand-goldDark mx-auto flex items-center justify-center">
+        <i data-lucide="star" class="w-7 h-7 fill-brand-gold text-brand-gold"></i>
+      </div>
+      <div>
+        <h3 id="reviewPopupHeading" class="font-display text-2xl font-bold text-brand-charcoal">Thank You for Your Order!</h3>
+        <p id="reviewPopupSub" class="text-xs sm:text-sm text-brand-muted mt-1 leading-relaxed">
+          Your order has been saved and WhatsApp is opening to confirm details.
+        </p>
+      </div>
+      <div class="bg-brand-ivory rounded-2xl p-4 border border-brand-softgray space-y-1">
+        <div class="text-amber-500 text-lg tracking-widest">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="text-xs font-semibold text-brand-charcoal">Loved ordering with GoldenStar Cakes?</p>
+        <p class="text-[11px] text-brand-muted">Drop us a quick review on Google—it only takes 30 seconds.</p>
+      </div>
+      <div class="flex flex-col gap-2.5 pt-1">
+        <a href="https://www.google.com/search?q=golden+star+cakes&oq=golden+star+cakes&gs_lcrp=EgZjaHJvbWUyBggAEEUYOTIHCAEQABiABDIHCAIQABiABDIHCAMQABiABDIHCAQQABiABDIHCAUQABiABDIGCAYQRRg8MgYIBxBFGDzSAQgyODM3ajBqN6gCALACAA&sourceid=chrome&source=chrome.ob&ie=UTF-8#sv=CCYS9AEKEgoDdGJzEgtscmY6ITNzSUFFPQoWCgFxEhFnb2xkZW4gc3RhciBjYWtlcwoHCgN1ZG0SABABGhBwdi0vZy8xMWZzbGxucG5qKjIKDS9nLzExZnNsbG5wbmoiFwoRZ29sZGVuIHN0YXIgY2FrZXMQAhgDiQEKOj2ZR9LOJzJ1ChFnb2xkZW4gc3RhciBjYWtlc0iQramp4q2AgAhaHxAAEAEQAhgAGAEYAiIRZ29sZGVuIHN0YXIgY2FrZXOSAQZiYWtlcnmaASRDaGREU1VoTk1HOW5TMFZKUTBGblNVTmZlRFpUVG1sM1JSQUL6AQQIABAWGAogr8n6zQU"
+           target="_blank" rel="noopener"
+           onclick="closeGoogleReviewPopup()"
+           class="w-full py-3 rounded-full gold-gradient text-brand-charcoal font-bold text-sm shadow-sm hover:opacity-95 transition inline-flex items-center justify-center gap-2">
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+          <span>Review Us on Google</span>
+        </a>
+        <button type="button" onclick="closeGoogleReviewPopup()" class="w-full py-2.5 rounded-full border border-brand-softgray text-xs font-bold text-brand-muted hover:text-brand-charcoal transition">
+          Maybe Later
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIRECT CONTACT BAR (PHONE CALL, WHATSAPP, GMAIL) -->
   <div class="fixed bottom-5 right-5 z-40 flex flex-col gap-2.5 items-end">
     <a href="tel:0723784185" title="Call GoldenStar Cakes" class="flex items-center gap-2 bg-brand-charcoal hover:bg-brand-goldDark text-white px-4 py-2.5 rounded-full shadow-lg border border-brand-gold/40 text-xs font-bold transition hover:scale-105">
       <i data-lucide="phone-call" class="w-4 h-4 text-brand-gold"></i>
@@ -789,9 +924,7 @@
     </a>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- LIGHTBOX FULL-SCREEN MODAL (HIGH-CONTRAST CAPTION CARD)   -->
-  <!-- ========================================================= -->
+  <!-- LIGHTBOX FULL-SCREEN MODAL -->
   <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex items-center justify-center p-4">
     <button onclick="closeLightbox()" class="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/15 hover:bg-white/30 text-white flex items-center justify-center transition z-20" aria-label="Close">
       <i data-lucide="x" class="w-6 h-6"></i>
@@ -808,9 +941,7 @@
     </button>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- SLIDE-OVER CART DRAWER                                    -->
-  <!-- ========================================================= -->
+  <!-- SLIDE-OVER CART DRAWER -->
   <div id="cartDrawerBackdrop" onclick="toggleCartDrawer()" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs transition-opacity"></div>
   <aside id="cartDrawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-brand-ivory shadow-2xl border-l border-brand-softgray transform translate-x-full transition-transform duration-300 flex flex-col">
     <div class="p-6 border-b border-brand-softgray bg-white flex items-center justify-between">
@@ -838,9 +969,7 @@
     </div>
   </aside>
 
-  <!-- ========================================================= -->
-  <!-- CHECKOUT MODAL                                            -->
-  <!-- ========================================================= -->
+  <!-- CHECKOUT MODAL -->
   <div id="checkoutModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-brand-gold/30 animate-fade-slide">
       <div class="bg-brand-charcoal text-white px-6 py-5 flex items-center justify-between shrink-0">
@@ -884,15 +1013,15 @@
           <div>
             <label class="block text-xs font-bold uppercase tracking-wider mb-1">Fulfillment Method</label>
             <select id="custFulfillment" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2.5 text-sm">
-              <option value="Delivery">Rider Delivery (Nairobi)</option>
+              <option value="Delivery">Delivery (Nairobi, Kikuyu, Meru &amp; Kenya)</option>
               <option value="Pickup">Pickup (Buruburu Phase 5)</option>
             </select>
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider mb-1">Delivery Location / Estate *</label>
-          <input type="text" id="custAddress" required placeholder="e.g. Buruburu Phase 4, Kilimani, Westlands..." class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2.5 text-sm">
+          <label class="block text-xs font-bold uppercase tracking-wider mb-1">Delivery Town / Estate *</label>
+          <input type="text" id="custAddress" required placeholder="e.g. Buruburu, Kilimani, Kikuyu, Meru..." class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2.5 text-sm">
         </div>
 
         <div class="bg-brand-ivory p-4 rounded-2xl border border-brand-softgray flex items-center justify-between">
@@ -908,9 +1037,7 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- CLIENT INVOICE BUILDER MODAL (WITH OPTIONAL KRA PIN)      -->
-  <!-- ========================================================= -->
+  <!-- CLIENT INVOICE BUILDER MODAL -->
   <div id="invoiceBuilderModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-brand-gold/30 animate-fade-slide">
       <div class="bg-brand-charcoal text-white px-6 py-4 flex items-center justify-between shrink-0">
@@ -976,9 +1103,7 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- MANUAL OFF-WEBSITE ORDER MODAL (MASTER ADMIN)             -->
-  <!-- ========================================================= -->
+  <!-- MANUAL OFF-WEBSITE ORDER MODAL -->
   <div id="manualOrderModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-brand-gold/30 animate-fade-slide">
       <div class="bg-brand-charcoal text-white px-6 py-4 flex items-center justify-between shrink-0">
@@ -1057,9 +1182,7 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- CUSTOMER ORDER HISTORY PAGE / MODAL                       -->
-  <!-- ========================================================= -->
+  <!-- CUSTOMER ORDER HISTORY MODAL -->
   <div id="customerOrdersModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl border border-brand-softgray animate-fade-slide">
       <div class="p-6 border-b border-brand-softgray flex items-center justify-between bg-brand-ivory shrink-0">
@@ -1075,9 +1198,7 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- CLIENT SIGN-IN & REGISTRATION MODAL                       -->
-  <!-- ========================================================= -->
+  <!-- CLIENT SIGN-IN & REGISTRATION MODAL -->
   <div id="authModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-brand-gold/30 animate-fade-slide">
       <div class="bg-brand-charcoal text-white px-6 py-5 flex items-center justify-between">
@@ -1146,6 +1267,13 @@
           <input type="password" id="regPassword" required minlength="4" placeholder="Minimum 4 characters" class="w-full bg-brand-ivory border border-brand-softgray rounded-xl px-3.5 py-2 text-sm">
         </div>
 
+        <label class="flex items-start gap-2.5 bg-brand-ivory p-3 rounded-xl border border-brand-softgray cursor-pointer">
+          <input type="checkbox" id="regMarketingOptIn" class="mt-0.5 w-4 h-4 accent-brand-gold shrink-0">
+          <span class="text-[11px] text-brand-charcoal leading-snug">
+            Send me GoldenStar Cakes special offers, seasonal menus &amp; new arrivals via <strong>Email &amp; WhatsApp</strong>.
+          </span>
+        </label>
+
         <button type="submit" class="w-full py-3 rounded-full gold-gradient text-brand-charcoal font-bold text-sm shadow-sm hover:opacity-95 transition">
           Register &amp; Continue
         </button>
@@ -1153,9 +1281,7 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- EDIT GALLERY PORTFOLIO ITEM MODAL (MASTER ADMIN)          -->
-  <!-- ========================================================= -->
+  <!-- EDIT GALLERY MODAL -->
   <div id="editGalleryModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-brand-gold/30 animate-fade-slide">
       <div class="bg-brand-charcoal text-white px-6 py-4 flex items-center justify-between shrink-0">
@@ -1211,9 +1337,7 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- EDIT BANNER MODAL (MASTER ADMIN)                          -->
-  <!-- ========================================================= -->
+  <!-- EDIT BANNER MODAL -->
   <div id="editBannerModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-brand-gold/30 animate-fade-slide">
       <div class="bg-brand-charcoal text-white px-6 py-4 flex items-center justify-between shrink-0">
@@ -1288,9 +1412,7 @@
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- EDIT MENU ITEM & PRICES MODAL (MASTER ADMIN)              -->
-  <!-- ========================================================= -->
+  <!-- EDIT MENU ITEM MODAL -->
   <div id="editProductModal" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl border border-brand-gold/30 animate-fade-slide">
       <div class="bg-brand-charcoal text-white px-6 py-4 flex items-center justify-between shrink-0">
@@ -1371,9 +1493,7 @@
   <!-- Hidden Print Area for PDF Reports & Client Invoices -->
   <div id="printDocumentArea" class="hidden"></div>
 
-  <!-- ========================================================= -->
-  <!-- FOOTER (VISIBLE WHITE FACEBOOK & TIKTOK TAGS)             -->
-  <!-- ========================================================= -->
+  <!-- FOOTER -->
   <footer class="bg-brand-charcoal text-brand-ivory/80 border-t border-brand-gold/25 mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-8 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
       <div>
@@ -1384,7 +1504,7 @@
           <span class="font-display text-xl font-bold text-white">Golden<span class="text-brand-gold">Star</span> Cakes</span>
         </div>
         <p class="text-xs leading-relaxed text-brand-ivory/65 mb-4">
-          Handcrafted cakes baked fresh to order from 0.5KG to 5KG. Bespoke designs for weddings, ruracio, birthdays, corporate events, and everyday celebrations.
+          Handcrafted cakes baked fresh to order from 0.5KG to 5KG. Same-day delivery across Buruburu &amp; Nairobi, plus scheduled dispatch to Kikuyu, Kiambu, Meru &amp; Kenya.
         </p>
         <div class="flex flex-wrap items-center gap-2.5">
           <a href="https://www.facebook.com/share/g/1HcdhNrSne/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white/10 hover:bg-brand-gold hover:text-brand-charcoal text-white text-xs font-semibold transition">
@@ -1417,7 +1537,7 @@
         <ul class="space-y-2.5 text-xs">
           <li class="flex items-start gap-2">
             <i data-lucide="map-pin" class="w-4 h-4 text-brand-gold shrink-0 mt-0.5"></i>
-            <span>Buruburu Phase 5</span>
+            <span>Buruburu Phase 5, Nairobi &bull; Delivery Across Kenya</span>
           </li>
           <li class="flex items-center gap-2">
             <i data-lucide="phone" class="w-4 h-4 text-brand-gold shrink-0"></i>
@@ -1434,13 +1554,11 @@
       </div>
     </div>
     <div class="border-t border-white/10 py-4 text-center text-[11px] text-brand-ivory/50">
-      &copy; 2026 GoldenStar Cakes Nairobi. All Rights Reserved.
+      &copy; 2026 GoldenStar Cakes Kenya. All Rights Reserved.
     </div>
   </footer>
 
-  <!-- ========================================================= -->
-  <!-- APPLICATION JAVASCRIPT & OFFICIAL PRICE SHEET DATA        -->
-  <!-- ========================================================= -->
+  <!-- APPLICATION JAVASCRIPT -->
   <script>
     const OCCASIONS_LIST = [
       "Birthday",
@@ -1482,6 +1600,11 @@
       }
     }
 
+    function isValidKenyanPhone(num) {
+      const cleaned = (num || '').replace(/\D/g, '');
+      return /^(07|01|2547|2541)\d{8}$/.test(cleaned);
+    }
+
     function getProductImage(prod) {
       if (!prod || !prod.media || !prod.media.length) {
         return "assetsglow/amarula-white-forest-cake.jpeg";
@@ -1510,7 +1633,6 @@
       });
     }
 
-    // OFFICIAL GOLDENSTAR CAKE PRICE LIST — ALL MAPPED TO LOCAL assetsglow/ PHOTOS
     const defaultProducts = [
       {
         id: "gs-passion",
@@ -2018,7 +2140,7 @@
       {
         id: "ban-1",
         title: "GoldenStar Bespoke Cakes",
-        subtitle: "Freshly baked from 0.5KG to 5KG. Custom designs for Weddings, Ruracio, Birthdays & Corporate milestones.",
+        subtitle: "Freshly baked from 0.5KG to 5KG. Same-day delivery in Buruburu & Nairobi, plus dispatch to Kikuyu, Meru & across Kenya.",
         imageUrl: "assetsglow/wedding-photos/1000519357.jpeg",
         targetCategory: "Gallery",
         endDate: "2026-12-31",
@@ -2027,7 +2149,7 @@
       {
         id: "ban-2",
         title: "Signature Amarula & Liqueur Forest Range",
-        subtitle: "Order online and confirm directly on WhatsApp (0723784185). Same-day Nairobi delivery available.",
+        subtitle: "Order online and confirm directly on WhatsApp (0723784185). Same-day Nairobi delivery & nationwide dispatch available.",
         imageUrl: "assetsglow/amarula-white-forest-cake.jpeg",
         targetCategory: "Signature Liqueur & Forest",
         endDate: "2026-12-31",
@@ -2065,23 +2187,23 @@
       }
     ];
 
-    // State Management with LocalStorage Persistence (v8 keys)
-    let menuTags = JSON.parse(localStorage.getItem('gs_tags_v8')) || DEFAULT_MENU_TAGS;
-    let products = JSON.parse(localStorage.getItem('gs_products_v8')) || defaultProducts;
-    let galleryItems = JSON.parse(localStorage.getItem('gs_gallery_v8')) || defaultGallery;
-    let banners = JSON.parse(localStorage.getItem('gs_banners_v8')) || defaultBanners;
-    let orders = JSON.parse(localStorage.getItem('gs_orders_v8')) || defaultOrders;
-    let cart = JSON.parse(localStorage.getItem('gs_cart_v8')) || [];
+    // State Management with LocalStorage Persistence (v10 keys)
+    let menuTags = JSON.parse(localStorage.getItem('gs_tags_v10')) || DEFAULT_MENU_TAGS;
+    let products = JSON.parse(localStorage.getItem('gs_products_v10')) || defaultProducts;
+    let galleryItems = JSON.parse(localStorage.getItem('gs_gallery_v10')) || defaultGallery;
+    let banners = JSON.parse(localStorage.getItem('gs_banners_v10')) || defaultBanners;
+    let orders = JSON.parse(localStorage.getItem('gs_orders_v10')) || defaultOrders;
+    let cart = JSON.parse(localStorage.getItem('gs_cart_v10')) || [];
 
     const defaultOwnerAccount = {
-      name: "GoldenStar Cakes Nairobi",
+      name: "GoldenStar Cakes Kenya",
       email: "owner@goldenstar.co.ke",
       password: "admin123",
       phone: "0723784185",
       kraPin: "",
       paymentInfo: "M-Pesa Buy Goods / Send Money: 0723784185 (GoldenStar Cakes)"
     };
-    let ownerAccount = JSON.parse(localStorage.getItem('gs_owner_account_v8')) || defaultOwnerAccount;
+    let ownerAccount = JSON.parse(localStorage.getItem('gs_owner_account_v10')) || defaultOwnerAccount;
 
     const defaultUsers = [
       {
@@ -2091,11 +2213,12 @@
         phone: "0712345678",
         whatsapp: "0712345678",
         password: "password123",
+        marketingOptIn: true,
         joinedAt: "2026-10-12"
       }
     ];
-    let users = JSON.parse(localStorage.getItem('gs_users_v8')) || defaultUsers;
-    let currentUser = JSON.parse(localStorage.getItem('gs_current_user_v8')) || null;
+    let users = JSON.parse(localStorage.getItem('gs_users_v10')) || defaultUsers;
+    let currentUser = JSON.parse(localStorage.getItem('gs_current_user_v10')) || null;
 
     let activeCategory = 'All';
     let searchQuery = '';
@@ -2107,27 +2230,41 @@
     let statusChartInstance = null;
     let galleryPreloadStarted = false;
 
-    function saveMenuTags() { localStorage.setItem('gs_tags_v8', JSON.stringify(menuTags)); }
-    function saveProducts() { localStorage.setItem('gs_products_v8', JSON.stringify(products)); }
-    function saveGallery() { localStorage.setItem('gs_gallery_v8', JSON.stringify(galleryItems)); }
-    function saveBanners() { localStorage.setItem('gs_banners_v8', JSON.stringify(banners)); }
-    function saveOrders() { localStorage.setItem('gs_orders_v8', JSON.stringify(orders)); }
-    function saveCart() { localStorage.setItem('gs_cart_v8', JSON.stringify(cart)); }
-    function saveUsers() { localStorage.setItem('gs_users_v8', JSON.stringify(users)); }
-    function saveOwnerAccount() { localStorage.setItem('gs_owner_account_v8', JSON.stringify(ownerAccount)); }
+    function saveMenuTags() { localStorage.setItem('gs_tags_v10', JSON.stringify(menuTags)); }
+    function saveProducts() { localStorage.setItem('gs_products_v10', JSON.stringify(products)); }
+    function saveGallery() { localStorage.setItem('gs_gallery_v10', JSON.stringify(galleryItems)); }
+    function saveBanners() { localStorage.setItem('gs_banners_v10', JSON.stringify(banners)); }
+    function saveOrders() { localStorage.setItem('gs_orders_v10', JSON.stringify(orders)); }
+    function saveCart() { localStorage.setItem('gs_cart_v10', JSON.stringify(cart)); }
+    function saveUsers() { localStorage.setItem('gs_users_v10', JSON.stringify(users)); }
+    function saveOwnerAccount() { localStorage.setItem('gs_owner_account_v10', JSON.stringify(ownerAccount)); }
     function saveCurrentUser() {
       if (currentUser) {
-        localStorage.setItem('gs_current_user_v8', JSON.stringify(currentUser));
+        localStorage.setItem('gs_current_user_v10', JSON.stringify(currentUser));
       } else {
-        localStorage.removeItem('gs_current_user_v8');
+        localStorage.removeItem('gs_current_user_v10');
       }
     }
 
-    // =========================================================
-    // BACKGROUND IMAGE PRELOADER (PRE-WARMS MENU + GALLERY)
-    // =========================================================
+    function openGoogleReviewPopup(isManualClick = false, orderRef = '') {
+      const heading = document.getElementById('reviewPopupHeading');
+      const sub = document.getElementById('reviewPopupSub');
+      if (isManualClick) {
+        heading.textContent = 'Share Your Experience!';
+        sub.textContent = 'Your honest feedback helps GoldenStar Cakes serve you and fellow cake lovers even better.';
+      } else {
+        heading.textContent = orderRef ? `Order ${orderRef} Confirmed!` : 'Thank You for Your Order!';
+        sub.textContent = 'Your order has been saved and WhatsApp is opening to confirm details.';
+      }
+      document.getElementById('googleReviewPopup').classList.remove('hidden');
+      refreshIcons();
+    }
+
+    function closeGoogleReviewPopup() {
+      document.getElementById('googleReviewPopup').classList.add('hidden');
+    }
+
     function preloadAllStorefrontImages() {
-      // Phase 1: Eagerly preload all 23 Menu & Banner photos immediately so mobile scroll is instant
       const menuUrls = [
         ...banners.map(b => b.imageUrl),
         ...products.map(p => getProductImage(p))
@@ -2139,7 +2276,6 @@
       const triggerGalleryWarmup = () => {
         if (galleryPreloadStarted) return;
         galleryPreloadStarted = true;
-        // Phase 2: Once menu photos finish, preload Gallery photos in gentle batches of 6
         const galleryUrls = galleryItems.map(g => g.url).filter(Boolean);
         let cursor = 0;
         function loadNextBatch() {
@@ -2173,26 +2309,20 @@
         img.src = src;
       });
 
-      // Fallback timer so gallery warmup still runs within 2.5s even on slow links
       setTimeout(triggerGalleryWarmup, 2500);
     }
 
-    // =========================================================
-    // INITIALIZATION
-    // =========================================================
     document.addEventListener('DOMContentLoaded', () => {
       populateOccasionDropdowns();
       populateMenuTagDropdowns();
       renderCategoryPills();
       renderBannersSlider();
       renderProducts();
-      // Gallery is rendered on-demand when opened, while preloaded quietly in background
       updateCartUI();
       updatePendingBadges();
       syncAuthUI();
       refreshIcons();
 
-      // Start immediate background preloading for instant mobile scrolling
       preloadAllStorefrontImages();
 
       const futureDate = new Date();
@@ -2282,9 +2412,6 @@
       bar.innerHTML = html;
     }
 
-    // =========================================================
-    // HOMEPAGE-ONLY BANNER VISIBILITY & SLIDER
-    // =========================================================
     function updateBannerVisibility() {
       const bannerSection = document.getElementById('heroBannerSection');
       if (!bannerSection) return;
@@ -2309,7 +2436,7 @@
       if (activeBanners.length === 0) {
         container.innerHTML = `
           <div class="p-10 text-white text-center w-full">
-            <h2 class="font-display text-3xl font-bold text-brand-gold">GoldenStar Cakes Nairobi</h2>
+            <h2 class="font-display text-3xl font-bold text-brand-gold">GoldenStar Cakes Kenya</h2>
             <p class="text-sm text-white/75 mt-2">Freshly baked cakes from 0.5KG to 5KG. Order online or WhatsApp 0723784185.</p>
           </div>`;
         dots.innerHTML = '';
@@ -2364,9 +2491,6 @@
       renderBannersSlider();
     }
 
-    // =========================================================
-    // CATEGORY, GALLERY & SYNCED SEARCH NAVIGATION
-    // =========================================================
     function switchCategory(cat) {
       activeCategory = cat;
       updateBannerVisibility();
@@ -2426,9 +2550,6 @@
       switchCategory('All');
     }
 
-    // =========================================================
-    // STOREFRONT CATALOG RENDERING (EAGER + PRELOADED IMAGES)
-    // =========================================================
     function renderProducts() {
       const grid = document.getElementById('productGrid');
       const heading = document.getElementById('catalogHeading');
@@ -2577,9 +2698,6 @@
       }
     }
 
-    // =========================================================
-    // OCCASIONS INSPIRATION GALLERY & HIGH-CONTRAST LIGHTBOX
-    // =========================================================
     function renderGallery() {
       const filtersEl = document.getElementById('galleryOccasionFilters');
       const gridEl = document.getElementById('galleryGrid');
@@ -2651,7 +2769,7 @@
         url: item.url,
         tag: item.occasion,
         title: item.description,
-        desc: 'Custom celebration creation by GoldenStar Cakes Nairobi.'
+        desc: 'Custom celebration creation by GoldenStar Cakes Kenya.'
       }));
       lightboxCurrentIndex = index;
       renderLightboxSlide();
@@ -2713,9 +2831,6 @@
       }
     });
 
-    // =========================================================
-    // CART & DIRECT CHECKOUT -> ORDER PAGE + WHATSAPP
-    // =========================================================
     function addToCart(prodId) {
       const prod = products.find(p => p.id === prodId);
       if (!prod) return;
@@ -2852,6 +2967,11 @@
       const address = document.getElementById('custAddress').value.trim();
       const totalAmount = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
 
+      if (!isValidKenyanPhone(phone) || !isValidKenyanPhone(whatsapp)) {
+        alert('Please enter a valid Kenyan phone and WhatsApp number (e.g. 0712345678 or 254712345678).');
+        return;
+      }
+
       const orderNumber = 'GS-' + Math.floor(1000 + Math.random() * 9000);
       const newOrder = {
         orderNumber,
@@ -2888,13 +3008,13 @@
         `*Order Items:*%0A${itemsText}%0A%0A` +
         `*Total: KES ${totalAmount.toLocaleString()}*`;
 
-      openCustomerOrdersModal();
       window.open(`https://wa.me/254723784185?text=${waMessage}`, '_blank');
+
+      setTimeout(() => {
+        openGoogleReviewPopup(false, orderNumber);
+      }, 400);
     }
 
-    // =========================================================
-    // CUSTOMER ORDER HISTORY PAGE
-    // =========================================================
     function openCustomerOrdersModal() {
       const body = document.getElementById('customerOrdersBody');
       const userOrders = currentUser && currentUser.role !== 'owner'
@@ -2952,9 +3072,6 @@
       document.getElementById('customerOrdersModal').classList.add('hidden');
     }
 
-    // =========================================================
-    // AUTHENTICATION & DISCREET OWNER PORTAL
-    // =========================================================
     function syncAuthUI() {
       const loggedOutEl = document.getElementById('loggedOutAuthControls');
       const loggedInEl = document.getElementById('loggedInAuthControls');
@@ -3056,6 +3173,12 @@
       const phone = document.getElementById('regPhone').value.trim();
       const whatsapp = document.getElementById('regWhatsapp').value.trim();
       const password = document.getElementById('regPassword').value;
+      const marketingOptIn = document.getElementById('regMarketingOptIn').checked;
+
+      if (!isValidKenyanPhone(phone) || !isValidKenyanPhone(whatsapp)) {
+        alert('Please enter a valid Kenyan phone and WhatsApp number (e.g. 0712345678 or 254712345678).');
+        return;
+      }
 
       if (users.some(u => u.email.toLowerCase() === email)) {
         alert('An account with this email already exists. Please Sign In.');
@@ -3070,6 +3193,7 @@
         phone,
         whatsapp,
         password,
+        marketingOptIn,
         joinedAt: new Date().toISOString().split('T')[0]
       };
       users.push(newUser);
@@ -3144,6 +3268,7 @@
 
       if (tabName === 'analytics') renderOwnerAnalytics();
       if (tabName === 'gallery') renderOwnerGallery();
+      if (tabName === 'ads') renderOwnerBanners();
       if (tabName === 'products') {
         renderAdminTagsManager();
         renderOwnerProducts();
@@ -3152,9 +3277,6 @@
       refreshIcons();
     }
 
-    // =========================================================
-    // MASTER ADMIN: ORDERS, PRINT ALL ORDERS PDF & INVOICE BUILDER
-    // =========================================================
     function updatePendingBadges() {
       const activeCount = orders.filter(o => o.status !== 'Completed').length;
       const badge = document.getElementById('ownerPendingBadge');
@@ -3379,7 +3501,7 @@
               </tr>
               ${deliveryFee > 0 ? `
               <tr>
-                <td style="padding:12px; border-bottom:1px solid #E5E0D8;">Nairobi Delivery Fee</td>
+                <td style="padding:12px; border-bottom:1px solid #E5E0D8;">Delivery Fee</td>
                 <td style="padding:12px; border-bottom:1px solid #E5E0D8; text-align:right; font-weight:600;">${deliveryFee.toLocaleString()}</td>
               </tr>` : ''}
             </tbody>
@@ -3461,9 +3583,6 @@
       closeManualOrderModal();
     }
 
-    // =========================================================
-    // MASTER ADMIN: CREATIVE TAGS, MENU & PRICES MANAGEMENT
-    // =========================================================
     function renderAdminTagsManager() {
       const wrap = document.getElementById('activeTagsPillsAdmin');
       if (!wrap) return;
@@ -3815,9 +3934,6 @@
       document.getElementById('editProductModal').classList.add('hidden');
     }
 
-    // =========================================================
-    // MASTER ADMIN: GALLERY MANAGER
-    // =========================================================
     let uploadedGalDataUrl = '';
 
     function toggleGalMediaMode(mode) {
@@ -3965,9 +4081,6 @@
       renderOwnerGallery();
     }
 
-    // =========================================================
-    // MASTER ADMIN: BANNERS MANAGEMENT
-    // =========================================================
     function toggleAdMediaMode(mode) {
       const urlWrap = document.getElementById('adUrlInputWrapper');
       const fileWrap = document.getElementById('adFileInputWrapper');
@@ -4032,6 +4145,12 @@
 
     function renderOwnerBanners() {
       const list = document.getElementById('ownerBannersList');
+      const optedNote = document.getElementById('optedInCountBannerNote');
+      const optedCount = users.filter(u => u.marketingOptIn).length;
+      if (optedNote) {
+        optedNote.textContent = `${optedCount} Opted-In ${optedCount === 1 ? 'Client' : 'Clients'}`;
+      }
+
       list.innerHTML = banners.map(b => `
         <div class="bg-brand-ivory rounded-2xl border border-brand-softgray overflow-hidden flex flex-col justify-between">
           <div>
@@ -4047,12 +4166,49 @@
               <p class="text-[11px] font-semibold text-brand-goldDark mt-2">Ends: ${b.endDate} • Target: ${b.targetCategory}</p>
             </div>
           </div>
-          <div class="px-4 pb-4 flex items-center justify-end gap-2">
+          <div class="px-4 pb-4 flex flex-wrap items-center justify-end gap-2">
+            <button onclick="sendBannerEmailAd('${b.id}')" class="px-3 py-1.5 rounded-lg bg-brand-goldLight text-brand-charcoal text-xs font-bold hover:bg-brand-gold transition">
+              Email Ad (BCC)
+            </button>
+            <button onclick="openBannerWhatsAppQueue('${b.id}')" class="px-3 py-1.5 rounded-lg bg-[#25D366] text-white text-xs font-bold hover:opacity-90 transition">
+              WhatsApp Ad
+            </button>
             <button onclick="openEditBannerModal('${b.id}')" class="px-3 py-1.5 rounded-lg bg-brand-charcoal text-white text-xs font-bold">Edit</button>
             <button onclick="deleteBanner('${b.id}')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-bold">Delete</button>
           </div>
         </div>
       `).join('');
+    }
+
+    function sendBannerEmailAd(bannerId) {
+      const b = banners.find(item => item.id === bannerId);
+      if (!b) return;
+      const optedIn = users.filter(u => u.marketingOptIn && u.email);
+      if (optedIn.length === 0) {
+        alert('No customers have opted in to marketing emails yet (check the ✓ / ✗ column in Analytics & Clients).');
+        return;
+      }
+      const bccList = optedIn.map(u => u.email).join(',');
+      const subject = encodeURIComponent(`${b.title} — GoldenStar Cakes`);
+      const body = encodeURIComponent(
+        `Hello from GoldenStar Cakes!\n\n${b.title}\n${b.subtitle}\n\nOffer valid until: ${b.endDate}\nOrder now: https://goldenstar-cakes.onrender.com\nWhatsApp: 0723784185`
+      );
+      window.location.href = `mailto:?bcc=${encodeURIComponent(bccList)}&subject=${subject}&body=${body}`;
+    }
+
+    function openBannerWhatsAppQueue(bannerId) {
+      const b = banners.find(item => item.id === bannerId);
+      if (!b) return;
+      const optedIn = users.filter(u => u.marketingOptIn && (u.whatsapp || u.phone));
+      if (optedIn.length === 0) {
+        alert('No customers have opted in to WhatsApp offers yet.');
+        return;
+      }
+      const msg = `*${b.title} — GoldenStar Cakes*\n${b.subtitle}\nOffer valid until: ${b.endDate}\nOrder now or reply to book: 0723784185`;
+      if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(() => {});
+      const numbersList = optedIn.map(u => `${u.name}: ${u.whatsapp || u.phone}`).join('\n');
+      alert(`Found ${optedIn.length} opted-in WhatsApp client(s).\nAd text has been copied to your clipboard!\n\n${numbersList}\n\nOpening WhatsApp for ${optedIn[0].name} now.`);
+      window.open(`https://wa.me/${formatKenyanWaNumber(optedIn[0].whatsapp || optedIn[0].phone)}?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
     function deleteBanner(id) {
@@ -4138,9 +4294,15 @@
       closeEditBannerModal();
     }
 
-    // =========================================================
-    // MASTER ADMIN: ANALYTICS & REGISTERED CUSTOMERS
-    // =========================================================
+    function toggleUserMarketingOptIn(userId) {
+      const u = users.find(usr => usr.id === userId);
+      if (!u) return;
+      u.marketingOptIn = !u.marketingOptIn;
+      saveUsers();
+      renderOwnerAnalytics();
+      renderOwnerBanners();
+    }
+
     function renderOwnerAnalytics() {
       const totalRev = orders.reduce((s, o) => s + o.totalAmount, 0);
       const pendingCount = orders.filter(o => o.status !== 'Completed').length;
@@ -4155,12 +4317,18 @@
       tbody.innerHTML = users.map(u => {
         const clientOrders = orders.filter(o => o.customer.email.toLowerCase() === u.email.toLowerCase());
         const spend = clientOrders.reduce((s, o) => s + o.totalAmount, 0);
+        const opted = Boolean(u.marketingOptIn);
         return `
           <tr class="hover:bg-brand-ivory/50">
             <td class="py-3 px-4 font-bold text-brand-charcoal">${u.name}</td>
             <td class="py-3 px-4 text-xs text-brand-muted">${u.email}</td>
             <td class="py-3 px-4 text-xs font-medium">${u.phone}</td>
             <td class="py-3 px-4 text-xs font-semibold text-[#1ebe5d]">${u.whatsapp || u.phone}</td>
+            <td class="py-3 px-4 text-center">
+              <button type="button" onclick="toggleUserMarketingOptIn('${u.id}')" title="Click to toggle offer consent" class="inline-flex items-center justify-center w-7 h-7 rounded-full text-xs font-bold transition ${opted ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200' : 'bg-rose-100 text-rose-600 hover:bg-rose-200'}">
+                ${opted ? '&#10003;' : '&#10005;'}
+              </button>
+            </td>
             <td class="py-3 px-4 text-center font-bold text-xs">${clientOrders.length}</td>
             <td class="py-3 px-4 text-right font-bold text-xs">KES ${spend.toLocaleString()}</td>
           </tr>
@@ -4215,9 +4383,6 @@
       }
     }
 
-    // =========================================================
-    // MASTER ADMIN: SECURITY CREDENTIALS & OPTIONAL KRA PIN
-    // =========================================================
     function loadOwnerSecurityForm() {
       document.getElementById('secOwnerName').value = ownerAccount.name || '';
       document.getElementById('secOwnerPhone').value = ownerAccount.phone || '';
