@@ -1654,6 +1654,25 @@
         ]
       },
       {
+        id: "gs-eggless-vanilla",
+        title: "Eggless Vanilla Cake",
+        category: "Caramel & Artisan Roasts",
+        description: "Soft, moist eggless vanilla bean sponge baked without eggs, frosted in smooth vanilla buttercream and finished with white chocolate curls.",
+        media: [{ src: "assetsglow/vanilla-cake.jpeg" }],
+        variants: [
+          { size: "0.5KG", regularPrice: 1500, salePrice: null },
+          { size: "1KG", regularPrice: 2200, salePrice: null },
+          { size: "1.5KG", regularPrice: 3500, salePrice: null },
+          { size: "2KG", regularPrice: 4500, salePrice: null },
+          { size: "2.5KG", regularPrice: 5000, salePrice: null },
+          { size: "3KG", regularPrice: 6000, salePrice: null },
+          { size: "3.5KG", regularPrice: 7100, salePrice: null },
+          { size: "4KG", regularPrice: 8200, salePrice: null },
+          { size: "4.5KG", regularPrice: 9100, salePrice: null },
+          { size: "5KG", regularPrice: 10600, salePrice: null }
+        ]
+      },
+      {
         id: "gs-white-forest",
         title: "White Forest",
         category: "Signature Liqueur & Forest",
@@ -2187,13 +2206,13 @@
       }
     ];
 
-    // State Management with LocalStorage Persistence (v10 keys)
-    let menuTags = JSON.parse(localStorage.getItem('gs_tags_v10')) || DEFAULT_MENU_TAGS;
-    let products = JSON.parse(localStorage.getItem('gs_products_v10')) || defaultProducts;
-    let galleryItems = JSON.parse(localStorage.getItem('gs_gallery_v10')) || defaultGallery;
-    let banners = JSON.parse(localStorage.getItem('gs_banners_v10')) || defaultBanners;
-    let orders = JSON.parse(localStorage.getItem('gs_orders_v10')) || defaultOrders;
-    let cart = JSON.parse(localStorage.getItem('gs_cart_v10')) || [];
+    // State Management with LocalStorage Persistence (v11 keys)
+    let menuTags = JSON.parse(localStorage.getItem('gs_tags_v11')) || DEFAULT_MENU_TAGS;
+    let products = JSON.parse(localStorage.getItem('gs_products_v11')) || defaultProducts;
+    let galleryItems = JSON.parse(localStorage.getItem('gs_gallery_v11')) || defaultGallery;
+    let banners = JSON.parse(localStorage.getItem('gs_banners_v11')) || defaultBanners;
+    let orders = JSON.parse(localStorage.getItem('gs_orders_v11')) || defaultOrders;
+    let cart = JSON.parse(localStorage.getItem('gs_cart_v11')) || [];
 
     const defaultOwnerAccount = {
       name: "GoldenStar Cakes Kenya",
@@ -2203,7 +2222,7 @@
       kraPin: "",
       paymentInfo: "M-Pesa Buy Goods / Send Money: 0723784185 (GoldenStar Cakes)"
     };
-    let ownerAccount = JSON.parse(localStorage.getItem('gs_owner_account_v10')) || defaultOwnerAccount;
+    let ownerAccount = JSON.parse(localStorage.getItem('gs_owner_account_v11')) || defaultOwnerAccount;
 
     const defaultUsers = [
       {
@@ -2217,8 +2236,8 @@
         joinedAt: "2026-10-12"
       }
     ];
-    let users = JSON.parse(localStorage.getItem('gs_users_v10')) || defaultUsers;
-    let currentUser = JSON.parse(localStorage.getItem('gs_current_user_v10')) || null;
+    let users = JSON.parse(localStorage.getItem('gs_users_v11')) || defaultUsers;
+    let currentUser = JSON.parse(localStorage.getItem('gs_current_user_v11')) || null;
 
     let activeCategory = 'All';
     let searchQuery = '';
@@ -2230,19 +2249,19 @@
     let statusChartInstance = null;
     let galleryPreloadStarted = false;
 
-    function saveMenuTags() { localStorage.setItem('gs_tags_v10', JSON.stringify(menuTags)); }
-    function saveProducts() { localStorage.setItem('gs_products_v10', JSON.stringify(products)); }
-    function saveGallery() { localStorage.setItem('gs_gallery_v10', JSON.stringify(galleryItems)); }
-    function saveBanners() { localStorage.setItem('gs_banners_v10', JSON.stringify(banners)); }
-    function saveOrders() { localStorage.setItem('gs_orders_v10', JSON.stringify(orders)); }
-    function saveCart() { localStorage.setItem('gs_cart_v10', JSON.stringify(cart)); }
-    function saveUsers() { localStorage.setItem('gs_users_v10', JSON.stringify(users)); }
-    function saveOwnerAccount() { localStorage.setItem('gs_owner_account_v10', JSON.stringify(ownerAccount)); }
+    function saveMenuTags() { localStorage.setItem('gs_tags_v11', JSON.stringify(menuTags)); }
+    function saveProducts() { localStorage.setItem('gs_products_v11', JSON.stringify(products)); }
+    function saveGallery() { localStorage.setItem('gs_gallery_v11', JSON.stringify(galleryItems)); }
+    function saveBanners() { localStorage.setItem('gs_banners_v11', JSON.stringify(banners)); }
+    function saveOrders() { localStorage.setItem('gs_orders_v11', JSON.stringify(orders)); }
+    function saveCart() { localStorage.setItem('gs_cart_v11', JSON.stringify(cart)); }
+    function saveUsers() { localStorage.setItem('gs_users_v11', JSON.stringify(users)); }
+    function saveOwnerAccount() { localStorage.setItem('gs_owner_account_v11', JSON.stringify(ownerAccount)); }
     function saveCurrentUser() {
       if (currentUser) {
-        localStorage.setItem('gs_current_user_v10', JSON.stringify(currentUser));
+        localStorage.setItem('gs_current_user_v11', JSON.stringify(currentUser));
       } else {
-        localStorage.removeItem('gs_current_user_v10');
+        localStorage.removeItem('gs_current_user_v11');
       }
     }
 
